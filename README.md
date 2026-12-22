@@ -153,3 +153,8 @@ project with its own storage keys, so the two banks and the two histories never 
 - The 20 rows filed under "Module 1" / "Module 2" were moved to the unit their content belongs to; the book has no modules.
 - 536 rows carried page numbers outside this 112-page edition (103-296) and had them cleared; 99 rows with no page had one inferred from the question text. The change log sheet records each move.
 - The full audit is in `bank-audit.md`.
+
+## Listening from the book (2026-12-22)
+
+- Six new listening sets (B1–B6) carry the book's own audioscripts: Gen Alpha's Digital Life, Staying Safe Online (Web Guardians), Laila's Race, the Youssef interview, A Tour Around Cairo and Ahmed Zewail. Audio: `audio/book-1.mp3` … `audio/book-6.mp3`, one per unit, each with three questions.
+- They sit in the `الاستماع (Listening)` sheet next to the six original sets, and are mirrored in `listening.js` so a first visit without the xlsx still gets them. The 18 legacy listening rows in the main sheet were removed: the app reads sets from the listening sheet only.
