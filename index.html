@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#043A3B">
+<title>السلطان للتاريخ | الدراسات الاجتماعية – الصف الثاني الإعدادي – الترم الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
+</script>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{background:#F8F5EC;color:#1E293B;font-family:'Tajawal',sans-serif}.font-outfit{font-family:'Outfit',sans-serif}.glass{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(14,112,112,.13);box-shadow:0 10px 30px -5px rgba(7,90,92,.06)}.hero{background:linear-gradient(135deg,#075A5C,#043A3B)}.btn{transition:.18s}.btn:disabled{opacity:.45;cursor:not-allowed}.choice{border:1px solid #d8e5e5;background:#fff;transition:.15s}.choice:hover{border-color:#0E7070;background:#EAF4F4}.choice.selected{border-color:#075A5C;background:#EAF4F4;box-shadow:inset 0 0 0 1px #075A5C}.choice.correct{border-color:#16a34a;background:#f0fdf4}.choice.wrong{border-color:#dc2626;background:#fef2f2}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#0E7070,#1FB5B7);border-radius:99px}.hide{display:none!important}input,select,textarea{outline-color:#0E7070}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}.muted{color:#64748b}.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:#EEF2FF;color:#4f46e5}.toast{position:fixed;bottom:20px;left:20px;z-index:100;max-width:min(92vw,440px);box-shadow:0 10px 30px #0002}.ltr{direction:ltr;unicode-bidi:plaintext}@media(max-width:640px){.hero h1{font-size:1.8rem}.mobile-stack{flex-direction:column;align-items:stretch}}
+
+.role-student .teacher-only,.role-student .t-only,.role-admin .nonadmin{display:none!important}
+#login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 10%,#0E7070,#043A3B 60%);display:flex;align-items:center;justify-content:center;padding:16px}
+#login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<div id="login"><div class="glass rounded-3xl p-7 w-full max-w-sm space-y-4 text-center">
+ <span class="inline-block bg-gradient-to-tr from-purple-accent to-teal-accent text-white font-outfit font-extrabold text-3xl px-4 py-2 rounded-2xl">س</span>
+ <h1 class="font-black text-2xl text-teal-dark">السلطان للتاريخ</h1>
+ <p class="text-sm font-bold text-teal-primary">الدراسات الاجتماعية - الصف الثاني الإعدادي - الترم الأول</p>
+ <div id="lstatus" class="muted">جارٍ التحميل…</div>
+ <div id="lform" class="hide space-y-3 text-right">
+  <label class="block font-bold text-sm">اسم المستخدم<input id="lu" dir="ltr" autocomplete="username" autocapitalize="none"></label>
+  <label class="block font-bold text-sm">كلمة السر<input id="lp" type="password" dir="ltr" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+  <div id="lerr" class="text-red-600 text-sm font-bold"></div>
+  <button onclick="doLogin()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">دخول</button>
+ </div></div></div>
+<script>window.__ready=0;setTimeout(()=>{if(!window.__ready)document.getElementById('lstatus').textContent='تعذر التحميل. تحقق من الاتصال بالإنترنت وأعد فتح الصفحة.'},9000)</script>
+<header class="bg-teal-dark text-white sticky top-0 z-40 shadow-lg">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 h-auto min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
+  <button onclick="showView('dashboard')" class="flex items-center gap-3 text-right">
+   <span class="bg-gradient-to-tr from-purple-accent to-teal-accent font-outfit font-extrabold text-2xl px-3.5 py-1.5 rounded-2xl border border-white/20">س</span>
+   <span><span class="font-black text-xl block">السلطان للتاريخ</span><span class="text-xs text-teal-bg/80">الدراسات الاجتماعية - الصف الثاني الإعدادي - الترم الأول</span></span>
+  </button>
+  <div class="flex flex-wrap items-center gap-2">
+   <label class="teacher-only nonadmin cursor-pointer bg-amber-400 hover:bg-amber-300 text-teal-dark font-extrabold px-3 py-2 rounded-xl text-sm btn">📁 تحديث بنك Excel<input id="excelFile" type="file" accept=".xlsx,.xls,.csv" class="hidden"></label>
+   <button onclick="exportBackup()" class="teacher-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">⬇ نسخة احتياطية</button>
+   <button data-cloud-only onclick="showView('people')" class="t-only bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">👥 <span id="pplLbl">الطلاب</span></button><button data-cloud-only onclick="showView('release')" class="t-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔓 إتاحة الأسئلة</button><button onclick="showView('dashboard')" class="nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">الرئيسية</button><span id="who" class="text-xs px-2 text-teal-bg/90"></span><button onclick="changePw()" title="تغيير كلمة السر" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔑</button><button onclick="doLogout()" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">خروج</button>
+  </div>
+ </div>
+</header>
+<main class="max-w-7xl mx-auto w-full flex-1 px-4 sm:px-6 py-7">
+ <section id="dashboard" class="space-y-6">
+  <div class="hero rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+   <div class="relative max-w-3xl space-y-4">
+    <span class="inline-block bg-white/10 border border-white/20 text-amber-200 px-4 py-1.5 rounded-full text-sm font-bold">✨ تدريب واختبارات ومتابعة تقدمك</span>
+    <h1 class="text-3xl sm:text-5xl font-black leading-tight">طريقك للتفوق في الدراسات الاجتماعية</h1>
+    <p class="text-teal-50 leading-8">تدرّب على أسئلة بنكك، اختبر مستواك، وتابع نقاط القوة والمهارات التي تحتاج إلى مزيد من الممارسة.</p>
+    <div class="flex flex-wrap gap-3 pt-2">
+     <button onclick="openSetup('adaptive')" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 اختبار تكيفي</button>
+     <button onclick="showView('setup')" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ تخصيص اختبار</button>
+     <button onclick="openTermExam()" class="btn bg-white text-teal-dark hover:bg-teal-bg font-black px-6 py-3 rounded-2xl">📝 اختبار الترم</button>
+    </div>
+   </div>
+  </div>
+  <div id="examResume" class="hide"></div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">إجمالي الأسئلة</div><div id="statQuestions" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">الاختبارات المكتملة</div><div id="statAttempts" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">متوسط الدرجات</div><div id="statAverage" class="text-3xl font-black text-teal-dark mt-1">—</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">نسبة الإتقان التقريبية</div><div id="statMastery" class="text-3xl font-black text-teal-dark mt-1">—</div></div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-5">
+   <div class="glass rounded-2xl p-5 lg:col-span-2">
+    <div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-black text-xl text-teal-dark">📚 بنك الأسئلة</h2><span id="bankStatus" class="tag">لم يتم تحميل بنك بعد</span></div>
+    <p class="text-sm leading-7 muted mb-4">ارفع ملف Excel لتحديث البنك. الاستيراد يستبدل البنك الحالي بالكامل بعد معاينة البيانات وتأكيدك. الوحدات الأربع والمهارات الأربع تُقرأ من ملفك مباشرة، وأسئلة الخريطة والصورة تُقرأ من عمودي «صورة السؤال» و«إجابات العناصر» أو من ورقة الخرائط المرفقة.</p>
+    <p class="text-xs leading-6 text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">🖼 الصور تُخزَّن <b>مراجع</b> وليست ملفات مضمّنة: إما مسار نسبي داخل الموقع زي <span dir="ltr" class="font-bold">images/map-1.png</span> (الصور في مجلد images جنب index.html)، أو رابط https عام. الصور المضمّنة مرفوضة لأن بنك الأسئلة يُحفظ في مستند واحد بحد 1 ميجا.</p>
+    <div class="flex flex-wrap gap-2"><button onclick="document.getElementById('excelFile').click()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl">رفع ملف الأسئلة</button><button onclick="downloadTemplate()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-4 py-2.5 rounded-xl">تنزيل قالب Excel</button><button onclick="clearBank()" class="btn border border-red-200 text-red-700 hover:bg-red-50 font-bold px-4 py-2.5 rounded-xl">حذف البنك</button></div>
+    <div id="lastImport" class="text-xs muted mt-4">لا توجد عملية استيراد مسجلة في هذا المتصفح.</div>
+   </div>
+   <div class="glass rounded-2xl p-5">
+    <h2 class="font-black text-xl text-teal-dark mb-3">🧭 ابدأ التدريب</h2>
+    <div class="space-y-2">
+     <button onclick="openTermExam()" class="w-full text-right border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 rounded-xl p-3 font-black">📝 اختبار الترم (ورقة كاملة 30 درجة)</button>
+     <button onclick="startQuiz({mode:'all'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار من البنك بالكامل</button>
+     <button onclick="startQuiz({mode:'balanced'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار متوازن حسب أوزان المهارات</button>
+     <button onclick="showView('setup')" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار حسب الوحدة والنوع</button>
+     <button onclick="startQuiz({mode:'weak'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">مراجعة الأسئلة الأضعف</button>
+     <label class="flex items-center gap-2 text-xs muted pt-1"><input type="checkbox" id="withText0" onchange="setWT(this.checked)"> تضمين الأسئلة المبنية على نص من الكتاب</label>
+    </div>
+   </div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-5">
+   <div class="glass rounded-2xl p-5 lg:col-span-2"><h2 class="font-black text-xl text-teal-dark">📉 تقدمك عبر الزمن</h2><div id="progressChart" class="mt-3"></div></div>
+   <div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark">🎯 ركّز على</h2><div id="focusBox" class="mt-3 text-sm leading-7"></div></div>
+  </div>
+  <div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark">🧠 الأداء حسب المهارة</h2><div id="skillProgress" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div></div>
+  <div class="glass rounded-2xl p-5">
+   <h2 class="font-black text-xl text-teal-dark mb-4">📈 الأداء حسب الوحدة</h2>
+   <div id="unitProgress" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"><p class="muted text-sm">ستظهر إحصاءات الوحدات بعد حل بعض الاختبارات.</p></div>
+  </div>
+  <div class="glass rounded-2xl p-5">
+   <div class="flex flex-wrap justify-between gap-2 items-center mb-3"><h2 class="font-black text-xl text-teal-dark">📋 آخر المحاولات</h2><button onclick="clearHistory()" class="text-sm text-red-600 underline">مسح السجل</button></div>
+   <div id="history" class="text-sm muted">لا توجد محاولات حتى الآن.</div>
+  </div>
+ </section>
+
+ <section id="setup" class="hide max-w-2xl mx-auto">
+<div id="termCard" class="glass rounded-3xl p-6 sm:p-8 space-y-4 border-2 border-amber-300 mb-5">
+ <div class="flex flex-wrap items-start justify-between gap-3">
+  <div><span class="tag" style="background:#FEF3C7;color:#92400E">ورقة امتحان كاملة</span><h2 class="text-2xl font-black text-teal-dark mt-2">📝 اختبار الترم</h2></div>
+  <div id="termSummary" class="text-xs font-bold muted"></div>
+ </div>
+ <p class="text-sm leading-7 muted">محاكاة كاملة لورقة آخر الترم على المواصفات الرسمية: 30 درجة، أربعة أسئلة، ساعتان، وبنفس ترتيب الورقة. لا تظهر أي إجابة أو تصحيح أو تلميح قبل التسليم.</p>
+ <ul class="text-sm leading-8 space-y-1">
+  <li>🗺 <b>السؤال الأول:</b> خريطة أو صورة أثرية بعناصر مرقّمة — 4 إلى 5 درجات.</li>
+  <li>🔤 <b>السؤال الثاني:</b> اختيار من متعدد — 30% من الدرجة (9 درجات في الورقة الكاملة).</li>
+  <li>✍ <b>السؤال الثالث والرابع:</b> إجابات قصيرة — بقية الدرجة (70% مع سؤال الخريطة).</li>
+  <li>⚖️ <b>أوزان الوحدات:</b> 6 / 11 / 8 / 5 درجات.</li>
+  <li>⏱ <b>الزمن:</b> ساعتان بمؤقّت ظاهر، والتسليم المبكر مسموح.</li>
+  <li>🔀 <b>التنقل:</b> حر بين كل الأسئلة، ويمكنك تغيير أي إجابة قبل التسليم.</li>
+ </ul>
+ <div id="termReady"></div>
+ <div class="flex flex-wrap gap-3"><button id="termStart" onclick="startTermExam()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ ورقة الترم</button></div>
+ <div id="termResume" class="hide"></div>
+</div>
+  <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+   <div><span class="tag">إعداد الاختبار</span><h2 class="text-2xl font-black text-teal-dark mt-2">خصص تدريبك</h2></div>
+   <div class="grid sm:grid-cols-2 gap-4">
+    <div class="sm:col-span-2"><span class="font-bold text-sm">الوحدات (يمكن اختيار أكثر من وحدة)</span>
+     <div class="flex flex-wrap items-center gap-2 mt-2 text-sm"><span>من</span><select id="unitFrom" class="border border-slate-300 rounded-lg p-2 bg-white"></select><span>إلى</span><select id="unitTo" class="border border-slate-300 rounded-lg p-2 bg-white"></select><button type="button" onclick="applyUnitRange()" class="btn bg-teal-bg text-teal-dark font-bold px-3 py-2 rounded-lg">تحديد النطاق</button><button type="button" onclick="setUnitChecks(true)" class="btn border border-slate-300 px-3 py-2 rounded-lg">الكل</button><button type="button" onclick="setUnitChecks(false)" class="btn border border-slate-300 px-3 py-2 rounded-lg">مسح</button></div>
+     <div id="unitChecks" class="flex flex-wrap gap-2 mt-3"></div></div>
+    <label class="block"><span class="font-bold text-sm">نوع الاختبار</span><select id="modeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="custom">عادي (عشوائي)</option><option value="adaptive">تكيفي (يركّز على نقاط ضعفك)</option></select></label>
+    <label class="block"><span class="font-bold text-sm">نوع الأسئلة</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل الأنواع</option><option value="mcq">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="cloze">إكمال بكلمات الصندوق</option><option value="rewrite">إعادة صياغة</option><option value="correction">تصحيح الكلمة</option><option value="reading">فهم مقروء</option><option value="story">أسئلة القصة</option><option value="dialogue">محادثة</option><option value="writing">كتابة</option><option value="short">إجابة قصيرة</option><option value="matching">توصيل</option><option value="ordering">ترتيب</option><option value="image">خريطة أو صورة أثر</option></select></label>
+    <label class="block"><span class="font-bold text-sm">مستوى الصعوبة</span><select id="diffFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label>
+    <label class="block"><span class="font-bold text-sm">المهارة</span><select id="skillFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المهارات</option></select></label>
+    <label class="block"><span class="font-bold text-sm">حجم الجلسة (بالدرجات)</span><select id="countFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="20" selected>20 درجة — 13 سؤالًا (30٪ موضوعي / 70٪ مقالي)</option><option value="40">40 درجة — 26 سؤالًا (30٪ / 70٪)</option><option value="60">60 درجة — 39 سؤالًا (30٪ / 70٪)</option><option value="all">كل الأسئلة المتاحة</option></select></label>
+    <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" id="withText" onchange="setWT(this.checked)"> تضمين الأسئلة المرتبطة بنص (سيظهر النص داخل التطبيق متى كان موجودًا في ملف البنك)</label>
+   </div>
+   <div class="flex gap-3"><button onclick="startConfigured()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ الاختبار</button><button onclick="showView('dashboard')" class="btn border border-slate-300 px-5 rounded-xl">رجوع</button></div>
+   <p id="setupHint" class="text-xs muted"></p>
+  </div>
+ </section>
+
+ <section id="quiz" class="hide max-w-3xl mx-auto space-y-4">
+  <div class="glass rounded-2xl p-4">
+   <div class="flex justify-between gap-3 items-center text-sm font-bold"><span id="quizUnit" class="tag">الوحدة</span><span>السؤال <b id="qNum">1</b> من <b id="qTotal">10</b></span><button onclick="quitQuiz()" class="text-red-600">إنهاء الاختبار</button></div>
+   <div id="quizMix" class="hide text-xs font-bold text-teal-dark mt-2"></div>
+   <div class="progress mt-3"><span id="quizProgress" style="width:0%"></span></div>
+  </div>
+  <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
+   <div class="flex flex-wrap gap-2"><span id="qType" class="tag">اختيار من متعدد</span><span id="qDiff" class="tag">متوسط</span><span id="qSkill" class="tag"></span><span id="qPage" class="tag hide"></span></div>
+   <div id="passageBox" class="hide bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm leading-7"></div>
+   <h2 id="questionText" class="text-xl sm:text-2xl font-extrabold leading-10"></h2>
+   <div id="answerArea" class="space-y-3"></div>
+   <div id="feedback" class="hide rounded-2xl p-4 leading-8"></div>
+   <div class="flex flex-wrap gap-3 pt-2"><button id="checkBtn" onclick="checkAnswer()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">تحقق من الإجابة</button><button id="nextBtn" onclick="nextQuestion()" class="hide btn flex-1 bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">السؤال التالي ←</button></div>
+  </div>
+ </section>
+
+ <section id="result" class="hide max-w-3xl mx-auto">
+  <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 text-center">
+   <div class="text-5xl">🏆</div><h2 class="text-3xl font-black text-teal-dark">انتهى الاختبار!</h2>
+   <div class="text-5xl font-black text-teal-primary"><span id="resultPercent">0</span><span class="text-2xl">%</span></div>
+   <p id="resultSummary" class="muted"></p>
+   <div class="grid grid-cols-3 gap-2 text-center">
+    <div class="bg-green-50 rounded-xl p-3"><div id="resultCorrect" class="text-2xl font-black text-green-700">0</div><div class="text-xs">صحيح</div></div>
+    <div class="bg-red-50 rounded-xl p-3"><div id="resultWrong" class="text-2xl font-black text-red-700">0</div><div class="text-xs">خطأ</div></div>
+    <div class="bg-slate-100 rounded-xl p-3"><div id="resultTotal" class="text-2xl font-black">0</div><div class="text-xs">الإجمالي</div></div>
+   </div>
+   <div id="resultReview" class="text-right space-y-2"></div>
+   <div class="flex flex-wrap gap-3"><button onclick="showView('dashboard')" class="btn flex-1 bg-teal-primary text-white font-bold p-3 rounded-xl">العودة للرئيسية</button><button onclick="startQuiz({mode:'mistakes'})" class="btn flex-1 border border-teal-300 text-teal-dark font-bold p-3 rounded-xl">تدرب على أخطاء هذا الاختبار</button></div>
+  </div>
+ </section>
+<section id="exam" class="hide max-w-3xl mx-auto space-y-4">
+ <div class="glass rounded-2xl p-4 sticky top-24 z-30">
+  <div class="flex flex-wrap justify-between gap-3 items-center">
+   <div class="flex items-center gap-2">
+    <span class="text-2xl">⏱</span>
+    <div><div id="examClock" class="font-outfit font-black text-xl text-teal-dark ltr">02:00:00</div><div class="text-xs muted">الوقت المتبقي من ساعتين</div></div>
+   </div>
+   <div class="text-sm font-bold text-teal-dark"><span id="examAnswered">0</span> / <span id="examCount">0</span> تمت الإجابة</div>
+   <button onclick="submitExam(false)" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2.5 rounded-xl">تسليم الورقة</button>
+  </div>
+  <div class="progress mt-3"><span id="examClockBar" style="width:100%"></span></div>
+ </div>
+ <div class="glass rounded-2xl p-4">
+  <div class="flex justify-between items-center gap-2 mb-2"><span id="examSection" class="tag"></span><button onclick="leaveExam()" class="text-red-600 text-xs font-bold">إنهاء والخروج</button></div>
+  <div id="examNav" class="space-y-2"></div>
+ </div>
+ <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
+  <div class="flex flex-wrap gap-2 items-center"><span id="examItemNo" class="tag"></span><span id="examItemMarks" class="tag" style="background:#FEF3C7;color:#92400E"></span></div>
+  <h2 id="examText" dir="auto" class="text-xl sm:text-2xl font-extrabold leading-10"></h2>
+  <div id="examArea" class="space-y-3"></div>
+  <div class="flex flex-wrap gap-3 pt-2"><button id="examPrev" class="btn border border-slate-300 px-5 py-3 rounded-xl">→ السابق</button><button id="examNext" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">السؤال التالي ←</button></div>
+ </div>
+</section>
+
+<section id="examResult" class="hide max-w-3xl mx-auto">
+ <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+  <div class="text-center space-y-2">
+   <div class="text-4xl">📄</div>
+   <h2 class="text-2xl font-black text-teal-dark">نتيجة اختبار الترم</h2>
+   <div class="text-5xl font-black text-teal-primary"><span id="termScore">0</span><span class="text-2xl">/30</span></div>
+   <div id="termPercent" class="text-lg font-bold text-teal-primary"></div>
+   <p id="termResultSummary" class="muted text-sm leading-7"></p>
+  </div>
+  <div id="termSections" class="grid sm:grid-cols-2 gap-3"></div>
+  <div><h3 class="font-black text-lg text-teal-dark mb-2">توزيع الدرجات على الوحدات</h3><div id="termUnits"></div></div>
+  <div id="termReview" class="space-y-2"></div>
+  <div class="flex flex-wrap gap-3"><button onclick="openTermExam()" class="btn flex-1 bg-teal-primary text-white font-bold p-3 rounded-xl">اختبار ترم جديد</button><button onclick="showView('dashboard')" class="btn flex-1 border border-teal-300 text-teal-dark font-bold p-3 rounded-xl">العودة للرئيسية</button></div>
+ </div>
+</section>
+
+<section id="people" class="hide space-y-5">
+ <div class="glass rounded-2xl p-5"><h2 id="pTitle" class="font-black text-xl text-teal-dark mb-2">الطلاب</h2>
+  <p class="text-sm muted mb-3">أضف الحسابات، كل سطر: <b>الاسم , اسم المستخدم , كلمة السر</b> (اسم المستخدم حروف إنجليزية وأرقام من 3 إلى 20، وكلمة السر 6 أحرف أو أكثر).</p>
+  <textarea id="pBulk" rows="4" dir="auto" class="w-full border rounded-xl p-3" placeholder="Ahmed Ali, ahmed01, 123456"></textarea>
+  <button onclick="addPeople()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl mt-2">➕ إنشاء الحسابات</button><div id="pMsg" class="text-sm mt-2 leading-7"></div></div>
+ <div class="glass rounded-2xl p-5 overflow-x-auto"><table id="pTbl" class="w-full text-sm text-right"></table></div>
+</section>
+<section id="release" class="hide"><div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark mb-1">🔓 إتاحة الأسئلة للطلاب</h2>
+ <p class="text-sm muted mb-4">الوحدات المحدّدة فقط هي التي يراها طلابك. الوحدات الجديدة تكون مغلقة افتراضيًا.</p><div id="relList" class="space-y-2"></div></div></section>
+</main>
+<footer class="text-center text-xs muted py-5">السلطان للتاريخ • الدراسات الاجتماعية - الصف الثاني الإعدادي - الترم الأول — تُحفظ البيانات محليًا في هذا المتصفح</footer>
+<div id="toast" class="toast hide bg-teal-dark text-white px-5 py-3 rounded-xl text-sm"></div>
+
+<!-- Excel preview modal -->
+<div id="previewModal" class="hide fixed inset-0 z-50 bg-slate-950/60 p-3 sm:p-8 overflow-y-auto">
+ <div class="max-w-5xl mx-auto bg-white rounded-2xl p-5 sm:p-7 space-y-4">
+  <div class="flex justify-between items-center gap-3"><h2 class="text-xl font-black text-teal-dark">معاينة بنك الأسئلة قبل التحديث</h2><button onclick="closePreview()" class="text-2xl">×</button></div>
+  <p id="previewSummary" class="text-sm leading-7"></p>
+  <div id="previewErrors" class="text-sm"></div>
+  <div class="overflow-x-auto"><table class="w-full text-sm text-right border-collapse"><thead class="bg-teal-bg"><tr><th class="p-2">#</th><th class="p-2">الوحدة</th><th class="p-2">النوع</th><th class="p-2">السؤال</th><th class="p-2">الإجابة</th></tr></thead><tbody id="previewRows"></tbody></table></div>
+  <div class="flex flex-wrap gap-3"><button id="confirmImport" onclick="confirmImport()" class="btn bg-teal-primary text-white font-bold px-5 py-3 rounded-xl">تأكيد واستبدال البنك الحالي</button><button onclick="closePreview()" class="btn border px-5 py-3 rounded-xl">إلغاء</button></div>
+  <p class="text-xs text-red-600">تنبيه: عند التأكيد سيتم استبدال بنك الأسئلة الحالي بالكامل بالأسئلة الصالحة في الملف الجديد. سجل المحاولات لا يُحذف.</p>
+ </div>
+</div>
+
+<script src="listening.js"></script>
+<script>
+'use strict';
+/* ============================================================================
+   Sultan English — English platform, Prep 2, Term 1.
+   Engine identical to the history platform: same look, same Excel import,
+   same local storage, same roles. Changes: English branding and text, six
+   units, English skills with weights, the 2026/2027 English paper in the term
+   exam, and a listening question type with two plays and a teacher-only script.
+   ========================================================================== */
+const KEYS={bank:'en_bank_v1',history:'en_history_v1',stats:'en_question_stats_v1',import:'en_last_import_v1'};
+const BRAND='Sultan English';
+const SUBTITLE='English – الصف الثاني الإعدادي – الترم الأول';
+function noBankMsg(){if(window.ROLE==='student'){notify('No questions are available yet. Your teacher will release them soon.')}else{notify('Upload an Excel file first to load the question bank.');document.getElementById('excelFile').click()}}
+let bank=[],history=[],qStats={},pendingImport=null,quiz=null,toastTimer=null;
+const $=id=>document.getElementById(id);
+function safeParse(s,fallback){try{return s?JSON.parse(s):fallback}catch{return fallback}}
+function save(key,value){if(window.cloudSave&&window.cloudSave(key,value))return true;try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){notify('Could not save. Your browser storage may be full.');return false}}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hide'),3800)}
+function cellLike(row,prefix){for(const k of Object.keys(row)){if(String(k).trim().startsWith(prefix)&&String(row[k]??'').trim()!=='')return row[k]}return ''}
+function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
+ if(/^https?:\/\//i.test(s))return true;
+ if(/^[a-z][a-z0-9+.-]*:/i.test(s))return false;
+ if(s.startsWith('//')||s.includes('\\'))return false;
+ if(s.split('/').includes('..'))return false;
+ return /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(s)}
+function isAudioRef(v){const s=String(v||'').trim();if(!s)return false;
+ if(/^[a-z][a-z0-9+.-]*:\/\//i.test(s))return true;
+ if(s.startsWith('//')||s.includes('\\')||s.split('/').includes('..'))return false;
+ return /\.(mp3|m4a|ogg|wav|aac)(\?|#|$)/i.test(s)}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim().toLowerCase()}
+function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- units and skills ---------- */
+const UNITS=[
+ {key:'Unit 1',title:'Digital life and screen time'},
+ {key:'Unit 2',title:'Online safety and privacy'},
+ {key:'Unit 3',title:'Challenges and solutions'},
+ {key:'Unit 4',title:'Art and creativity'},
+ {key:'Unit 5',title:'Travel and landmarks'},
+ {key:'Unit 6',title:'Innovation and inventors'}];
+const UNIT_KEYS=UNITS.map(x=>x.key);
+const SKILLS=['Listening','Vocabulary','Grammar & Rewriting','Reading & Cloze','Story','Dialogue','Writing'];
+const SKILL_WEIGHTS={'Listening':10,'Vocabulary':13,'Grammar & Rewriting':13,'Reading & Cloze':30,'Story':10,'Dialogue':10,'Writing':14};
+const AR_ORDINAL={ 'الاولى':1,'الأولى':1,'الثانية':2,'الثالثة':3,'الرابعة':4,'الخامسة':5,'السادسة':6 };
+function unitKey(u){let s=String(u??'').trim();if(!s)return UNIT_KEYS[0];
+ const n=s.replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).toLowerCase();
+ const m=n.match(/^(?:ال)?وحدة\s*(?:ال)?(\d+)$/)||n.match(/^u\s*(\d+)$/)||n.match(/^unit\s*(\d+)$/)||n.match(/^(\d+)$/);
+ if(m){const i=Number(m[1])-1;if(UNIT_KEYS[i])return UNIT_KEYS[i]}
+ const w=n.match(/^(?:ال)?وحدة\s+(\S+)$/);if(w&&AR_ORDINAL[w[1]]){const i=AR_ORDINAL[w[1]]-1;if(UNIT_KEYS[i])return UNIT_KEYS[i]}
+ if(/اضافي|إضافي|extra/.test(s))return 'Extra questions';
+ return s.replace(/ Question Bank/,'')}
+function unitName(u){return unitKey(u)}
+function unitLong(u){const k=unitKey(u),x=UNITS.find(y=>y.key===k);return x?x.key+' — '+x.title:k}
+const withText=()=>localStorage.getItem('en_withtext')==='1';
+function setWT(v){try{localStorage.setItem('en_withtext',v?'1':'0')}catch{}['withText','withText0'].forEach(i=>{if($(i))$(i).checked=v})}
+let lastMistakes=[];
+function unitList(){return [...new Set(bank.map(q=>q.unit))]}
+function skillStats(){const o={};bank.forEach(q=>{const k=q.skill||'Vocabulary',s=qStats[q.id],x=o[k]||(o[k]={seen:0,correct:0,total:0});x.total++;if(s){x.seen+=s.seen||0;x.correct+=s.correct||0}});return o}
+function normEn(v){let s=String(v??'').toLowerCase().replace(/[’‘`]/g,"'");[["can't","cannot"],["won't","will not"],["shan't","shall not"],["n't"," not"],["'m"," am"],["'re"," are"],["'ve"," have"],["'ll"," will"],["'d"," would"],["'s"," is"]].forEach(([a,b])=>{s=s.split(a).join(b)});return s.replace(/[.,!?;:"“”()\-]/g,' ').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim()}
+const TYPE_NAMES={listening:'Listening',mcq:'Multiple choice',tf:'True / False',short:'Short answer',cloze:'Cloze',rewrite:'Rewrite',matching:'Matching',ordering:'Ordering',correction:'Correct the word',reading:'Reading',story:'Story',dialogue:'Dialogue',writing:'Writing',image:'Picture question'};
+function typeName(t){return TYPE_NAMES[t]||t}
+function diffName(d){return ({easy:'Easy',medium:'Medium',hard:'Hard'})[d]||'Medium'}
+const SKILL_MAP=[
+ [/استماع|سماع|listening/i,'Listening'],
+ [/فهم القصة|القصة|story/i,'Story'],
+ [/محادث|التواصل|dialogue/i,'Dialogue'],
+ [/تعبير|كتابة|writing/i,'Writing'],
+ [/فهم مقروء|المقروء|أدوات الربط|الصندوق|cloze|reading/i,'Reading & Cloze'],
+ [/الأزمنة|المبني للمجهول|المقارنة|الشرطية|المصدر|حروف الجر|صياغة|تصحيح|grammar|rewrite|correction/i,'Grammar & Rewriting'],
+ [/المفردات|المترادفات|البادئات|اللواحق|vocab/i,'Vocabulary']];
+function normSkill(v){const s=String(v||'').trim();if(!s)return 'Vocabulary';for(const [re,name] of SKILL_MAP){if(re.test(s))return name}return 'Vocabulary'}
+
+/* ---------- data ---------- */
+function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[];qStats=c.stats||{};return}
+ const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{});
+ bank=Array.isArray(b)?b:[];history=Array.isArray(h)?h:[];qStats=st&&typeof st==='object'?st:{}}
+function withListening(list){
+ const base=(Array.isArray(list)?list:[]).filter(q=>q.type!=='listening');
+ const sets=(window.LISTENING_SETS||[]).map(s=>({...s,type:'listening',skill:'Listening',builtin:true,answerText:(s.prompts||[]).map(p=>'('+p.n+') '+(p.answers||[])[0]).join('   ')}));
+ return base.concat(sets)}
+function renderDashboard(){
+ bank=withListening(bank);
+ $('statQuestions').textContent=bank.length;$('statAttempts').textContent=history.length;
+ $('statAverage').textContent=history.length?Math.round(history.reduce((a,x)=>a+x.percent,0)/history.length)+'%':'—';
+ const vals=Object.values(qStats),mastery=vals.length?Math.round(vals.reduce((a,x)=>a+(x.correct||0),0)/Math.max(1,vals.reduce((a,x)=>a+(x.seen||0),0))*100):null;
+ $('statMastery').textContent=mastery===null?'—':mastery+'%';
+ const nt=bank.filter(q=>q.needsText).length;
+ $('bankStatus').textContent=bank.length?`${bank.length} questions saved${nt?' • '+nt+' need a passage':''}`:'No bank loaded yet';
+ const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`Last update: ${imp.date} • ${imp.count} questions • sheet: ${imp.sheet}`:'No import recorded in this browser yet.';
+ setWT(withText());
+ const units=unitList();
+ $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u);let seen=0,correct=0;qs.forEach(q=>{let s=qStats[q.id];if(s){seen+=s.seen||0;correct+=s.correct||0}});let p=seen?Math.round(correct/seen*100):0;return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${seen?p+'%':'not tested yet'}</span></div><div class="progress mt-2"><span style="width:${p}%"></span></div><div class="text-xs muted mt-2">${qs.length} questions • ${seen} answers recorded</div></div>`}).join(''):'<p class="muted text-sm">Unit statistics appear once the bank is loaded and you complete some tests.</p>';
+ $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('Term exam • '+h.score+'/'+h.outOf):h.total+' questions'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'No attempts yet.';
+ renderProgress();
+}
+function renderProgress(){
+ const rows=Object.entries(skillStats()).map(([k,x])=>({k,...x,p:x.seen?Math.round(x.correct/x.seen*100):null})).sort((a,b)=>(a.p??101)-(b.p??101));
+ $('skillProgress').innerHTML=rows.length?rows.map(r=>{const col=r.p===null?'#cbd5e1':r.p>=75?'#0E7070':r.p>=50?'#D97706':'#dc2626';return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span>${escapeHTML(r.k)}</span><span>${r.p===null?'not tested':r.p+'%'}</span></div><div class="progress mt-2"><span style="width:${r.p||0}%;background:${col}"></span></div>${SKILL_WEIGHTS[r.k]?`<div class="text-xs muted mt-1">Target weight ${SKILL_WEIGHTS[r.k]}%</div>`:''}<div class="flex justify-between text-xs muted mt-2"><span>${r.total} questions • ${r.seen} answers</span><button data-skill="${escapeHTML(r.k)}" class="text-teal-primary font-bold underline">Practise</button></div></div>`}).join(''):'<p class="muted text-sm">Load the question bank to see your skills.</p>';
+ const h=history.slice(0,20).reverse();
+ if(h.length<2)$('progressChart').innerHTML='<p class="muted text-sm">Two tests are needed to draw the progress line.</p>';
+ else{const W=600,H=170,P=30,xs=i=>P+i*(W-2*P)/(h.length-1),ys=p=>H-P-(p/100)*(H-2*P);
+  $('progressChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="w-full ltr" role="img" aria-label="Score progress across tests">${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e5e7eb"/><text x="2" y="${ys(v)+4}" font-size="11" fill="#64748b">${v}%</text>`).join('')}<polyline points="${h.map((x,i)=>xs(i).toFixed(1)+','+ys(x.percent).toFixed(1)).join(' ')}" fill="none" stroke="#0E7070" stroke-width="3"/>${h.map((x,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(x.percent).toFixed(1)}" r="4.5" fill="#F59E0B"><title>${escapeHTML(x.date)}: ${x.percent}%</title></circle>`).join('')}</svg><div class="text-xs muted">Oldest on the left, newest on the right</div>`}
+ const weak=rows.filter(r=>r.seen>=3&&r.p<75).slice(0,3),unseen=rows.filter(r=>!r.seen).slice(0,3);let f='';
+ if(!history.length)f='Start with an adaptive test, and we will find your strong and weak skills from there.';
+ else{
+  f=weak.length?weak.map(r=>`<div class="flex items-center justify-between gap-2 border-b border-slate-100 py-2"><span><b>${escapeHTML(r.k)}</b> — ${r.p}%</span><button data-skill="${escapeHTML(r.k)}" class="btn bg-teal-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">Practise now</button></div>`).join(''):'<b class="text-green-700">Your tested skills are in good shape ✅</b> Try the hard questions or a new skill.';
+  if(unseen.length)f+=`<div class="text-xs muted mt-2">Not tried yet: ${unseen.map(r=>escapeHTML(r.k)).join(', ')}</div>`;
+  if(history.length>=4){const a=history.slice(0,3),b=history.slice(3,6),av=x=>x.reduce((s,y)=>s+y.percent,0)/x.length,d=Math.round(av(a)-av(b));f+=`<div class="text-xs mt-2 ${d>=0?'text-green-700':'text-red-600'}">${d>=3?'📈 Up '+d+'% on your earlier tests':d<=-3?'📉 Down '+Math.abs(d)+'% on your earlier tests — review the mistakes':'↔ Your level is steady'}</div>`}
+ }
+ $('focusBox').innerHTML=f;
+ renderExamResume();
+}
+function prepareSetup(){
+ const ul=unitList(),opt=ul.map(u=>`<option>${escapeHTML(unitName(u))}</option>`).join('');$('unitFrom').innerHTML=opt;$('unitTo').innerHTML=opt;if(ul.length)$('unitTo').selectedIndex=Math.min(2,ul.length-1);
+ $('unitChecks').innerHTML=ul.map(u=>`<label class="flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm"><input type="checkbox" value="${escapeHTML(u)}" checked> <span dir="auto">${escapeHTML(unitLong(u))}</span></label>`).join('');
+ $('skillFilter').innerHTML='<option value="all">All skills</option>'+Object.keys(skillStats()).map(k=>`<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join('');
+ $('setupHint').textContent=`Available now: ${bank.length} questions. The default session is 20 marks in the paper's shape: 30% objective (6 marks) and 70% written (14 marks).`;setWT(withText());prepareTermCard();
+}
+
+/* ---------- Excel import ---------- */
+function cell(row,...names){for(const n of names){if(Object.prototype.hasOwnProperty.call(row,n)&&row[n]!==undefined&&row[n]!==null&&String(row[n]).trim()!=='')return row[n]}return ''}
+function parseUnit(v){return unitKey(v)}
+function parseDiff(v){let s=norm(v);if(/سهل|easy|beginner/.test(s))return'easy';if(/صعب|متقدم|hard|advanced/.test(s))return'hard';return'medium'}
+function parseType(v,row){
+ const s=norm(v);
+ if(/استماع|سماع|listening|audio/.test(s))return'listening';
+ if(/خريطة|خريطه|خرائط|صورة|صوره|اثر|أثر|map|image|photo|monument/.test(s))return'image';
+ if(/محادث|dialogue|conversation/.test(s))return'dialogue';
+ if(/تعبير|كتابة|writing|essay/.test(s))return'writing';
+ if(/فهم مقروء|reading comprehension|comprehension/.test(s))return'reading';
+ if(/القصة|story/.test(s))return'story';
+ if(/تصحيح الكلمة|تصحيح|correct the word|correction/.test(s))return'correction';
+ if(/توصيل|matching|match/.test(s))return'matching';
+ if(/ترتيب|ordering|reorder/.test(s))return'ordering';
+ if(/الصندوق|بكلمات|cloze|word box/.test(s))return'cloze';
+ if(/صياغة|rewrite|reword/.test(s))return'rewrite';
+ if(/صح|خطا|true.false|true false/.test(s))return'tf';
+ if(/اجابة قصيرة|اجابه قصيره|short|fill/.test(s))return'short';
+ if(/اختيار|mcq|multiple/.test(s))return'mcq';
+ if(cell(row,'(A)','A')!==''||cell(row,'(B)','B')!=='')return'mcq';
+ return'UNKNOWN';
+}
+function parsePairs(v){if(Array.isArray(v))return v;return String(v||'').split(/\r?\n|;|؛/).map(x=>x.trim()).filter(Boolean).map(x=>{let p=x.split(/\s*(?:=|->|→|:)\s*/);return p.length>=2?{left:p[0],right:p.slice(1).join(':')}:{left:x,right:''}})}
+function parseTF(raw,txt){const t=norm(txt),r=norm(raw);
+ if(/^(true|صح)/.test(t)||/^(true|صح|صحيح|1)$/.test(r))return true;
+ if(/^(false|خطا|غلط)/.test(t)||/^(false|خطا|غلط|0)$/.test(r))return false;
+ if(r==='a')return true;if(r==='b')return false;return null}
+function splitAlternatives(v){const raw=String(v||'').trim();if(!raw)return [];let parts=raw.split(/\s*(?:\||\n|\s+or\s+)\s*/i).filter(Boolean);return parts.flatMap(p=>{const slash=p.split(/\s+\/\s+/);if(slash.length===2){const l=slash[0].trim(),r=slash[1].trim(),lw=l.split(/\s+/),rw=r.split(/\s+/);if(lw.length<=2&&rw.length>=3){const prefix=lw.slice(0,-1).join(' '),suffix=rw.slice(1).join(' ');return [p.replace(/\s*\/\s*/,' ').trim(),[prefix,lw.at(-1),suffix].filter(Boolean).join(' '),[prefix,rw[0],suffix].filter(Boolean).join(' ')]}return [l,r]}if(slash.length>1)return [slash.join(' ').trim()];return [p.trim()]})}
+function parseMarked(v){const raw=String(v||'').replace(/\r/g,'').trim(),out={};if(!raw)return out;
+ const flat=raw.replace(/\n+/g,' ');
+ const re=/\(?\s*(\d{1,2})\s*\)\s*[:.)\-\u2013]?\s*([\s\S]*?)(?=\(?\s*\d{1,2}\s*\)\s*[:.)\-\u2013]?|$)/g;
+ let m;while((m=re.exec(flat))){const n=Number(m[1]),val=m[2].replace(/\s+/g,' ').replace(/[؛;,]\s*$/,'').trim();if(!val)continue;out[n]=(out[n]||[]).concat(splitAlternatives(val))}
+ return out}
+function parseNumberedAnswers(v){const lines=String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out={};lines.forEach(line=>{const m=line.match(/^\(?\s*(\d+)\s*\)?\s*[:.)-]?\s*(.+)$/);if(m)out[Number(m[1])]=splitAlternatives(m[2])});return out}
+function parseQuestion(row,idx){
+ const rawQuestion=String(cell(row,'نص السؤال','السؤال','Question','question')).trim();
+ const type=parseType(cell(row,'نوع السؤال','Type','type'),row);
+ if(type==='UNKNOWN')return {error:'The question type is not recognised, so it was not converted to a short answer automatically'};
+ if(type==='listening')return {error:'Listening sets are not read from the Excel file: they live in listening.js with their audio files, so this row was skipped'};
+ if(!rawQuestion&&type!=='image')return {error:'The question text is empty'};
+ const id=String(cell(row,'الرمز','معرف السؤال','ID','Id','Code','م')||`q_${idx}`).trim();
+ const rawAns=String(cell(row,'الإجابة (حرف)','الإجابة','الإجابة الصحيحة','Answer','answer')).trim();
+ const ansText=String(cell(row,'نص الإجابة','الإجابة النموذجية')).trim();
+ const note=String(cell(row,'ملاحظات المراجعة')),status=String(cell(row,'حالة الإجابة'));
+ const passageCol=String(cell(row,'النص المرتبط','النص','Passage','passage')).trim();
+ const skill=normSkill(String(cell(row,'المهارة','Skill','skill')||''));
+ let passage=passageCol,question=rawQuestion;
+ if((type==='reading'||type==='story')&&!passage){const m=rawQuestion.match(/\n\s*(?:Question|السؤال)\s*[:：]\s*/i);if(m){passage=rawQuestion.slice(0,m.index).trim();question=rawQuestion.slice(m.index+m[0].length).trim()}}
+ const q={id,source:String(cell(row,'المصدر','Source')).trim(),unit:parseUnit(cell(row,'الوحدة','Unit','unit')),skill,page:String(cell(row,'صفحة الكتاب','Page')).trim(),passage,diff:parseDiff(cell(row,'مستوى الصعوبة','الصعوبة','Difficulty','difficulty')),type,question,originalQuestion:rawQuestion,explanation:String(cell(row,'التفسير','الشرح','Explanation','explanation')||'').trim(),needsText:false,review:/منخفضة/.test(status)};
+ if(type==='mcq'){
+  q.options=['A','B','C','D'].map(L=>String(cell(row,'('+L+')',L,'اختيار '+L)).trim());const m=rawAns.toUpperCase().match(/^[\s(]*([ABCD])[\s).]*$/);
+  if(!m)return {error:'A multiple-choice answer must be one letter from A to D'};q.answerIndex='ABCD'.indexOf(m[1]);
+  if(!q.options[q.answerIndex])return {error:`Option ${m[1]} is empty even though it is marked as the correct answer`};if(q.options.filter(Boolean).length<2)return {error:'At least two options are needed'};if(q.options.filter(Boolean).length<4)q.review=true;
+ }else if(type==='tf'){
+  const a=parseTF(rawAns,ansText);if(a===null)return {error:'The True/False answer could not be read'};q.answer=a;
+ }else if(type==='matching'){
+  const pairs=parsePairs(cell(row,'الأزواج','عناصر التوصيل','Pairs','pairs'));if(pairs.length<2||pairs.some(p=>!p.left||!p.right))return {error:'A matching question needs the pairs column'};q.pairs=pairs;
+ }else if(type==='ordering'){
+  const items=String(cell(row,'العناصر','الترتيب الصحيح','Items','items')||'').split(/\r?\n|;|؛/).map(x=>x.trim()).filter(Boolean);if(items.length<2)return {error:'An ordering question needs the items column'};q.items=items;
+ }else if(type==='cloze'){
+  const words=String(cell(row,'الكلمات في الصندوق','Word Box','words')).split(/[•|،;,]/).map(x=>x.trim()).filter(Boolean);
+  const blanks=[...ansText.matchAll(/\((\d+)\)\s*([^()]+?)(?=\s*\(\d+\)|\s*$)/g)].map(m=>m[2].trim());const nb=(rawQuestion.match(/\(\d+\)\s*_+/g)||[]).length;
+  if(words.length<2||!blanks.length||nb!==blanks.length)return {error:'The cloze data is incomplete: a word box and one answer per gap are both needed'};q.words=words;q.blanks=blanks;q.answerText=blanks.join(', ');
+ }else if(type==='dialogue'){
+  q.gapAnswers=parseNumberedAnswers(ansText);const gapNums=[...rawQuestion.matchAll(/\((\d+)\)\s*\.{2,}/g)].map(m=>Number(m[1]));
+  if(!gapNums.length)return {error:'No numbered gaps were found in the dialogue'};if(gapNums.some(n=>!q.gapAnswers[n]?.length))return {error:'One or more gap answers are missing from the model answer'};q.gapNums=[...new Set(gapNums)].sort((a,b)=>a-b);
+ }else if(type==='image'){
+  q.image=String(cell(row,'صورة السؤال','رابط الصورة','صورة السؤال (الرابط)','Image URL','Image','image','صورة')||cellLike(row,'صورة السؤال')).trim();
+  const marksRaw=String(cell(row,'العناصر المرقّمة على الصورة','العناصر المرقّمة','عناصر الصورة','العناصر','Marks','marks')||cellLike(row,'العناصر المرقّمة')).trim();
+  const answersRaw=String(cell(row,'إجابات العناصر','إجابات العلامات','إجابات العناصر المرقّمة','Item answers','itemAnswers')||cellLike(row,'إجابات العناصر')).trim();
+  if(!q.image)return {error:'A picture question needs an image path in the image column'};
+  if(!isImageRef(q.image))return {error:'The image must be an https link or a relative path inside the site such as images/map-1.png, with an image extension and no ../ or //'};
+  const prompts=parseMarked(marksRaw),answers=parseMarked(answersRaw);
+  const nums=[...new Set([...Object.keys(prompts),...Object.keys(answers)].map(Number))].filter(n=>n>0).sort((a,b)=>a-b);
+  if(nums.length<2)return {error:'A picture question needs at least two numbered items written as (1) ... (2) ...'};
+  if(nums.length>8)return {error:'More than eight numbered items; check the item answers column'};
+  const missing=nums.filter(n=>!answers[n]||!answers[n].length);
+  if(missing.length)return {error:'There is no answer for item '+missing.join(', ')+' in the item answers column'};
+  q.marks=nums.map(n=>({n,prompt:(prompts[n]||[]).join(' / ').trim()}));
+  q.itemAnswers=answers;q.score=nums.length;
+  q.question=q.question||'Write the name of each numbered item in the picture.';
+ }else if(type==='writing'){
+  q.answerText=ansText;if(!q.answerText)return {error:'A writing task needs a model answer or reference points'};
+  q.rubric=[{key:'content',label:'Content and task achievement',weight:25},{key:'organization',label:'Organisation and linking',weight:25},{key:'grammar',label:'Grammar and accuracy',weight:25},{key:'vocabulary',label:'Vocabulary and range',weight:25}];
+ }else{
+  q.answerText=ansText||String(cell(row,'الإجابة')).trim();if(!q.answerText)return {error:'The model answer is empty'};
+  q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));
+ }
+ if(type==='reading'||type==='story'){
+  q.answerText=ansText;if(!q.answerText)return {error:'The model answer is empty'};q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));
+ }
+ if(type==='correction'){q.answerText=ansText;q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));if(!q.answerText)return {error:'The correction answer is empty'};}
+ return {question:q};
+}
+function importExcel(event){
+ const file=event.target.files?.[0];if(!file)return;
+ const ext=file.name.split('.').pop().toLowerCase();
+ const read=async()=>{
+  try{
+   if(ext==='csv'){const txt=await file.text();if(!window.XLSX)throw Error('The Excel library is not available');const wb=XLSX.read(txt,{type:'string'});return processWorkbook(wb)}
+   if(!window.XLSX)throw Error('The Excel reader did not load. Connect to the internet and reopen the page.');
+   const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});processWorkbook(wb);
+  }catch(err){notify('Could not read the file: '+err.message)}
+  finally{event.target.value=''}
+ };
+ read();
+}
+function processWorkbook(wb){
+ const sheet=wb.SheetNames.includes('بنك الأسئلة')?'بنك الأسئلة':wb.SheetNames[0];if(!sheet){notify('The file has no worksheets.');return}
+ const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{defval:'',raw:false});
+ const isMapSheet=/خرائط|صور/.test(sheet);
+ if(!rows.length&&!isMapSheet){notify('The selected worksheet is empty.');return}
+ const valid=[],errors=[];let mapImported=0,mapSkipped=0,mapSheetName='';
+ if(!isMapSheet)rows.forEach((r,i)=>{const result=parseQuestion(r,i+2);if(result.error)errors.push({row:i+2,error:result.error});else valid.push(result.question)});
+ mapSheetName=wb.SheetNames.find(n=>/خرائط|صور/.test(n)&&n!==sheet)||(isMapSheet?sheet:'');
+ if(mapSheetName){
+  const mr=XLSX.utils.sheet_to_json(wb.Sheets[mapSheetName],{defval:'',raw:false});
+  mr.forEach((r,i)=>{
+   const img=String(cell(r,'صورة السؤال (الرابط أو اسم الملف)','صورة السؤال','رابط الصورة','Image URL','Image')||cellLike(r,'صورة السؤال')).trim();
+   const marks=String(cell(r,'العناصر المرقّمة على الصورة','العناصر المرقّمة','العناصر','Marks')||cellLike(r,'العناصر')).trim();
+   const ans=String(cell(r,'إجابات العناصر','إجابات العلامات','Item answers')||cellLike(r,'إجابات العناصر')).trim();
+   if(!marks&&!ans)return;
+   if(!isImageRef(img)){mapSkipped++;return}
+   const row={'الرمز':String(cell(r,'الرمز','ID')).trim()||`map_${i+1}`,
+    'الوحدة':String(cell(r,'الوحدة')).trim(),
+    'المهارة':String(cell(r,'المهارة')||'Reading & Cloze').trim(),
+    'صفحة الكتاب':String(cell(r,'صفحة الكتاب')).trim(),
+    'مستوى الصعوبة':String(cell(r,'مستوى الصعوبة')||'متوسط').trim(),
+    'نوع السؤال':'خريطة',
+    'نص السؤال':String(cell(r,'نص السؤال','السؤال')||'Write the name of each numbered item in the picture.').trim(),
+    'صورة السؤال':img,'العناصر المرقّمة على الصورة':marks,'إجابات العناصر':ans,
+    'التفسير':String(cell(r,'التفسير','ملاحظات')).trim()};
+   const res=parseQuestion(row,i+2);
+   if(res.error)errors.push({row:'sheet "'+mapSheetName+'" row '+(i+1),error:res.error});else{valid.push(res.question);mapImported++}
+  });
+ }
+ const readSheet=wb.Sheets['فهم المقروء (Reading)'];
+ if(readSheet){
+  const rr=XLSX.utils.sheet_to_json(readSheet,{defval:'',raw:false});
+  const passageByCode=new Map();
+  rr.forEach(r=>{const code=String(cell(r,'رمز القطعة','Passage ID')).trim(),p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();if(code&&p&&!/^\(تابع قطعة/.test(p))passageByCode.set(code,p)});
+  const byId=new Map(rr.map(r=>[String(cell(r,'رمز السؤال','Question ID')).trim(),r]));
+  const prefixPassage=new Map();
+  rr.forEach(r=>{const code=String(cell(r,'رمز القطعة','Passage ID')).trim(),p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();if(code&&p&&!/^\(تابع قطعة/.test(p))prefixPassage.set(code,p)});
+  valid.forEach(q=>{if(q.passage)return;const m=String(q.id).match(/^(RC\d+)/i);if(m&&prefixPassage.get(m[1])){q.passage=prefixPassage.get(m[1]);q.readingCode=m[1]}});
+  valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const code=String(cell(r,'رمز القطعة','Passage ID')).trim();const p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();q.passage=p&&!/^\(تابع قطعة/.test(p)?p:(passageByCode.get(code)||q.passage);const sub=String(cell(r,'نص السؤال','Question')).trim();if(sub)q.question=sub;if(q.type==='reading'){const a=String(cell(r,'الإجابة النموذجية','Model Answer')).trim();if(a)q.answerText=a;const opt=['A','B','C','D'].map(L=>String(cell(r,'('+L+')',L)).trim());const letter=String(cell(r,'الإجابة (حرف)','Answer')).trim().toUpperCase();if(opt.filter(Boolean).length>=3&&/^[ABCD]$/.test(letter)){q.options=opt;q.answerIndex='ABCD'.indexOf(letter)}}});
+ }
+ // Reading sub-questions that the main sheet does not carry are imported from the
+ // reading sheet, so a passage arrives complete: multiple-choice items and open
+ // questions, which is what the paper's reading question is built from.
+ if(readSheet){
+  const rr2=XLSX.utils.sheet_to_json(readSheet,{defval:'',raw:false});
+  const pbc=new Map();
+  rr2.forEach(r=>{const code=String(cell(r,'رمز القطعة','Passage ID')).trim(),p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();if(code&&p&&!/^\(تابع قطعة/.test(p))pbc.set(code,p)});
+  const known=new Set(valid.map(q=>q.id));
+  rr2.forEach((r,i)=>{
+   const code=String(cell(r,'رمز السؤال','Question ID')).trim();
+   if(!code||known.has(code))return;
+   const sub=String(cell(r,'نوع السؤال الفرعي')).trim();
+   const isMcq=/اختيار|multiple|mcq/i.test(sub);
+   const opts=['A','B','C','D'].map(L=>String(cell(r,'('+L+')',L)).trim());
+   const letter=String(cell(r,'الإجابة (حرف)','Answer')).trim().toUpperCase();
+   const passage=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim()||pbc.get(String(cell(r,'رمز القطعة','Passage ID')).trim())||'';
+   const qtext=String(cell(r,'نص السؤال','Question')).trim();
+   const ans=String(cell(r,'الإجابة النموذجية','نص الإجابة','Model Answer')).trim();
+   if(!qtext||!passage)return;
+   const base={id:code,source:'',unit:parseUnit(cell(r,'الوحدة')),skill:'Reading & Cloze',page:String(cell(r,'الدرس / الصفحة')).trim(),passage,diff:parseDiff(cell(r,'مستوى الصعوبة')),type:'reading',question:qtext,originalQuestion:qtext,explanation:'',needsText:false,review:false};
+   if(isMcq&&opts.filter(Boolean).length>=3&&/^[ABCD]$/.test(letter)){base.options=opts;base.answerIndex='ABCD'.indexOf(letter);base.answerText=opts[base.answerIndex]}
+   else{if(!ans)return;base.answerText=ans;base.accepted=splitAlternatives(cell(r,'إجابات مقبولة'))}
+   valid.push(base);known.add(code);
+  });
+ }
+ const dialogueSheet=wb.Sheets['المحادثات (Dialogues)'];
+ if(dialogueSheet){const dr=XLSX.utils.sheet_to_json(dialogueSheet,{defval:'',raw:false});const byId=new Map(dr.map(r=>[String(cell(r,'الرمز','ID')).trim(),r]));valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const dialogue=String(cell(r,'نص المحادثة (Complete the following dialogue)','نص المحادثة','Dialogue')).trim();const context=String(cell(r,'الموقف التمهيدي (Context)','Context')).trim();const answers=String(cell(r,'الإجابة النموذجية (Model Answers)','الإجابة النموذجية')).trim();if(dialogue)q.question=dialogue;if(context)q.context=context;if(answers){q.gapAnswers=parseNumberedAnswers(answers);q.gapNums=[...new Set([...dialogue.matchAll(/\((\d+)\)\s*\.{2,}/g)].map(m=>Number(m[1])))].sort((a,b)=>a-b);}});
+ }
+ const ids=new Set(),dups=[];valid.forEach(q=>{if(ids.has(q.id))dups.push(q.id);ids.add(q.id)});
+ if(dups.length){notify('Duplicate question codes: '+dups.slice(0,4).join(', '));return}
+ if(!valid.length){notify('No valid question was imported, so the current bank was not changed.');return}
+ const typeCounts={};valid.forEach(q=>typeCounts[q.type]=(typeCounts[q.type]||0)+1);
+ pendingImport={valid,errors,sheet,fileName:'Excel file',typeCounts};
+ $('previewSummary').innerHTML=`Read <b>${isMapSheet?0:rows.length}</b> rows: <b class="text-green-700">${valid.length}</b> valid questions and <b class="text-red-700">${errors.length}</b> invalid rows. Types: ${Object.entries(typeCounts).map(([k,v])=>escapeHTML(typeName(k))+': '+v).join(' • ')}. Only the valid rows replace the bank, and only after you confirm. The ${(window.LISTENING_SETS||[]).length} listening sets that ship with the site stay available.${mapSheetName?` Sheet "${escapeHTML(mapSheetName)}": ${mapImported} picture questions imported${mapSkipped?` — ${mapSkipped} rows skipped because they had no working image path`:''}.`:''}`;
+ $('previewErrors').innerHTML=errors.length?`<div class="bg-red-50 text-red-700 rounded-xl p-3 max-h-32 overflow-auto"><b>Rows that need attention:</b><br>${errors.slice(0,15).map(e=>`Row ${e.row}: ${escapeHTML(e.error)}`).join('<br>')}${errors.length>15?`<br>... and ${errors.length-15} more`:''}</div>`:'<div class="bg-green-50 text-green-700 rounded-xl p-3">No errors found in the rows.</div>';
+ $('previewRows').innerHTML=valid.slice(0,12).map((q,i)=>`<tr class="border-b"><td class="p-2">${i+1}</td><td class="p-2">${escapeHTML(unitName(q.unit))}</td><td class="p-2">${escapeHTML(typeName(q.type))}</td><td class="p-2">${escapeHTML(q.question.slice(0,90))}</td><td class="p-2">${escapeHTML(q.type==='mcq'?q.options[q.answerIndex]:q.type==='tf'?(q.answer?'True':'False'):q.type==='matching'?'matching saved':q.type==='ordering'?'ordering saved':q.type==='image'?((q.marks||[]).length+' items • '+answerDisplay(q)):q.answerText)}</td></tr>`).join('');
+ $('confirmImport').disabled=!valid.length;$('previewModal').classList.remove('hide');
+}
+function closePreview(){$('previewModal').classList.add('hide');pendingImport=null}
+function confirmImport(){
+ if(!pendingImport||!pendingImport.valid.length)return;
+ if(!confirm(`The current bank (${bank.length} questions) will be replaced by ${pendingImport.valid.length} questions. Continue?`))return;
+ bank=pendingImport.valid;save(KEYS.bank,bank);save(KEYS.import,{date:new Date().toLocaleString('en-GB'),count:bank.length,sheet:pendingImport.sheet});
+ closePreview();notify(`Question bank updated: ${bank.length} questions.`);renderDashboard();
+}
+function clearBank(){if(!bank.length){notify('There is no bank to delete.');return}if(confirm('Delete the saved question bank? Your attempt history is kept.')){bank=bank.filter(q=>q.type==='listening');save(KEYS.bank,bank);renderDashboard();notify('Question bank deleted. The listening sets remain.')}}
+function downloadTemplate(){
+ if(!window.XLSX){notify('An internet connection is needed to download the Excel template.');return}
+ const data=[
+ {'الرمز':'L001','م':'1','المهارة':'Listening','صفحة الكتاب':'','الوحدة':'Unit 1','مستوى الصعوبة':'متوسط','نوع السؤال':'listening','نص السؤال':'Listening sets are edited in listening.js, not in this sheet.','التفسير':'See the README for the listening set format.'},
+ {'الرمز':'MCQ0001','م':'2','المهارة':'المفردات في السياق','صفحة الكتاب':'14','الوحدة':'Unit 1','مستوى الصعوبة':'سهل','نوع السؤال':'اختيار من متعدد','نص السؤال':'My teacher gives us useful tips for studying. They are really _____.','(A)':'positive','(B)':'hopeful','(C)':'helpful','(D)':'useless','الإجابة (حرف)':'C','التفسير':'Helpful fits the meaning of useful tips.'},
+ {'الرمز':'TF0001','م':'3','المهارة':'فهم القصة','صفحة الكتاب':'20','الوحدة':'Unit 2','مستوى الصعوبة':'متوسط','نوع السؤال':'صح وخطأ','نص السؤال':'Gen Alpha learn to use technology before they can read.','الإجابة':'صح','التفسير':'The passage says they learn technology before they can read.'},
+ {'الرمز':'SH0001','م':'4','المهارة':'فهم مقروء','صفحة الكتاب':'11','الوحدة':'Unit 1','مستوى الصعوبة':'متوسط','نوع السؤال':'إجابة قصيرة','نص السؤال':'Why do parents limit screen time for young children?','الإجابة النموذجية':'To protect their health and sleep.','إجابات مقبولة':'to protect their health|because too much screen time is unhealthy','التفسير':'Both the passage and the model answer accept this reason.'},
+ {'الرمز':'CZ0001','م':'5','المهارة':'أدوات الربط','صفحة الكتاب':'30','الوحدة':'Unit 3','مستوى الصعوبة':'صعب','نوع السؤال':'إكمال بكلمات الصندوق','نص السؤال':'Complete the paragraph with the words in the box: Traffic is bad in Cairo (1) ____ the roads are crowded. Many people (2) ____ the metro instead.','الكلمات في الصندوق':'because|however|use|avoid','نص الإجابة':'(1) because (2) use','التفسير':'Because gives the reason; use is the verb that fits the second gap.'},
+ {'الرمز':'RW0001','م':'6','المهارة':'الأزمنة','صفحة الكتاب':'42','الوحدة':'Unit 4','مستوى الصعوبة':'متوسط','نوع السؤال':'إعادة صياغة','نص السؤال':'Rewrite using the word in brackets: He visited the museum yesterday. (already)','الإجابة النموذجية':'He has already visited the museum.','التفسير':'Already is used with the present perfect.'}
+ ];
+ const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'بنك الأسئلة');XLSX.writeFile(wb,'English_question_bank_template.xlsx');
+}
+function exportBackup(){const payload={app:'Sultan English',version:1,exportedAt:new Date().toISOString(),bank,history,qStats};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'Sultan_English_backup_'+new Date().toISOString().slice(0,10)+'.json')}
+function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function clearHistory(){if(confirm('Clear the attempt history and the question statistics?')){history=[];qStats={};save(KEYS.history,history);save(KEYS.stats,qStats);renderDashboard();notify('History and statistics cleared.')}}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function openSetup(m){showView('setup');$('modeFilter').value=m}
+function setUnitChecks(v){document.querySelectorAll('#unitChecks input').forEach(x=>x.checked=v)}
+function applyUnitRange(){const u=unitList(),a=Math.min($('unitFrom').selectedIndex,$('unitTo').selectedIndex),b=Math.max($('unitFrom').selectedIndex,$('unitTo').selectedIndex);document.querySelectorAll('#unitChecks input').forEach((x,i)=>x.checked=i>=a&&i<=b)}
+function startConfigured(){const sel=[...document.querySelectorAll('#unitChecks input:checked')].map(x=>x.value);startQuiz({mode:$('modeFilter').value,unit:sel.length&&sel.length<unitList().length?sel:'all',type:$('typeFilter').value,diff:$('diffFilter').value,skill:$('skillFilter').value,marks:$('countFilter').value})}
+function balancedPick(list,count){
+ const groups={};list.forEach(q=>{const k=SKILLS.includes(q.skill)?q.skill:'Vocabulary';(groups[k]=groups[k]||[]).push(q)});
+ const keys=SKILLS.filter(k=>groups[k]&&groups[k].length);
+ if(!keys.length)return shuffle(list).slice(0,count);
+ const wsum=keys.reduce((a,k)=>a+(SKILL_WEIGHTS[k]||0),0)||keys.length;
+ const picks=[];keys.forEach(k=>{const n=Math.round(count*(SKILL_WEIGHTS[k]||0)/wsum);picks.push(...shuffle(groups[k]).slice(0,n))});
+ let out=shuffle(picks);
+ if(out.length<count){const used=new Set(out.map(q=>q.id));out=out.concat(shuffle(list.filter(q=>!used.has(q.id))).slice(0,count-out.length))}
+ return out.slice(0,count)}
+const PAPER={objShare:30,essayShare:70,essayMarks:2,objMarks:1,defaultMarks:20};
+function isEssayType(t){return ['listening','short','writing','reading','story','dialogue','correction','rewrite'].includes(t)}
+function isEssayQ(q){return !!q&&(q.type==='story'||q.type==='reading'||(q.type==='short'&&(q.answerText||'').length>60))}
+function qMarks(q){if(q.type==='listening')return (q.prompts||[]).length||3;if(q.type==='image')return (q.marks||[]).length||5;return isEssayType(q.type)?PAPER.essayMarks:PAPER.objMarks}
+function paperMixPick(list,marksTarget){
+ const target=Number(marksTarget)||PAPER.defaultMarks;
+ const obj=list.filter(q=>!['listening','image'].includes(q.type)&&!isEssayType(q.type));
+ const ess=list.filter(q=>isEssayType(q.type));
+ if(!obj.length||!ess.length)return {list:list.slice(0,target),mix:null};
+ const objMarks=Math.round(target*PAPER.objShare/100),essMarks=target-objMarks;
+ const wantO=Math.max(1,Math.round(objMarks/PAPER.objMarks)),wantE=Math.max(1,Math.round(essMarks/PAPER.essayMarks));
+ let oc=Math.min(obj.length,wantO),ec=Math.min(ess.length,wantE);
+ const shortO=wantO-oc,shortE=wantE-ec;
+ if(shortO>0&&ess.length>ec)ec=Math.min(ess.length,ec+Math.ceil(shortO*PAPER.objMarks/PAPER.essayMarks));
+ if(shortE>0&&obj.length>oc)oc=Math.min(obj.length,oc+Math.ceil(shortE*PAPER.essayMarks/PAPER.objMarks));
+ const picks=obj.slice(0,oc).concat(ess.slice(0,ec));
+ const om=oc*PAPER.objMarks,em=ec*PAPER.essayMarks,tm=om+em||1;
+ return {list:shuffle(picks),mix:{objCount:oc,essCount:ec,objMarks:om,essMarks:em,total:om+em,objPct:Math.round(om/tm*100),essPct:100-Math.round(om/tm*100)}};
+}
+
+/* ============================ practice quiz ============================ */
+function renderQuizMix(){
+ const el=$('quizMix');if(!el)return;
+ if(quiz&&quiz.mix){const m=quiz.mix;el.textContent='Session split in the paper shape: objective '+m.objMarks+' marks ('+m.objPct+'%) • written '+m.essMarks+' marks ('+m.essPct+'%) • total '+m.total+' marks';el.classList.remove('hide')}
+ else el.classList.add('hide');
+}
+function startQuiz(opts={}){
+ bank=withListening(bank);
+ if(!bank.length){noBankMsg();return}
+ let list=[...bank];
+ if(opts.mode==='mistakes'){const s=new Set(lastMistakes);list=list.filter(q=>s.has(q.id));if(!list.length){notify('There are no mistakes from the last test.');return}}
+ else{
+  if(Array.isArray(opts.unit))list=list.filter(q=>opts.unit.includes(q.unit));else if(opts.unit&&opts.unit!=='all')list=list.filter(q=>q.unit===opts.unit);
+  if(opts.type&&opts.type!=='all')list=list.filter(q=>q.type===opts.type);
+  if(opts.diff&&opts.diff!=='all')list=list.filter(q=>q.diff===opts.diff);
+  if(opts.skill&&opts.skill!=='all')list=list.filter(q=>q.skill===opts.skill);
+  if(!(opts.withText??withText()))list=list.filter(q=>!q.needsText||!!q.passage||/Passage|Question:/i.test(q.originalQuestion||q.question));
+  if(opts.mode==='weak')list=list.filter(q=>{const s=qStats[q.id];return s&&s.seen>0&&(s.last===0||s.correct/s.seen<0.7)});
+ }
+ if(!list.length){notify(opts.mode==='weak'?'No weak questions are recorded yet.':'No questions match the chosen filters (try including questions that need a passage).');return}
+ list=shuffle(list);
+ const acc=x=>x?.seen?x.correct/x.seen:null;
+ if(opts.mode==='weak')list.sort((a,b)=>(acc(qStats[a.id])??1)-(acc(qStats[b.id])??1));
+ else if(opts.mode==='adaptive'){
+  const ss=skillStats(),sk=q=>{const x=ss[q.skill];return x&&x.seen>=3?1-x.correct/x.seen:0.35};
+  const score=q=>{const s=qStats[q.id];return (s?.seen?(1-s.correct/s.seen)+(s.last===0?0.2:0):0.65)+0.4*sk(q)};
+  list.sort((a,b)=>score(b)-score(a));
+ }
+ const size=opts.marks??opts.count;
+ const mixedMode=(!opts.mode||opts.mode==='custom'||opts.mode==='adaptive');
+ let mix=null;
+ if(size==='all'||opts.mode==='all'){/* the whole session, no mixing */}
+ else if(mixedMode&&(!opts.type||opts.type==='all')){
+  const picked=paperMixPick(list,size);list=picked.list;mix=picked.mix;
+ }else{
+  const n=Number(size)||PAPER.defaultMarks;
+  if(opts.mode==='balanced')list=balancedPick(list,n);else list=list.slice(0,n);
+ }
+ quiz={questions:list,index:0,answers:[],locked:false,pending:false,mode:opts.mode||'custom',mix,started:Date.now(),plays:{}};
+ showView('quiz');renderQuizMix();renderQuestion();
+}
+/* ---------- listening player ---------- */
+function listenHTML(q,prefix){
+ return `<div class="rounded-2xl border-2 border-teal-200 bg-teal-bg p-4">
+  <div class="flex flex-wrap items-center gap-3">
+   <button type="button" id="${prefix}Play" class="btn bg-teal-primary hover:bg-teal-light text-white font-black px-5 py-3 rounded-xl">▶ Play recording</button>
+   <div class="text-sm font-bold text-teal-dark">Plays used: <span id="${prefix}Plays">0</span> / 2</div>
+  </div>
+  <div class="progress mt-3"><span id="${prefix}Bar" style="width:0%"></span></div>
+  <audio id="${prefix}Audio" src="${escapeHTML(q.audio)}" preload="auto"></audio>
+  <p class="text-xs muted mt-2">The recording plays twice only, as in the exam hall: no rewinding and no third play.</p>
+ </div>`;
+}
+function listenWire(q,prefix,startPlays,onPlay){
+ const btn=$(prefix+'Play'),audio=$(prefix+'Audio'),cnt=$(prefix+'Plays'),bar=$(prefix+'Bar');
+ if(!btn||!audio)return;
+ let plays=Number(startPlays)||0;
+ const paint=()=>{cnt.textContent=plays;btn.disabled=plays>=2;btn.classList.toggle('opacity-50',plays>=2);btn.textContent=plays>=2?'Recording finished (2 of 2)':'▶ Play recording ('+(2-plays)+' left)'};
+ paint();
+ btn.onclick=()=>{
+  if(plays>=2)return;
+  plays++;paint();if(onPlay)onPlay(plays);
+  try{audio.pause();audio.currentTime=0;const pr=audio.play();if(pr&&pr.catch)pr.catch(()=>notify('The recording could not start. Check your connection and try again.'))}catch(e){notify('The recording could not start. Check your connection and try again.')}
+ };
+ audio.onended=()=>{bar.style.width='100%'};
+ audio.ontimeupdate=()=>{if(audio.duration)bar.style.width=Math.min(100,audio.currentTime/audio.duration*100)+'%'};
+}
+function listeningAnswersHTML(q){
+ return `<div class="space-y-3 mt-3">${(q.prompts||[]).map(p=>`<div><label class="block font-bold text-sm mb-1">${p.n}. ${escapeHTML(p.text)}</label><textarea data-lprompt="${p.n}" rows="2" class="w-full border border-slate-300 rounded-xl p-3 text-base" placeholder="Write your answer"></textarea></div>`).join('')}</div>`;
+}
+function listeningScriptHTML(q){
+ return `<details class="teacher-only mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3"><summary class="font-bold text-sm text-amber-900">Teacher only — listening script</summary><div class="text-sm leading-7 mt-2 whitespace-pre-wrap">${escapeHTML(q.script||'')}</div></details>`;
+}
+function renderQuestion(){
+ const q=quiz.questions[quiz.index];quiz.locked=false;quiz.pending=false;
+ $('quizUnit').textContent=unitName(q.unit);$('qNum').textContent=quiz.index+1;$('qTotal').textContent=quiz.questions.length;
+ $('quizProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('qType').textContent=typeName(q.type);$('qDiff').textContent=diffName(q.diff);$('qSkill').textContent=q.skill;
+ const pg=$('qPage');if(q.page){pg.textContent='📖 book page '+q.page;pg.classList.remove('hide')}else pg.classList.add('hide');
+ const pb=$('passageBox');
+ if(q.passage||q.context){pb.innerHTML=(q.context?'<b>Situation:</b><div dir="auto" class="mt-1 text-base leading-7">'+escapeHTML(q.context)+'</div>':'')+(q.passage?'<b>Passage:</b><div dir="auto" class="mt-1 text-base leading-8 whitespace-pre-wrap">'+escapeHTML(q.passage)+'</div>':'');pb.classList.remove('hide')}
+ else if(q.needsText){pb.innerHTML='📖 This question needs a passage from the book'+(q.page?` — open page <b>${escapeHTML(q.page)}</b> and read it before you answer.`:'.');pb.classList.remove('hide')}
+ else pb.classList.add('hide');
+ $('questionText').textContent=q.type==='cloze'?'Complete the paragraph with the right word for each gap:':q.question;
+ $('feedback').className='hide rounded-2xl p-4 leading-8';$('checkBtn').classList.remove('hide');$('nextBtn').classList.add('hide');
+ const area=$('answerArea');
+ if(q.type==='mcq'||q.type==='tf'){
+  const opts=q.type==='mcq'?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'True',idx:true},{v:'False',idx:false}];
+  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-left rounded-xl p-4 flex gap-3 items-center"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'ABCD'[o.idx]:i+1}</span><span dir="auto">${escapeHTML(o.v)}</span></button>`).join('');
+  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(quiz.locked)return;area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quiz.currentAnswer=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true'}));
+ }else if(q.type==='listening'){
+  area.innerHTML=listenHTML(q,'qp')+listeningAnswersHTML(q)+listeningScriptHTML(q);
+  listenWire(q,'qp',quiz.plays[q.id]||0,n=>{quiz.plays[q.id]=n});
+ }else if(q.type==='short'||q.type==='correction'||q.type==='reading'||q.type==='story'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">${q.type==='correction'?'Write the correct word or form':q.type==='reading'?'Answer from the passage':q.type==='story'?'Answer the story question':'Write your answer'}</label><textarea id="shortAnswer" dir="auto" rows="${q.type==='reading'||q.type==='story'?3:1}" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Write your answer here..."></textarea>`;
+ }else if(q.type==='dialogue'){
+  const filled=q.question.split(/(\(\d+\)\s*\.{2,})/g).map(part=>{const m=part.match(/^\((\d+)\)\s*\.{2,}$/);return m?`<span class="inline-flex items-center gap-1 mx-1"><b>(${m[1]})</b><input data-dialogue="${m[1]}" dir="ltr" class="border border-teal-300 rounded-lg p-2 w-full min-w-40" placeholder="Answer ${m[1]}"></span>`:escapeHTML(part)}).join('');
+  area.innerHTML=`<div dir="auto" class="leading-10 whitespace-pre-wrap text-base">${filled}</div><p class="text-xs muted">Answer each gap on its own. The recorded alternatives for each gap are accepted.</p>`;
+ }else if(q.type==='writing'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">Write your piece</label><textarea id="shortAnswer" dir="auto" rows="8" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Write 90 to 110 words..."></textarea><div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm leading-7"><b>Marking criteria (100 points)</b><p>Content and task 25 • Organisation 25 • Grammar 25 • Vocabulary 25</p><p class="text-xs mt-1">After you write, you compare your piece with the model and the criteria and mark yourself on each one. The app never claims to mark writing automatically.</p></div><div class="grid sm:grid-cols-2 gap-3">${q.rubric.map(r=>`<label class="text-sm font-bold">${r.label} (${r.weight})<input type="number" min="0" max="${r.weight}" step="1" data-rubric="${r.key}" class="block w-full border rounded-lg p-2 mt-1" placeholder="0 to ${r.weight}"></label>`).join('')}</div>`;
+ }else if(q.type==='rewrite'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">Write your answer as a full sentence</label><textarea id="shortAnswer" dir="ltr" rows="2" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Type your answer here..."></textarea><p class="text-xs muted">Marking ignores punctuation, capital letters and contractions (isn't = is not). If your wording differs, you compare it with the model and mark yourself.</p>`;
+ }else if(q.type==='cloze'){
+  const html=escapeHTML(q.question).replace(/\((\d+)\)\s*_+/g,(m,n)=>`<b class="text-teal-primary">(${n})</b> <select data-blank="${n}" class="border border-slate-300 rounded-lg px-2 py-1 bg-white mx-1"><option value="">— choose —</option>${q.words.map(w=>`<option>${escapeHTML(w)}</option>`).join('')}</select>`);
+  area.innerHTML=`<div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><b class="text-sm">📦 Word box:</b><div class="flex flex-wrap gap-2 mt-2 ltr">${q.words.map(w=>`<span class="tag" style="background:#FEF3C7;color:#92400E">${escapeHTML(w)}</span>`).join('')}</div></div><div dir="auto" class="text-lg leading-[2.8rem] mt-3">${html}</div>`;
+ }else if(q.type==='image'){
+  const rows=(q.marks||[]).map(m=>`<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${escapeHTML(m.prompt||('Item '+m.n))}</div><input data-mark="${m.n}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="${m.prompt?'Write the answer':'Write the name of item '+m.n}"></div></div>`).join('');
+  area.innerHTML=`<figure class="bg-slate-50 border border-slate-200 rounded-2xl p-2"><img src="${escapeHTML(q.image)}" alt="Question picture" class="w-full max-h-[620px] object-contain rounded-xl bg-white"><figcaption class="text-xs muted p-2 text-center">Picture • ${q.marks.length} numbered items • if the picture does not show, check that the path works</figcaption></figure><p class="text-xs muted">Answer each number on its own. Every item carries its own mark and the recorded alternatives are accepted.</p><div class="space-y-3">${rows}</div>`;
+ }else if(q.type==='matching'){
+  area.innerHTML=shuffle(q.pairs).map((p,i)=>`<div class="grid grid-cols-2 gap-3 items-center"><div class="bg-teal-bg rounded-xl p-3 font-bold">${escapeHTML(p.left)}</div><select data-match="${i}" data-left="${escapeHTML(p.left)}" class="border border-slate-300 rounded-xl p-3 bg-white"><option value="">Choose the match</option>${shuffle(q.pairs.map(x=>x.right)).map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join('')}</select></div>`).join('');
+ }else if(q.type==='ordering'){
+  area.innerHTML=`<p class="text-sm muted">Put the items in order using the numbers 1 to ${q.items.length}.</p>`+shuffle(q.items.map((v,i)=>({v,original:i}))).map(x=>`<div class="grid grid-cols-[1fr_90px] gap-3 items-center"><div class="border rounded-xl p-3">${escapeHTML(x.v)}</div><input type="number" min="1" max="${q.items.length}" data-order="${x.original}" class="border rounded-xl p-3" placeholder="Order"></div>`).join('');
+ }
+ delete quiz.currentAnswer;
+}
+function getCurrentAnswer(q){
+ if(q.type==='mcq'||q.type==='tf')return quiz.currentAnswer;
+ if(q.type==='listening')return [...$('answerArea').querySelectorAll('[data-lprompt]')].map(x=>({n:Number(x.dataset.lprompt),v:x.value.trim()}));
+ if(['short','rewrite','correction','reading','story','writing'].includes(q.type))return $('shortAnswer')?.value.trim()||'';
+ if(q.type==='dialogue')return [...$('answerArea').querySelectorAll('[data-dialogue]')].map(x=>({n:Number(x.dataset.dialogue),v:x.value.trim()}));
+ if(q.type==='cloze')return [...$('answerArea').querySelectorAll('[data-blank]')].sort((a,b)=>a.dataset.blank-b.dataset.blank).map(x=>x.value);
+ if(q.type==='image')return [...$('answerArea').querySelectorAll('[data-mark]')].map(x=>({n:Number(x.dataset.mark),v:x.value.trim()}));
+ if(q.type==='matching')return [...$('answerArea').querySelectorAll('[data-match]')].map(x=>({left:x.dataset.left,right:x.value}));
+ if(q.type==='ordering'){const inputs=[...$('answerArea').querySelectorAll('[data-order]')];const arr=[];inputs.forEach(x=>arr[Number(x.dataset.order)]=Number(x.value));return arr}
+}
+function flexibleTextMatch(answer,accepted,user){const n=x=>normEn(x).replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();const u=n(user);const choices=[answer,...(accepted||[])].flatMap(x=>splitAlternatives(x)).map(n).filter(Boolean);if(choices.some(x=>x===u))return true;const target=n(answer);const stop=new Set(['the','and','for','with','that','this','from','they','them','their','there','what','when','where','which','who','how','why','are','was','were','is','am','be','been','being','have','has','had','does','did','do','can','could','should','would','will','to','of','in','on','at','by','as','it','its','a','an','or','but','if','because']);const words=[...new Set(target.split(' ').filter(w=>w.length>2&&!stop.has(w)))];if(words.length>=2){const hits=words.filter(w=>u.includes(w)).length;return hits/words.length>=0.65}return false}
+function normAr(v){return String(v??'')
+ .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim().toLowerCase()}
+function markOk(given,accepted){const u=normAr(given);if(!u)return false;
+ const list=(accepted||[]).map(normAr).filter(Boolean);
+ if(list.some(x=>x===u))return true;
+ const ut=u.split(' ');
+ return list.some(x=>{const xt=x.split(' ');return xt.length>ut.length&&ut.length>=1&&xt.slice(xt.length-ut.length).join(' ')===u&&ut.some(w=>w.length>=4)})}
+function markGrade(q,a){const given=Array.isArray(a)?a:[];
+ const rows=(q.marks||[]).map(m=>{const g=String((given.find(x=>Number(x.n)===m.n)||{}).v||'').trim();
+  return {n:m.n,ok:markOk(g,q.itemAnswers[m.n]||[]),given:g,accepted:q.itemAnswers[m.n]||[]}});
+ return {rows,correct:rows.filter(r=>r.ok).length,total:rows.length}}
+function listenGrade(q,a){const given=Array.isArray(a)?a:[];
+ const rows=(q.prompts||[]).map(p=>{const g=String((given.find(x=>Number(x.n)===p.n)||{}).v||'').trim();
+  return {n:p.n,ok:markOk(g,p.answers||[]),given:g,accepted:p.answers||[],text:p.text}});
+ return {rows,correct:rows.filter(r=>r.ok).length,total:rows.length}}
+function isCorrect(q,a){
+ if(q.type==='listening'){const g=listenGrade(q,a);return g.total>0&&g.correct===g.total}
+ if(q.type==='image'){const g=markGrade(q,a);return g.total>0&&g.correct===g.total}
+ if(q.type==='mcq')return a===q.answerIndex;if(q.type==='tf')return a===q.answer;
+ if(['short','rewrite','correction'].includes(q.type)){const f=x=>norm(normEn(x));return [q.answerText,...(q.accepted||[])].flatMap(x=>splitAlternatives(x)).map(f).filter(Boolean).includes(f(a))}
+ if(q.type==='reading'||q.type==='story')return flexibleTextMatch(q.answerText,q.accepted,a);
+ if(q.type==='cloze')return a.length===q.blanks.length&&a.every((v,i)=>normEn(v)===normEn(q.blanks[i]));
+ if(q.type==='dialogue')return Array.isArray(a)&&a.length===q.gapNums.length&&a.every(x=>(q.gapAnswers[x.n]||[]).some(v=>normEn(v)===normEn(x.v)));
+ if(q.type==='writing')return Number(a?.score)>=60;
+ if(q.type==='matching'){if(!Array.isArray(a)||a.length!==q.pairs.length)return false;const expected=new Map(q.pairs.map(p=>[norm(p.left),norm(p.right)]));const submitted=new Map(a.map(x=>[norm(x.left),norm(x.right)]));const direct=expected.size===submitted.size&&[...expected].every(([k,v])=>submitted.get(k)===v);if(direct)return true;const reversed=new Map(q.pairs.map(p=>[norm(p.right),norm(p.left)]));return reversed.size===submitted.size&&[...reversed].every(([k,v])=>submitted.get(k)===v)}
+ if(q.type==='ordering')return Array.isArray(a)&&a.length===q.items.length&&a.every((n,i)=>n===i+1);return false;
+}
+function answerDisplay(q){
+ if(q.type==='listening')return (q.prompts||[]).map(p=>`(${p.n}) ${(p.answers||[]).join(' / ')}`).join('   ');
+ if(q.type==='image')return (q.marks||[]).map(m=>`(${m.n}) ${(q.itemAnswers[m.n]||[]).join(' / ')}`).join('   ');if(q.type==='mcq')return q.options[q.answerIndex];if(q.type==='tf')return q.answer?'True':'False';if(q.type==='cloze')return q.blanks.map((b,i)=>`(${i+1}) ${b}`).join('   ');if(['short','rewrite','correction','reading','story','writing'].includes(q.type))return q.answerText||'Compare your answer with the model';if(q.type==='dialogue')return q.gapNums.map(n=>`(${n}) ${(q.gapAnswers[n]||[]).join(' / ')}`).join('   ');if(q.type==='matching')return q.pairs.map(p=>p.left+' → '+p.right).join(', ');if(q.type==='ordering')return q.items.join(' → ');return ''}
+function checkAnswer(){
+ if(quiz.locked||quiz.pending)return;const q=quiz.questions[quiz.index],a=getCurrentAnswer(q);
+ if(a===undefined||a===''||(Array.isArray(a)&&a.some(x=>x===''||!x||Number.isNaN(x)||x.v===''))){notify('Answer the question first.');return}
+ if(q.type==='writing'){const scores=[...$('answerArea').querySelectorAll('[data-rubric]')].map(x=>({key:x.dataset.rubric,value:Number(x.value),max:Number(x.max)}));if(scores.length!==4||scores.some(x=>x.value<0||x.value>x.max||!Number.isFinite(x.value))){notify('Enter a valid mark for each criterion, from zero to its maximum.');return}a={text:a,score:scores.reduce((t,x)=>t+x.value,0),scores};}
+ const ok=isCorrect(q,a);
+ if((['rewrite','reading','story','listening'].includes(q.type)||isEssayQ(q))&&!ok){
+  quiz.pending=true;quiz.pendingAns=a;$('checkBtn').classList.add('hide');
+  const fb=$('feedback');fb.className='rounded-2xl p-4 leading-8 bg-amber-50 text-amber-900';
+  fb.innerHTML=`<b>${q.type==='rewrite'?'Compare your sentence with the model:':q.type==='listening'?'Compare your answers with the model:':isEssayQ(q)?'Compare your answer with the model, then mark yourself:':'Your answer may be right in other words. Compare it with the model:'}</b><div class="mt-1"><b>Model:</b> <span dir="auto">${escapeHTML(answerDisplay(q))}</span></div><div><b>Your answer:</b> <span dir="auto">${escapeHTML(Array.isArray(a)?a.map(x=>'('+x.n+') '+x.v).join('   '):a)}</span></div><div class="text-sm mt-1">${isEssayQ(q)?'Did you make the main points that appear in the model?':'There may be more than one correct wording. Is your answer right in meaning and grammar?'}</div><div class="flex gap-2 mt-2"><button onclick="selfGrade(true)" class="btn bg-green-600 text-white font-bold px-4 py-2 rounded-xl">My answer is right ✓</button><button onclick="selfGrade(false)" class="btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl">Not right ✕</button></div>`;
+  $('answerArea').querySelectorAll('textarea').forEach(x=>x.disabled=true);return;
+ }
+ let note='';
+ if(q.type==='cloze'){const n=a.filter((v,i)=>normEn(v)===normEn(q.blanks[i])).length;note=` — ${n} of ${q.blanks.length} gaps correct`;
+  $('answerArea').querySelectorAll('select').forEach(s=>{const i=Number(s.dataset.blank)-1;s.style.borderColor=normEn(s.value)===normEn(q.blanks[i])?'#16a34a':'#dc2626'})}
+ if(q.type==='listening'){const g=listenGrade(q,a);note=` — ${g.correct} of ${g.total} answers correct`;
+  $('answerArea').querySelectorAll('[data-lprompt]').forEach(x=>{const r=g.rows.find(y=>y.n===Number(x.dataset.lprompt));x.style.borderColor=r&&r.ok?'#16a34a':'#dc2626'})}
+ if(q.type==='image'){const g=markGrade(q,a);note=` — ${g.correct} of ${g.total} items correct`;
+  $('answerArea').querySelectorAll('[data-mark]').forEach(x=>{const r=g.rows.find(y=>y.n===Number(x.dataset.mark));x.style.borderColor=r&&r.ok?'#16a34a':'#dc2626'})}
+ finalize(q,ok,a,note);
+}
+function selfGrade(c){if(!quiz.pending||quiz.locked)return;finalize(quiz.questions[quiz.index],c,quiz.pendingAns,' (self-marked)')}
+function finalize(q,correct,a,note){
+ quiz.locked=true;quiz.pending=false;
+ let score=correct?100:0;
+ if(q.type==='listening'){const g=listenGrade(q,a);score=Math.round(g.correct/Math.max(1,g.total)*100)}
+ if(q.type==='writing')score=Number(a.score);
+ if(q.type==='image'){const g=markGrade(q,a);score=Math.round(g.correct/Math.max(1,(q.marks||[]).length)*100)}
+ quiz.answers.push({id:q.id,correct,answer:a,score});
+ const st=qStats[q.id]||(qStats[q.id]={seen:0,correct:0});st.seen++;if(correct)st.correct++;st.last=correct?1:0;save(KEYS.stats,qStats);
+ const part=q.type==='image'?markGrade(q,a):q.type==='listening'?listenGrade(q,a):null,partial=!!part&&part.correct>0&&part.correct<part.total;
+ const fb=$('feedback');fb.classList.remove('hide');fb.className='rounded-2xl p-4 leading-8 '+(partial?'bg-amber-50 text-amber-900':correct?'bg-green-50 text-green-800':'bg-red-50 text-red-800');
+ fb.innerHTML=`<b>${partial?'Partly correct — check the items you missed':correct?'Well done, that is correct ✓':'That is not the correct answer ✕'}</b>${escapeHTML(note||'')}<div class="mt-1"><b>Model answer:</b> <span dir="auto">${escapeHTML(answerDisplay(q))}</span></div>${q.type==='writing'?`<div class="mt-1"><b>Rubric mark:</b> ${a.score}/100 — content ${a.scores[0].value}/25, organisation ${a.scores[1].value}/25, grammar ${a.scores[2].value}/25, vocabulary ${a.scores[3].value}/25</div><div class="mt-1 text-sm">Model: ${escapeHTML(q.answerText)}</div>`:''}${q.type==='dialogue'?`<div class="mt-1"><b>Gap answers:</b> ${escapeHTML(answerDisplay(q))}</div>`:''}${q.type==='listening'?(()=>{const g=listenGrade(q,a);return `<div class="mt-2 space-y-1">${g.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} your answer: ${escapeHTML(r.given||'—')} • model: ${escapeHTML(r.accepted.join(' / '))}</div>`).join('')}</div>`})():''}${q.type==='image'?(()=>{const g=markGrade(q,a);return `<div class="mt-2 space-y-1">${g.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} your answer: ${escapeHTML(r.given||'—')} • correct: ${escapeHTML(r.accepted.join(' / '))}</div>`).join('')}</div>`})():''}${q.explanation?`<div class="mt-1"><b>Why:</b> ${escapeHTML(q.explanation)}</div>`:''}${q.review?'<div class="mt-1 text-xs">⚠ This answer or wording is still being checked by the teacher.</div>':''}`;
+ $('answerArea').querySelectorAll('button,select,input,textarea').forEach(x=>x.disabled=true);
+ if(q.type==='mcq')$('answerArea').querySelectorAll('button').forEach(b=>{if(Number(b.dataset.value)===q.answerIndex)b.classList.add('correct');else if(b.classList.contains('selected')&&!correct)b.classList.add('wrong')});
+ $('checkBtn').classList.add('hide');$('nextBtn').classList.remove('hide');$('nextBtn').textContent=quiz.index===quiz.questions.length-1?'See the result':'Next question →';
+}
+function nextQuestion(){if(!quiz.locked)return;if(quiz.index<quiz.questions.length-1){quiz.index++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){
+ const correct=quiz.answers.filter(x=>x.correct).length,total=quiz.questions.length,percent=Math.round(quiz.answers.reduce((sum,x)=>sum+(Number.isFinite(x.score)?x.score:(x.correct?100:0)),0)/total);
+ $('resultPercent').textContent=percent;$('resultCorrect').textContent=correct;$('resultWrong').textContent=total-correct;$('resultTotal').textContent=total;
+ $('resultSummary').textContent=percent>=90?'Excellent. Keep going.':percent>=75?'Very good. Review the mistakes to lock the skills in.':percent>=50?'A fair start. You need more practice.':'Do not worry: use the mistake review and try again.';
+ const mistakes=quiz.questions.map((q,i)=>({q,a:quiz.answers[i]})).filter(x=>!x.a?.correct);lastMistakes=mistakes.map(x=>x.q.id);
+ const by={};quiz.questions.forEach((q,i)=>{const o=by[q.skill]||(by[q.skill]={c:0,t:0});o.t++;if(quiz.answers[i]?.correct)o.c++});
+ const skills=`<h3 class="font-black text-lg text-teal-dark mt-4">Your performance by skill</h3><div class="flex flex-wrap gap-2">${Object.entries(by).map(([k,o])=>`<span class="tag">${escapeHTML(k)}: ${o.c}/${o.t}</span>`).join('')}</div>`;
+ $('resultReview').innerHTML=skills+(mistakes.length?`<h3 class="font-black text-lg text-teal-dark mt-4">Questions to review</h3>`+mistakes.map(x=>`<div class="border border-red-100 bg-red-50 rounded-xl p-3"><b dir="auto">${escapeHTML(x.q.type==='cloze'?'(cloze) '+x.q.question.slice(0,80)+'…':x.q.question)}</b><div class="text-sm mt-1" dir="auto">Correct: ${escapeHTML(answerDisplay(x.q))}</div></div>`).join(''):'<p class="text-green-700 font-bold mt-4">No mistakes at all. Excellent.</p>');
+ history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total,correct,percent,mode:quiz.mode});history=history.slice(0,100);save(KEYS.history,history);showView('result');
+}
+function quitQuiz(){if(confirm('End the test without saving a result?')){quiz=null;showView('dashboard')}}
+function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});restoreExamState();renderDashboard()}
+
+/* ==================== the term paper: the English 2026/2027 shape ==================== */
+const TERM={key:'en_exam_v1',minutes:120,marks:30,objective:9,written:21,
+ sections:[
+  {key:'q1',label:'Q1 · Listening',type:'listening',marks:3},
+  {key:'q2',label:'Q2 · Vocabulary',type:'mcq',marks:4},
+  {key:'q3',label:'Q3 · Cloze',type:'cloze',marks:4},
+  {key:'q4',label:'Q4 · Reading',type:'reading',marks:5},
+  {key:'q5',label:'Q5 · Story',type:'story',marks:3},
+  {key:'q6',label:'Q6 · Rewrite',type:'rewrite',marks:4},
+  {key:'q7',label:'Q7 · Dialogue',type:'dialogue',marks:3},
+  {key:'q8',label:'Q8 · Writing',type:'writing',marks:4}]};
+let exam=null,examTimer=null,termDraft=null;
+const roundMark=x=>Math.round(x*2)/2;
+const fmtMark=x=>{const n=roundMark(x);return Number.isInteger(n)?String(n):n.toFixed(1)};
+
+function termPools(){
+ const pools={listening:[],mcq:{},cloze:[],reading:{},story:[],rewrite:[],dialogue:[],writing:[]};
+ (bank||[]).forEach(q=>{
+  if(q.type==='listening'){pools.listening.push(q);return}
+  const u=unitKey(q.unit);
+  if(UNIT_KEYS.indexOf(u)<0)return;
+  if((q.type==='mcq'||q.type==='reading')&&q.passage)(pools.reading[u]=pools.reading[u]||[]).push(q);
+  else if(q.type==='mcq'&&Array.isArray(q.options)&&q.options.filter(Boolean).length>=3){(pools.mcq[u]=pools.mcq[u]||[]).push(q)}
+  else if(q.type==='cloze'&&(q.blanks||[]).length>=4)pools.cloze.push(q);
+  else if(q.type==='story'&&q.answerText)pools.story.push(q);
+  else if(q.type==='rewrite'&&q.answerText)pools.rewrite.push(q);
+  else if(q.type==='dialogue'&&(q.gapNums||[]).length>=3)pools.dialogue.push(q);
+  else if(q.type==='writing'&&q.answerText)pools.writing.push(q);
+ });
+ return pools;
+}
+function spreadPicks(byUnit,count){
+ const keys=shuffle(UNIT_KEYS.filter(u=>(byUnit[u]||[]).length));
+ const queues=keys.map(u=>shuffle(byUnit[u]));
+ const out=[];
+ for(let round=0;out.length<count&&round<40;round++){
+  for(const q of queues){if(out.length>=count)break;const item=q[round];if(item)out.push(item)}
+ }
+ return out;
+}
+function pickReading(pools,target){
+ // One unseen passage carries the whole reading question: two multiple-choice items
+ // at half a mark each and open questions at one mark, and the last open question
+ // takes whatever remains so the section lands exactly on its marks.
+ const groups=[];
+ Object.keys(pools.reading).forEach(u=>{
+  const byPassage=new Map();
+  pools.reading[u].forEach(q=>{const k=(q.passage||'').slice(0,140);if(!byPassage.has(k))byPassage.set(k,[]);byPassage.get(k).push(q)});
+  byPassage.forEach((list,key)=>groups.push({unit:u,list}));
+ });
+ groups.sort((a,b)=>b.list.length-a.list.length);
+ for(const g of groups){
+  const withOpts=shuffle(g.list.filter(q=>Array.isArray(q.options)&&q.options.filter(Boolean).length>=3)).slice(0,2);
+  const open=shuffle(g.list.filter(q=>!(Array.isArray(q.options)&&q.options.filter(Boolean).length>=3)));
+  if(!open.length)continue;
+  const picked=[];
+  withOpts.forEach(q=>picked.push({q,marks:0.5,obj:true}));
+  let sum=picked.reduce((a,x)=>a+x.marks,0);
+  for(const q of open){if(sum>=target)break;picked.push({q,marks:1,obj:false});sum+=1}
+  if(sum<target){const last=picked[picked.length-1];if(last&&!last.obj){last.marks=roundMark(last.marks+(target-sum));sum=target}}
+  if(Math.abs(sum-target)<0.001&&picked.length>=3)return picked;
+ }
+ return null;
+}
+function buildTermPaper(){
+ const pools=termPools(),issues=[],sections=[];
+ let n=0;
+ const mk=(q,marks,obj)=>({key:'it'+(++n),qid:q.id,type:q.type,marks,obj:!!obj,unit:unitKey(q.unit),q});
+
+ const listenSet=pools.listening.length?shuffle(pools.listening)[0]:null;
+ if(!listenSet)issues.push('No listening set is available. The listening sets live in listening.js next to index.html.');
+ const listenItems=listenSet?[mk(listenSet,3,false)]:[];
+ sections.push({key:'q1',label:'Q1 · Listening',type:'listening',marks:3,items:listenItems});
+
+ const vocabPools={};UNIT_KEYS.forEach(u=>{vocabPools[u]=(pools.mcq[u]||[]).filter(q=>q.skill==='Vocabulary')});
+ let mcqPicks=spreadPicks(vocabPools,4);
+ if(mcqPicks.length<4)mcqPicks=spreadPicks(pools.mcq,4);
+ if(mcqPicks.length<4)issues.push('The bank has '+mcqPicks.length+' usable multiple-choice items and Q2 needs 4.');
+ const mcqItems=mcqPicks.map(q=>mk(q,1,true));
+ sections.push({key:'q2',label:'Q2 · Vocabulary',type:'mcq',marks:4,items:mcqItems});
+
+ const clozeFour=shuffle(pools.cloze.filter(q=>(q.blanks||[]).length===4));
+ const clozeQ=clozeFour[0]||shuffle(pools.cloze)[0]||null;
+ if(!clozeQ)issues.push('The bank has no cloze paragraph with four gaps, and Q3 needs one.');
+ const clozeItems=clozeQ?[mk(clozeQ,4,true)]:[];
+ sections.push({key:'q3',label:'Q3 · Cloze',type:'cloze',marks:4,items:clozeItems});
+
+ const reading=pickReading(pools,5);
+ if(!reading)issues.push('No reading passage in the bank has enough questions for the five-mark reading question.');
+ const readingItems=reading?reading.map(x=>mk(x.q,x.marks,x.obj)):[];
+ sections.push({key:'q4',label:'Q4 · Reading',type:'reading',marks:5,items:readingItems});
+
+ const storyPicks=spreadPicks((()=>{const o={};pools.story.forEach(q=>{const u=unitKey(q.unit);(o[u]=o[u]||[]).push(q)});return o})(),3);
+ if(storyPicks.length<3)issues.push('The bank has '+storyPicks.length+' story questions and Q5 needs 3.');
+ const storyItems=storyPicks.map(q=>mk(q,1,false));
+ sections.push({key:'q5',label:'Q5 · Story',type:'story',marks:3,items:storyItems});
+
+ const rewritePicks=spreadPicks((()=>{const o={};pools.rewrite.forEach(q=>{const u=unitKey(q.unit);(o[u]=o[u]||[]).push(q)});return o})(),4);
+ if(rewritePicks.length<4)issues.push('The bank has '+rewritePicks.length+' rewrite sentences and Q6 needs 4.');
+ const rewriteItems=rewritePicks.map(q=>mk(q,1,false));
+ sections.push({key:'q6',label:'Q6 · Rewrite',type:'rewrite',marks:4,items:rewriteItems});
+
+ const dlgThree=shuffle(pools.dialogue.filter(q=>(q.gapNums||[]).length===3));
+ const dlgQ=dlgThree[0]||shuffle(pools.dialogue)[0]||null;
+ if(!dlgQ)issues.push('The bank has no dialogue with three gaps, and Q7 needs one.');
+ const dlgItems=dlgQ?[mk(dlgQ,3,false)]:[];
+ sections.push({key:'q7',label:'Q7 · Dialogue',type:'dialogue',marks:3,items:dlgItems});
+
+ const writeQ=shuffle(pools.writing)[0]||null;
+ if(!writeQ)issues.push('The bank has no writing task, and Q8 needs one.');
+ const writeItems=writeQ?[mk(writeQ,4,false)]:[];
+ sections.push({key:'q8',label:'Q8 · Writing',type:'writing',marks:4,items:writeItems});
+
+ const total=sections.reduce((a,s)=>a+s.items.reduce((b,i)=>b+i.marks,0),0);
+ if(Math.abs(total-TERM.marks)>0.001)issues.push('The questions available add up to '+fmtMark(total)+' marks, not '+TERM.marks+'.');
+ if(issues.length)return {ok:false,issues};
+ const obj=roundMark(sections.reduce((a,s)=>a+s.items.filter(i=>i.obj).reduce((b,i)=>b+i.marks,0),0));
+ return {ok:true,issues:[],paper:{sections,total:roundMark(total),objective:obj,written:roundMark(total-obj),createdAt:Date.now()}};
+}
+function paperSplit(paper){
+ const total=paper.sections.reduce((a,s)=>a+s.items.reduce((b,i)=>b+i.marks,0),0)||1;
+ const obj=paper.sections.reduce((a,s)=>a+s.items.filter(i=>i.obj).reduce((b,i)=>b+i.marks,0),0);
+ return {total:roundMark(total),objective:roundMark(obj),written:roundMark(total-obj),objPct:Math.round(obj/total*100),writtenPct:100-Math.round(obj/total*100)};
+}
+function termUnitTotals(paper){
+ const o={};UNIT_KEYS.forEach(u=>o[u]=0);
+ paper.sections.forEach(s=>s.items.forEach(it=>{o[it.unit]=(o[it.unit]||0)+it.marks}));
+ return o;
+}
+function prepareTermCard(){
+ const box=$('termReady'),btn=$('termStart'),res=$('termResume'),sum=$('termSummary');
+ if(!box||!btn)return;
+ const r=buildTermPaper();termDraft=r.ok?r.paper:null;
+ if(r.ok){
+  const dist=termUnitTotals(r.paper),sp=paperSplit(r.paper);
+  const lines=UNIT_KEYS.map(u=>`${u}: <b>${fmtMark(dist[u]||0)}</b>`).join(' • ');
+  box.innerHTML=`<div class="rounded-xl bg-green-50 border border-green-200 p-3 text-sm leading-7"><b>The bank can build a full paper.</b><div class="mt-1">${r.paper.sections.length} questions • <b>${fmtMark(sp.total)}</b> marks • objective ${fmtMark(sp.objective)} (${sp.objPct}%) • written ${fmtMark(sp.written)} (${sp.writtenPct}%).</div><div class="mt-1">Marks by unit: ${lines}</div></div>`;
+  btn.disabled=false;btn.classList.remove('opacity-50');
+  if(sum)sum.textContent='Ready: '+fmtMark(sp.total)+' marks • '+(TERM.minutes/60)+' hours';
+ }else{
+  box.innerHTML=`<div class="rounded-xl bg-red-50 border border-red-200 p-3 text-sm leading-7"><b>The current bank cannot build the term paper.</b><ul class="list-disc pl-5 mt-1">${r.issues.map(i=>'<li>'+escapeHTML(i)+'</li>').join('')}</ul><p class="mt-1">The app never builds a short paper. Update the bank from the "Update Excel bank" button and try again.</p></div>`;
+  btn.disabled=true;btn.classList.add('opacity-50');
+  if(sum)sum.textContent='Bank incomplete';
+ }
+ if(res){
+  if(exam&&!exam.submitted){res.classList.remove('hide');res.innerHTML=`<button onclick="resumeExam()" class="btn w-full bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">⏳ Resume the paper in progress</button>`}
+  else if(exam&&exam.submitted&&exam.result){res.classList.remove('hide');res.innerHTML=`<button onclick="showView('examResult')" class="btn w-full border border-teal-300 text-teal-dark font-black py-3 rounded-xl">Show the last term result</button>`}
+  else{res.classList.add('hide');res.innerHTML=''}
+ }
+}
+function openTermExam(){showView('setup');prepareTermCard();setTimeout(()=>{const c=$('termCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+function startTermExam(){
+ if(!termDraft)prepareTermCard();
+ if(!termDraft){notify('The current bank cannot build the term paper.');return}
+ if(exam&&!exam.submitted&&!confirm('A paper is already in progress. Cancel it and start a new one?'))return;
+ exam={paper:termDraft,index:0,answers:{},plays:{},startedAt:Date.now(),deadline:Date.now()+TERM.minutes*60000,submitted:false,result:null};
+ saveExamState();showView('exam');renderExam();startExamTimer();
+}
+function resumeExam(){if(!exam)return;if(exam.submitted){showView('examResult');if(exam.result)renderExamResult(exam.result,false);return}showView('exam');renderExam();startExamTimer()}
+function examItems(){const out=[];if(!exam)return out;(exam.paper.sections||[]).forEach(s=>s.items.forEach(it=>out.push(it)));return out}
+function examCurrent(){const a=examItems();return a[exam.index]||a[0]}
+function isAnswered(it){
+ const a=exam&&exam.answers?exam.answers[it.key]:undefined;
+ if(a===undefined||a===null)return false;
+ if(it.type==='listening'){const q=it.q||{};const list=Array.isArray(a)?a:[];return (q.prompts||[]).every(p=>String((list.find(x=>Number(x.n)===p.n)||{}).v||'').trim()!=='')}
+ if(it.type==='image')return Array.isArray(a)&&(it.q?.marks||[]).length>0&&(it.q.marks||[]).every(m=>String((a.find(x=>Number(x.n)===m.n)||{}).v||'').trim()!=='');
+ if(it.type==='mcq')return Number.isFinite(Number(a))&&a!=='';
+ return String(a||'').trim()!=='';
+}
+function answeredCount(){return examItems().filter(isAnswered).length}
+function saveExamState(){
+ try{
+  if(!exam){localStorage.removeItem(TERM.key);return}
+  const copy=JSON.parse(JSON.stringify(exam));
+  copy.paper.sections.forEach(s=>s.items.forEach(it=>{delete it.q}));
+  if(copy.result)copy.result=null;
+  localStorage.setItem(TERM.key,JSON.stringify(copy));
+ }catch(e){}
+}
+function restoreExamState(){
+ try{
+  const raw=localStorage.getItem(TERM.key);
+  if(!raw||exam)return;
+  const st=JSON.parse(raw);
+  if(!st||!st.paper||!st.paper.sections)return;
+  const byId=new Map(bank.map(q=>[String(q.id),q]));
+  let ok=true;
+  st.paper.sections.forEach(s=>s.items.forEach(it=>{const q=byId.get(String(it.qid));if(!q){ok=false}else it.q=q}));
+  if(!ok){localStorage.removeItem(TERM.key);return}
+  exam=st;if(!exam.plays)exam.plays={};
+  if(!exam.submitted&&Date.now()>=exam.deadline){submitExam(true,true)}
+ }catch(e){}
+}
+function fmtClock(ms){const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function startExamTimer(){
+ clearInterval(examTimer);
+ const tick=()=>{
+  if(!exam||exam.submitted){clearInterval(examTimer);examTimer=null;return}
+  const left=Math.max(0,exam.deadline-Date.now());
+  const c=$('examClock');
+  if(c){c.textContent=fmtClock(left);c.style.color=left<10*60000?'#dc2626':'#043A3B'}
+  const bar=$('examClockBar');
+  if(bar)bar.style.width=(left/(TERM.minutes*60000)*100)+'%';
+  if(left<=0){submitExam(true)}
+ };
+ tick();examTimer=setInterval(tick,1000);
+}
+function examChanged(){saveExamState();renderExamNav();renderExamAnswered()}
+function renderExamAnswered(){
+ const n=answeredCount(),t=examItems().length;
+ if($('examAnswered'))$('examAnswered').textContent=n;
+ if($('examCount'))$('examCount').textContent=t;
+}
+function renderExamNav(){
+ const el=$('examNav');if(!el||!exam)return;
+ const all=examItems(),parts=[];
+ exam.paper.sections.forEach(sec=>{
+  if(!sec.items.length)return;
+  const chips=sec.items.map(it=>{const i=all.indexOf(it),done=isAnswered(it);
+   const cls=i===exam.index?'bg-amber-300 border-amber-500 text-teal-dark':(done?'bg-teal-primary border-teal-primary text-white':'bg-white border-slate-300 text-slate-500');
+   return `<button type="button" data-i="${i}" title="${escapeHTML(sec.label)}" class="w-9 h-9 rounded-lg text-sm font-bold border ${cls}">${i+1}</button>`}).join('');
+  const marks=sec.items.reduce((a,i)=>a+i.marks,0);
+  parts.push(`<div class="w-full"><div class="text-xs font-bold muted mb-1">${escapeHTML(sec.label)} • ${fmtMark(marks)} marks</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>`);
+ });
+ el.innerHTML=parts.join('');
+ el.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>gotoExamItem(Number(b.dataset.i))));
+}
+function gotoExamItem(i){const n=examItems().length;if(i<0||i>=n)return;exam.index=i;saveExamState();renderExam()}
+function renderExam(){
+ const it=examCurrent();if(!it||!it.q)return;
+ const sec=exam.paper.sections.find(s=>s.items.indexOf(it)>=0)||{label:'',items:[]};
+ const all=examItems(),q=it.q;
+ if($('examSection'))$('examSection').textContent=sec.label+' • '+fmtMark((sec.items||[]).reduce((a,i)=>a+i.marks,0))+' marks';
+ if($('examItemNo'))$('examItemNo').textContent='Question '+(exam.index+1)+' of '+all.length;
+ if($('examItemMarks'))$('examItemMarks').textContent=fmtMark(it.marks)+' '+(it.marks===1?'mark':'marks');
+ if($('examText'))$('examText').textContent=q.question||'';
+ const area=$('examArea');
+ if(q.type==='listening'){
+  const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
+  area.innerHTML=listenHTML(q,'ep')+`<div class="space-y-3 mt-3">${(q.prompts||[]).map(p=>{const v=String((saved.find(x=>Number(x.n)===p.n)||{}).v||'');return `<div><label class="block font-bold text-sm mb-1">${p.n}. ${escapeHTML(p.text)}</label><textarea data-lprompt="${p.n}" rows="2" class="w-full border border-slate-300 rounded-xl p-3 text-base" placeholder="Write your answer">${escapeHTML(v)}</textarea></div>`}).join('')}</div>`+listeningScriptHTML(q);
+  listenWire(q,'ep',(exam.plays&&exam.plays[it.key])||0,n=>{exam.plays=exam.plays||{};exam.plays[it.key]=n;saveExamState()});
+  area.querySelectorAll('[data-lprompt]').forEach(t=>t.addEventListener('input',()=>{
+   const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==Number(t.dataset.lprompt));
+   cur.push({n:Number(t.dataset.lprompt),v:t.value});exam.answers[it.key]=cur;examChanged();
+  }));
+ }else if(q.type==='image'){
+  const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
+  const rows=(q.marks||[]).map(m=>{const v=String((saved.find(x=>Number(x.n)===m.n)||{}).v||'');
+   return `<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${escapeHTML(m.prompt||('Item '+m.n))}</div><input data-mark="${m.n}" value="${escapeHTML(v)}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="Write the name of item ${m.n}"></div></div>`}).join('');
+  area.innerHTML=`<figure class="bg-slate-50 border border-slate-200 rounded-2xl p-2"><img src="${escapeHTML(q.image)}" alt="Question picture" class="w-full max-h-[560px] object-contain rounded-xl bg-white"><figcaption class="text-xs muted p-2 text-center">Picture • ${(q.marks||[]).length} numbered items</figcaption></figure><div class="space-y-3">${rows}</div>`;
+  area.querySelectorAll('[data-mark]').forEach(inp=>inp.addEventListener('input',()=>{
+   const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==Number(inp.dataset.mark));
+   cur.push({n:Number(inp.dataset.mark),v:inp.value});exam.answers[it.key]=cur;examChanged();
+  }));
+ }else if(q.type==='mcq'){
+  const opts=q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v),saved=exam.answers[it.key];
+  area.innerHTML=opts.map(o=>`<button type="button" data-value="${o.idx}" class="choice w-full text-left rounded-xl p-4 flex gap-3 items-center ${Number(saved)===o.idx?'selected':''}"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${'ABCD'[o.idx]}</span><span dir="auto">${escapeHTML(o.v)}</span></button>`).join('');
+  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+   exam.answers[it.key]=Number(b.dataset.value);examChanged();
+  }));
+ }else if(q.type==='cloze'){
+  const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
+  const html=escapeHTML(q.question).replace(/\((\d+)\)\s*_+/g,(m,n)=>`<b class="text-teal-primary">(${n})</b> <select data-blank="${n}" class="border border-slate-300 rounded-lg px-2 py-1 bg-white mx-1"><option value="">— choose —</option>${q.words.map(w=>`<option ${normEn(w)===normEn(saved[Number(n)-1]||'')?'selected':''}>${escapeHTML(w)}</option>`).join('')}</select>`);
+  area.innerHTML=`<div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><b class="text-sm">📦 Word box:</b><div class="flex flex-wrap gap-2 mt-2 ltr">${q.words.map(w=>`<span class="tag" style="background:#FEF3C7;color:#92400E">${escapeHTML(w)}</span>`).join('')}</div></div><div dir="auto" class="text-lg leading-[2.8rem] mt-3">${html}</div>`;
+  area.querySelectorAll('[data-blank]').forEach(s=>s.addEventListener('change',()=>{
+   const arr=[...area.querySelectorAll('[data-blank]')].sort((a,b)=>a.dataset.blank-b.dataset.blank).map(x=>x.value);
+   exam.answers[it.key]=arr;examChanged();
+  }));
+ }else if(q.type==='dialogue'){
+  const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
+  const filled=q.question.split(/(\(\d+\)\s*\.{2,})/g).map(part=>{const m=part.match(/^\((\d+)\)\s*\.{2,}$/);if(!m)return escapeHTML(part);
+   const v=String((saved.find(x=>Number(x.n)===Number(m[1]))||{}).v||'');
+   return `<span class="inline-flex items-center gap-1 mx-1"><b>(${m[1]})</b><input data-dialogue="${m[1]}" value="${escapeHTML(v)}" dir="ltr" class="border border-teal-300 rounded-lg p-2 w-full min-w-40" placeholder="Answer ${m[1]}"></span>`}).join('');
+  area.innerHTML=`<div dir="auto" class="leading-10 whitespace-pre-wrap text-base">${filled}</div>`;
+  area.querySelectorAll('[data-dialogue]').forEach(inp=>inp.addEventListener('input',()=>{
+   const cur=[...area.querySelectorAll('[data-dialogue]')].map(x=>({n:Number(x.dataset.dialogue),v:x.value}));
+   exam.answers[it.key]=cur;examChanged();
+  }));
+ }else if(q.type==='writing'){
+  const saved=String(exam.answers[it.key]||'');
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">Write between 90 and 110 words</label><textarea id="examShort" dir="auto" rows="10" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Write your answer here...">${escapeHTML(saved)}</textarea><div id="examWords" class="text-xs muted mt-1">Words: ${(saved.trim()?saved.trim().split(/\s+/).length:0)}</div>`;
+  const ta=$('examShort');
+  ta.addEventListener('input',()=>{exam.answers[it.key]=ta.value;const w=$('examWords');if(w)w.textContent='Words: '+(ta.value.trim()?ta.value.trim().split(/\s+/).length:0);examChanged()});
+ }else{
+  const saved=String(exam.answers[it.key]||'');
+  const rows=q.type==='reading'||q.type==='story'?3:2;
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">Write your answer</label><textarea id="examShort" dir="auto" rows="${rows}" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Write your answer here...">${escapeHTML(saved)}</textarea>`;
+  $('examShort').addEventListener('input',e=>{exam.answers[it.key]=e.target.value;examChanged()});
+ }
+ if($('examPrev'))$('examPrev').disabled=exam.index===0;
+ if($('examNext')){
+  $('examNext').textContent=exam.index===all.length-1?'Submit the paper →':'Next question →';
+  $('examNext').onclick=()=>{if(exam.index===all.length-1)submitExam(false);else gotoExamItem(exam.index+1)};
+ }
+ renderExamNav();renderExamAnswered();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function stripArticle(s){return normAr(s).replace(/^(the|a|an)\s+/,'')}
+function shortMarks(q,given){
+ const g=stripArticle(given||'');if(!g)return 0;
+ const whole=stripArticle(q.answerText||'');
+ if(whole&&whole===g)return 1;
+ const cands=[q.answerText].concat(q.accepted||[]).flatMap(x=>splitAlternatives(x)).map(stripArticle).filter(Boolean);
+ if(cands.some(c=>c===g))return 1;
+ const gw=g.split(' ').filter(Boolean);
+ const close=cands.some(c=>{
+  if(c.length>=4&&g.length>=4&&(c.indexOf(g)>=0||g.indexOf(c)>=0))return true;
+  const cw=c.split(' ').filter(w=>w.length>=3);
+  if(!cw.length)return false;
+  const hits=cw.filter(w=>gw.indexOf(w)>=0).length;
+  return hits/cw.length>=0.6;
+ });
+ return close?0.5:0;
+}
+function termGradeItem(it,ans){
+ const q=it.q;
+ if(q.type==='listening'){const g=listenGrade(q,Array.isArray(ans)?ans:[]);const per=it.marks/Math.max(1,g.total);return {marks:roundMark(g.rows.filter(r=>r.ok).length*per),total:it.marks,rows:g.rows}}
+ if(q.type==='image'){const g=markGrade(q,Array.isArray(ans)?ans:[]);const per=it.marks/Math.max(1,g.total);return {marks:roundMark(g.rows.filter(r=>r.ok).length*per),total:it.marks,rows:g.rows}}
+ if(q.type==='mcq'){const ok=Number(ans)===q.answerIndex;return {marks:ok?it.marks:0,total:it.marks,ok}}
+ if(q.type==='cloze'){const per=it.marks/Math.max(1,(q.blanks||[]).length);const n=(q.blanks||[]).filter((b,i)=>normEn((ans||[])[i]||'')===normEn(b)).length;return {marks:roundMark(n*per),total:it.marks,ok:n===q.blanks.length,got:n,of:q.blanks.length}}
+ if(q.type==='dialogue'){const gaps=q.gapNums||[];const per=it.marks/Math.max(1,gaps.length);const n=gaps.filter(g=>(ans||[]).some(x=>Number(x.n)===g&&(q.gapAnswers[g]||[]).some(v=>normEn(v)===normEn(x.v)))).length;return {marks:roundMark(n*per),total:it.marks,ok:n===gaps.length,got:n,of:gaps.length}}
+ if(q.type==='writing')return {marks:0,total:it.marks,ok:false,self:false};
+ const f=shortMarks(q,ans);return {marks:roundMark(f*it.marks),total:it.marks,ok:f>=1};
+}
+function termModel(it){
+ const q=it.q;
+ if(q.type==='listening')return (q.prompts||[]).map(p=>'('+p.n+') '+((p.answers||[]).join(' / '))).join('   ');
+ if(q.type==='image')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
+ if(q.type==='mcq')return q.options&&q.options[q.answerIndex]?('('+'ABCD'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
+ if(q.type==='cloze')return (q.blanks||[]).map((b,i)=>'('+(i+1)+') '+b).join('   ');
+ if(q.type==='dialogue')return (q.gapNums||[]).map(n=>'('+n+') '+((q.gapAnswers[n]||[]).join(' / '))).join('   ');
+ const base=q.answerText||'';
+ const acc=(q.accepted||[]).filter(Boolean);
+ return base+(acc.length?'  •  accepted: '+acc.join(' / '):'');
+}
+function termYourAnswer(it,ans){
+ if(it.type==='listening')return (it.q.prompts||[]).map(p=>'('+p.n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===p.n)||{}).v||'—')).join('   ');
+ if(it.type==='image')return (it.q.marks||[]).map(m=>'('+m.n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===m.n)||{}).v||'—')).join('   ');
+ if(it.type==='mcq')return Number.isFinite(Number(ans))&&ans!==undefined&&ans!==''?(it.q.options[Number(ans)]||'—'):'—';
+ if(it.type==='cloze')return (it.q.blanks||[]).map((b,i)=>'('+(i+1)+') '+((Array.isArray(ans)?ans[i]:'')||'—')).join('   ');
+ if(it.type==='dialogue')return (it.q.gapNums||[]).map(n=>'('+n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===n)||{}).v||'—')).join('   ');
+ return String(ans||'').trim()||'—';
+}
+function gradeTermExam(){
+ const rows=examItems().map(it=>{const a=exam.answers[it.key];return {it,a,g:termGradeItem(it,a)}});
+ const score=roundMark(rows.reduce((s,r)=>s+r.g.marks,0));
+ const bySec=exam.paper.sections.map(sec=>{
+  const rs=rows.filter(r=>sec.items.indexOf(r.it)>=0);
+  return {key:sec.key,label:sec.label,marks:roundMark(sec.items.reduce((a,i)=>a+i.marks,0)),earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),count:rs.length};
+ });
+ const byUnit=UNIT_KEYS.map(u=>{
+  const rs=rows.filter(r=>r.it.unit===u);
+  return {unit:u,earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),total:roundMark(rs.reduce((s,r)=>s+r.g.total,0))};
+ });
+ const obj=roundMark(rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.marks,0));
+ const objTotal=roundMark(rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.total,0));
+ return {rows,score,bySec,byUnit,obj,objTotal,written:roundMark(score-obj),writtenTotal:roundMark(TERM.marks-objTotal),when:new Date().toLocaleString('en-GB'),auto:false};
+}
+function submitExam(auto,silent){
+ if(!exam||exam.submitted)return;
+ const left=Math.max(0,exam.deadline-Date.now());
+ const missing=examItems().filter(it=>!isAnswered(it)).length;
+ if(!auto){
+  const msg=missing?('You have '+missing+' question(s) without a full answer. Submit the paper now? No answer appears until you submit.'):'Submit the term paper now?';
+  if(!confirm(msg))return;
+ }
+ clearInterval(examTimer);examTimer=null;
+ exam.submitted=true;exam.submittedAt=Date.now();
+ const res=gradeTermExam();
+ res.auto=!!auto;res.missing=missing;res.leftMs=left;
+ exam.result=res;
+ try{localStorage.removeItem(TERM.key)}catch(e){}
+ history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total:examItems().length,correct:res.rows.filter(r=>r.g.marks===r.g.total).length,percent:Math.round(res.score/TERM.marks*100),mode:'term',score:res.score,outOf:TERM.marks});
+ history=history.slice(0,100);save(KEYS.history,history);
+ res.rows.forEach(r=>{const st=qStats[r.it.qid]||(qStats[r.it.qid]={seen:0,correct:0});st.seen++;if(r.g.marks===r.g.total)st.correct++;st.last=r.g.marks===r.g.total?1:0});
+ save(KEYS.stats,qStats);
+ if(auto&&!silent)notify('The two hours ended and the paper was submitted automatically.');
+ renderExamResult(res,auto);
+ if(!silent)showView('examResult');
+}
+function examSelfMark(itemKey,marks){
+ if(!exam||!exam.result)return;
+ const row=exam.result.rows.find(r=>r.it.key===itemKey);if(!row)return;
+ const val=Math.max(0,Math.min(row.it.marks,Number(marks)));
+ row.g={...row.g,marks:roundMark(val),total:row.it.marks,self:true};
+ const score=roundMark(exam.result.rows.reduce((s,r)=>s+r.g.marks,0));
+ exam.result.score=score;
+ exam.result.bySec=exam.paper.sections.map(sec=>{const rs=exam.result.rows.filter(r=>sec.items.indexOf(r.it)>=0);return {key:sec.key,label:sec.label,marks:roundMark(sec.items.reduce((a,i)=>a+i.marks,0)),earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),count:rs.length}});
+ exam.result.byUnit=UNIT_KEYS.map(u=>{const rs=exam.result.rows.filter(r=>r.it.unit===u);return {unit:u,earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),total:roundMark(rs.reduce((s,r)=>s+r.g.total,0))}});
+ exam.result.obj=roundMark(exam.result.rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.marks,0));
+ exam.result.written=roundMark(score-exam.result.obj);
+ if(history[0]&&history[0].mode==='term'){history[0].score=score;history[0].percent=Math.round(score/TERM.marks*100);save(KEYS.history,history)}
+ saveExamState();
+ renderExamResult(exam.result,false);
+}
+function renderExamResult(res,auto){
+ if(!res)return;
+ const pct=Math.round(res.score/TERM.marks*100);
+ if($('termScore'))$('termScore').textContent=fmtMark(res.score);
+ if($('termPercent'))$('termPercent').textContent=pct+'%';
+ if($('termResultSummary'))$('termResultSummary').textContent=(auto?'The two hours ended and the paper was submitted automatically. ':'')+(pct>=90?'Excellent, at the level of the real paper.':pct>=75?'Very good. Review the questions where you lost marks.':pct>=50?'A fair start. You need to revise the weaker units.':'Read the model answers below and then try again.');
+ if($('termSections'))$('termSections').innerHTML=res.bySec.map(s=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(s.label)}</span><span>${fmtMark(s.earned)}/${fmtMark(s.marks)}</span></div><div class="progress mt-2"><span style="width:${s.marks?Math.round(s.earned/s.marks*100):0}%"></span></div><div class="text-xs muted mt-1">${s.count} question${s.count===1?'':'s'}</div></div>`).join('');
+ if($('termUnits'))$('termUnits').innerHTML=`<div class="grid sm:grid-cols-2 gap-3">${res.byUnit.map(u=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u.unit))}</span><span>${fmtMark(u.earned)}/${fmtMark(u.total)}</span></div></div>`).join('')}</div>`;
+ if($('termReview')){
+  $('termReview').innerHTML=`<h3 class="font-black text-lg text-teal-dark mt-2">Objective and written</h3><p class="text-sm muted mb-2">Objective ${fmtMark(res.obj)} of ${fmtMark(res.objTotal)} marks • written ${fmtMark(res.written)} of ${fmtMark(res.writtenTotal)} marks</p><h3 class="font-black text-lg text-teal-dark mt-2">Question by question</h3>`+res.rows.map((r,i)=>{
+   const it=r.it,g=r.g,full=g.marks===g.total,none=g.marks===0;
+   const writtenItem=['reading','story','rewrite','dialogue','writing','listening'].includes(it.type);
+   const tone=(writtenItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
+   const gradeHtml=writtenItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'You marked this yourself':'Written answer: not marked automatically — compare it with the model and mark yourself'}</span>${[0,0.5,1].map(f=>`<button onclick="examSelfMark('${it.key}',${(it.marks*f).toFixed(1)})" class="btn ${f===1?'bg-green-600':f===0.5?'bg-amber-500':'bg-red-600'} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${f===1?'Full':f===0.5?'Half':'Zero'} (${fmtMark(it.marks*f)})</button>`).join('')}</div>`:'';
+   const rowsHtml=(it.type==='image'||it.type==='listening')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} your answer: ${escapeHTML(x.given||'—')} • model: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>Question ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${fmtMark(g.marks)}/${fmtMark(g.total)}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="Question picture" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}${it.type==='listening'?`<div class="mt-2 text-xs muted">Recording: ${escapeHTML(it.q.audio||'')}</div>`:''}<div class="mt-2 text-sm" dir="auto"><b>Your answer:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>Model answer:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">Why: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
+  }).join('');
+ }
+}
+function leaveExam(){
+ if(!exam)return;
+ if(!confirm('Leave the term paper without submitting? Your answers on this paper will be discarded.'))return;
+ clearInterval(examTimer);examTimer=null;exam=null;
+ try{localStorage.removeItem(TERM.key)}catch(e){}
+ showView('dashboard');
+}
+function renderExamResume(){
+ const el=$('examResume');if(!el)return;
+ if(!exam){el.classList.add('hide');el.innerHTML='';return}
+ el.classList.remove('hide');
+ if(exam.submitted&&exam.result){
+  const pct=Math.round(exam.result.score/TERM.marks*100);
+  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-teal-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">📄 Last term paper: <b>${fmtMark(exam.result.score)}/${TERM.marks}</b> (${pct}%)</div><button onclick="showView('examResult')" class="btn bg-teal-primary text-white font-black px-4 py-2 rounded-xl">Show the result</button></div>`;
+ }else{
+  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">⏳ A term paper is still open — time left <span class="ltr font-outfit">${fmtClock(exam.deadline-Date.now())}</span></div><button onclick="resumeExam()" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2 rounded-xl">Resume the paper</button></div>`;
+ }
+}
+$('excelFile').addEventListener('change',importExcel);
+$('questionText').setAttribute('dir','auto');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(b)startQuiz({mode:'adaptive',skill:b.dataset.skill})});
+
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,getDocs,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// ——— Firebase (optional) ———
+// The platform runs fully locally in this browser. If you want teacher and student
+// accounts in the cloud, create a new Firebase project for the English platform and
+// put its five config values here. Never reuse the history platform's project: a new
+// question bank and a new project means completely separate data.
+const FB_CFG=null;
+const ADMIN="";
+const g=id=>document.getElementById(id),em=u=>u+"@sultanenglish.app";
+let app,auth,db,me=null,rel={},tm=null;
+window.__ready=1;
+const enErr=e=>({"auth/invalid-credential":"Wrong username or password","auth/invalid-email":"That username is not valid","auth/email-already-in-use":"That username is already taken","auth/weak-password":"The password is too weak","auth/too-many-requests":"Too many attempts, try again later","auth/network-request-failed":"Check your internet connection","auth/invalid-api-key":"The Firebase key is not valid","permission-denied":"You do not have permission for this action"})[e.code]||("Error: "+(e.code||e.message));
+window.doLogin=async()=>{const u=g("lu").value.trim().toLowerCase(),p=g("lp").value,r=g("lerr");r.textContent="";if(!u||!p){r.textContent="Enter your username and password";return}try{await signInWithEmailAndPassword(auth,em(u),p)}catch(e){r.textContent=enErr(e)}};
+window.doLogout=()=>signOut(auth);
+window.changePw=async()=>{const p=prompt("Enter the new password (6 characters or more)");if(!p)return;try{await updatePassword(auth.currentUser,p);notify("Password changed")}catch(e){notify(e.code==="auth/requires-recent-login"?"Sign out, sign in again and try once more":enErr(e))}};
+const showLogin=()=>{g("login").classList.remove("hide");g("lstatus").classList.add("hide");g("lform").classList.remove("hide")};
+function authReady(){onAuthStateChanged(auth,async u=>{
+ if(!u){me=null;window.ROLE=null;showLogin();return}
+ try{
+  let s=await getDoc(doc(db,"users",u.uid));
+  if(!s.exists()&&u.uid===ADMIN){await setDoc(doc(db,"users",u.uid),{name:"Administrator",username:u.email.split("@")[0],role:"admin",active:true,createdAt:Date.now()});s=await getDoc(doc(db,"users",u.uid))}
+  if(!s.exists()||s.data().active===false){await signOut(auth);showLogin();g("lerr").textContent="This account is not active or not registered.";return}
+  me={uid:u.uid,...s.data()};await boot()
+ }catch(e){await signOut(auth);showLogin();g("lerr").textContent=enErr(e)}
+});}
+async function boot(){
+ const r=me.role;window.ROLE=r;document.body.classList.remove("role-admin","role-teacher","role-student");document.body.classList.add("role-"+r);
+ g("who").textContent=me.name+" • "+({admin:"Admin",teacher:"Teacher",student:"Student"})[r];g("pplLbl").textContent=r==="admin"?"Teachers":"Students";g("lp").value="";
+ document.querySelectorAll('[onclick*="excelFile"],[onclick*="downloadTemplate"],[onclick*="clearBank"]').forEach(x=>x.classList.add("teacher-only"));
+ if(r==="admin"){window.CS={};g("login").classList.add("hide");showView("people");return}
+ const p=await getDoc(doc(db,"progress",me.uid)),pd=p.exists()?p.data():{},tid=r==="teacher"?me.uid:me.teacherId;
+ const qs=await getDocs(r==="teacher"?query(collection(db,"banks"),where("teacherId","==",tid)):query(collection(db,"banks"),where("teacherId","==",tid),where("released","==",true)));
+ rel={};const b=[];qs.docs.map(d=>d.data()).sort((x,y)=>x.ord-y.ord||x.part-y.part).forEach(x=>{rel[x.unit]=!!x.released;b.push(...JSON.parse(x.data))});
+ window.CS={bank:b,history:JSON.parse(pd.history||"[]"),stats:JSON.parse(pd.stats||"{}")};
+ loadBankOnStartup();g("login").classList.add("hide");showView("dashboard")
+}
+window.cloudSave=(k,v)=>{
+ if(!me||me.role==="admin")return false;
+ if(k===KEYS.bank){saveBank(v);return true}
+ if(k===KEYS.history||k===KEYS.stats){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,"progress",me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),updated:Date.now()}).catch(e=>notify(enErr(e))),800);return true}
+ return false};
+async function saveBank(b){try{
+ const old=await getDocs(query(collection(db,"banks"),where("teacherId","==",me.uid))),by={},nu=new Map(),nr={};
+ b.filter(q=>q.type!=="listening").forEach(q=>(by[q.unit]=by[q.unit]||[]).push(q));let ord=0;
+ for(const u of Object.keys(by)){for(let p=0;p*150<by[u].length;p++)nu.set(`${me.uid}_${ord}_${p}`,{teacherId:me.uid,unit:u,ord,part:p,released:!!rel[u],data:JSON.stringify(by[u].slice(p*150,p*150+150))});nr[u]=!!rel[u];ord++}
+ const bt=writeBatch(db);old.docs.forEach(d=>{if(!nu.has(d.id))bt.delete(d.ref)});nu.forEach((v,id)=>bt.set(doc(db,"banks",id),v));await bt.commit();rel=nr;
+}catch(e){notify("Could not save the bank: "+enErr(e))}}
+window.renderRelease=()=>{const c={};bank.filter(q=>q.type!=="listening").forEach(q=>c[q.unit]=(c[q.unit]||0)+1);
+ g("relList").innerHTML=Object.keys(c).map(u=>`<label class="flex items-center justify-between bg-white rounded-xl p-3 border"><span><b>${escapeHTML(unitLong(u))}</b> <span class="tag">${c[u]} questions</span></span><input type="checkbox" class="w-5 h-5" ${rel[u]?"checked":""} data-u="${encodeURIComponent(u)}" onchange="setRel(this)"></label>`).join("")||'<div class="muted">Upload the question bank first from the "Update Excel bank" button.</div>'};
+window.setRel=async el=>{const u=decodeURIComponent(el.dataset.u),v=el.checked;try{const qs=await getDocs(query(collection(db,"banks"),where("teacherId","==",me.uid),where("unit","==",u))),bt=writeBatch(db);qs.docs.forEach(d=>bt.update(d.ref,{released:v}));await bt.commit();rel[u]=v;notify(v?"Unit released to students":"Unit hidden from students")}catch(e){el.checked=!v;notify(enErr(e))}};
+window.renderPeople=async()=>{
+ const t=me.role==="admin";g("pTitle").textContent=t?"Teachers":"Students";
+ const us=(await getDocs(t?query(collection(db,"users"),where("role","==","teacher")):query(collection(db,"users"),where("teacherId","==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}));
+ const ps=await Promise.all(us.map(u=>t?null:getDoc(doc(db,"progress",u.id)).catch(()=>null)));
+ const rows=us.map((u,i)=>{let n="—",a="—";const p=ps[i];if(p&&p.exists()){const h=JSON.parse(p.data().history||"[]");n=h.length;if(n)a=Math.round(h.reduce((x,y)=>x+y.percent,0)/n)+"%"}
+  return`<tr class="border-t"><td class="py-2">${escapeHTML(u.name)}</td><td dir="ltr">${escapeHTML(u.username)}</td>${t?"":`<td>${n}</td><td>${a}</td>`}<td><button class="btn tag" onclick="toggleU('${u.id}',${u.active!==false})">${u.active!==false?"Active ✓ (disable)":"Disabled (enable)"}</button></td></tr>`}).join("");
+ g("pTbl").innerHTML=`<tr class="muted"><th>Name</th><th>Username</th>${t?"":"<th>Tests</th><th>Average</th>"}<th>Status</th></tr>`+(rows||'<tr><td class="py-3 muted" colspan="5">No accounts yet</td></tr>')};
+window.toggleU=async(id,a)=>{try{await updateDoc(doc(db,"users",id),{active:!a});renderPeople()}catch(e){notify(enErr(e))}};
+window.addPeople=async()=>{
+ const m=g("pMsg"),ls=g("pBulk").value.split("\n").map(x=>x.trim()).filter(Boolean),left=[],bad=[];let ok=0;if(!ls.length)return;m.textContent="Creating…";
+ const sa=getAuth(initializeApp(FB_CFG,"sec"+Date.now()));
+ for(const l of ls){const[name,un,pw]=l.split(/\s*[,،\t]\s*/),u=(un||"").toLowerCase();
+  if(!name||!/^[a-z0-9._-]{3,20}$/.test(u)||!pw||pw.length<6){left.push(l);bad.push(l+" ← not valid");continue}
+  try{const c=await createUserWithEmailAndPassword(sa,em(u),pw);await signOut(sa);
+   const d={name,username:u,role:me.role==="admin"?"teacher":"student",active:true,createdAt:Date.now()};if(me.role==="teacher")d.teacherId=me.uid;
+   await setDoc(doc(db,"users",c.user.uid),d);ok++}catch(e){left.push(l);bad.push(u+" ← "+enErr(e))}}
+ m.innerHTML=`Created ${ok} account(s).`+(bad.length?"<br>Could not create: "+bad.map(escapeHTML).join("<br>"):"");g("pBulk").value=left.join("\n");renderPeople()};
+function localMode(){
+ document.body.classList.remove("role-admin","role-teacher","role-student");document.body.classList.add("role-teacher");
+ window.ROLE="teacher";
+ g("login").classList.add("hide");
+ document.querySelectorAll("[data-cloud-only]").forEach(x=>x.classList.add("hide"));
+ if(g("who"))g("who").textContent="Local mode • the bank is saved in this browser";
+ loadBankOnStartup();showView("dashboard");
+}
+function bootCloud(){app=initializeApp(FB_CFG);auth=getAuth(app);db=getFirestore(app);authReady()}
+if(!FB_CFG){localMode()}else{bootCloud()}
+</script>
+</body>
+</html>
