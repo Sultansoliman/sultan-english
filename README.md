@@ -146,3 +146,10 @@ the module script.
 
 `Sultansoliman/sultan-history` is untouched by this repository. This is a separate
 project with its own storage keys, so the two banks and the two histories never mix.
+
+## Bank cleanup against the student book (2026-12-22)
+
+- 34 questions added from the book: 8 story-vocabulary items for Units 1, 3 and 4 (identity, passionate, curious, display, inspire, appreciate, explore, freedom), 19 Review 2 items (cloze, MCQ, a reading passage with open questions, six rewrites, story items and a writing task), and 7 items on pages that had no question (28, 33, 34, 37, 43, 74, 85).
+- The 20 rows filed under "Module 1" / "Module 2" were moved to the unit their content belongs to; the book has no modules.
+- 536 rows carried page numbers outside this 112-page edition (103-296) and had them cleared; 99 rows with no page had one inferred from the question text. The change log sheet records each move.
+- The full audit is in `bank-audit.md`.
