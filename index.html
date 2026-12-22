@@ -75,6 +75,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
     <p class="text-xs leading-6 text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">🎧 The listening sets ship with the site: the audio files sit in <span dir="ltr" class="font-bold">audio/</span> next to <span dir="ltr" class="font-bold">index.html</span> and are referenced by relative path, so importing a new bank never removes them. The listening script is stored with each set and is visible to the teacher only.</p>
     <div class="flex flex-wrap gap-2"><button onclick="document.getElementById('excelFile').click()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl">Upload question file</button><button onclick="downloadTemplate()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-4 py-2.5 rounded-xl">Download Excel template</button><button onclick="clearBank()" class="btn border border-red-200 text-red-700 hover:bg-red-50 font-bold px-4 py-2.5 rounded-xl">Delete bank</button></div>
     <div id="lastImport" class="text-xs muted mt-4">No import recorded in this browser yet.</div>
+    <div id="bankSrc" class="text-xs muted mt-1"></div>
    </div>
    <div class="glass rounded-2xl p-5">
     <h2 class="font-black text-xl text-teal-dark mb-3">🧭 Start practising</h2>
@@ -258,6 +259,49 @@ let bank=[],history=[],qStats={},pendingImport=null,quiz=null,toastTimer=null;
 const $=id=>document.getElementById(id);
 function safeParse(s,fallback){try{return s?JSON.parse(s):fallback}catch{return fallback}}
 function save(key,value){if(window.cloudSave&&window.cloudSave(key,value))return true;try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){notify('Could not save. Your browser storage may be full.');return false}}
+/* ================= آخر نسخة من بنك الأسئلة ================= */
+const BANK_SRC={manifest:'bank-version.json',file:'english-question-bank-prep2-term1.xlsx'};
+const SRC_KEY='en_bank_src_v1';
+let applyAuto=false,lastAutoCount=0;
+async function sha256Hex(buf){const d=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function srcState(){return safeParse(localStorage.getItem(SRC_KEY),null)}
+function showBankSrc(txt,btn){const el=$('bankSrc');if(!el)return;el.innerHTML=escapeHTML(txt)+(btn?' · <button onclick="pullLatestBank(true)" class="text-teal-primary underline font-bold">Check for updates</button>':'')}
+function applyPending(autoLabel){
+ if(!pendingImport||!pendingImport.valid.length)return false;
+ bank=pendingImport.valid;
+ save(KEYS.bank,bank);
+ save(KEYS.import,{date:new Date().toLocaleString('en-GB'),count:bank.length,sheet:autoLabel||pendingImport.sheet});
+ closePreview();
+ if(autoLabel){lastAutoCount=bank.length;renderDashboard()}
+ return true;
+}
+async function pullLatestBank(manual){
+ lastAutoCount=0;
+ if(!window.XLSX){if(manual)notify('The Excel reader did not load. Check your connection and reopen the page.');return}
+ try{
+  if(manual)showBankSrc('Checking the latest published version…',false);
+  const mr=await fetch(BANK_SRC.manifest+'?t='+Date.now(),{cache:'no-store'});
+  if(!mr.ok)throw new Error('manifest '+mr.status);
+  const man=await mr.json();
+  const cur=srcState();
+  if(cur&&cur.sha256===man.sha256&&bank.length){showBankSrc('The bank is on the latest published version'+(man.updated?' ('+man.updated+')':''),true);if(manual)notify('The bank is already up to date.');return}
+  const fr=await fetch(man.file+'?v='+man.sha256,{cache:'no-store'});
+  if(!fr.ok)throw new Error('file '+fr.status);
+  const buf=await fr.arrayBuffer();
+  const sha=await sha256Hex(buf);
+  if(sha!==man.sha256){showBankSrc('The new version on the site is not fully served yet. Try again shortly.',true);return}
+  const own=bank.filter(q=>q.type!=='listening').length;
+  if(own&&!cur&&!manual){showBankSrc('A newer version of the bank is published. Tap to update',true);return}
+  applyAuto=true;
+  processWorkbook(XLSX.read(buf,{type:'array'}));
+  applyAuto=false;
+  if(lastAutoCount){
+   save(SRC_KEY,{sha256:sha,file:man.file,count:lastAutoCount,updated:man.updated||'',at:new Date().toISOString()});
+   showBankSrc('The bank is read from the latest published version'+(man.updated?' ('+man.updated+')':''),true);
+   notify('Loaded the latest bank version: '+lastAutoCount+' questions');
+  }
+ }catch(e){showBankSrc('Could not check the published bank version',true);if(manual)notify('Update failed: '+e.message)}
+}
 function notify(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hide'),3800)}
 function cellLike(row,prefix){for(const k of Object.keys(row)){if(String(k).trim().startsWith(prefix)&&String(row[k]??'').trim()!=='')return row[k]}return ''}
 function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
@@ -569,14 +613,15 @@ function processWorkbook(wb){
  $('previewSummary').innerHTML=`Read <b>${isMapSheet?0:rows.length}</b> rows: <b class="text-green-700">${valid.length}</b> valid questions and <b class="text-red-700">${errors.length}</b> invalid rows. Types: ${Object.entries(typeCounts).map(([k,v])=>escapeHTML(typeName(k))+': '+v).join(' • ')}. Only the valid rows replace the bank, and only after you confirm. ${listenSkipped?listenSkipped+' listening rows in the main sheet are read from the listening sheet with their audio, so they were not imported twice. ':''}The listening sets stay available after the import.${mapSheetName?` Sheet "${escapeHTML(mapSheetName)}": ${mapImported} picture questions imported${mapSkipped?` — ${mapSkipped} rows skipped because they had no working image path`:''}.`:''}`;
  $('previewErrors').innerHTML=errors.length?`<div class="bg-red-50 text-red-700 rounded-xl p-3 max-h-32 overflow-auto"><b>Rows that need attention:</b><br>${errors.slice(0,15).map(e=>`Row ${e.row}: ${escapeHTML(e.error)}`).join('<br>')}${errors.length>15?`<br>... and ${errors.length-15} more`:''}</div>`:'<div class="bg-green-50 text-green-700 rounded-xl p-3">No errors found in the rows.</div>';
  $('previewRows').innerHTML=valid.slice(0,12).map((q,i)=>`<tr class="border-b"><td class="p-2">${i+1}</td><td class="p-2">${escapeHTML(unitName(q.unit))}</td><td class="p-2">${escapeHTML(typeName(q.type))}</td><td class="p-2">${escapeHTML(q.question.slice(0,90))}</td><td class="p-2">${escapeHTML(q.type==='mcq'?q.options[q.answerIndex]:q.type==='tf'?(q.answer?'True':'False'):q.type==='matching'?'matching saved':q.type==='ordering'?'ordering saved':q.type==='image'?((q.marks||[]).length+' items • '+answerDisplay(q)):q.answerText)}</td></tr>`).join('');
+  if(applyAuto){applyAuto=false;applyPending('published version');return}
  $('confirmImport').disabled=!valid.length;$('previewModal').classList.remove('hide');
 }
 function closePreview(){$('previewModal').classList.add('hide');pendingImport=null}
 function confirmImport(){
  if(!pendingImport||!pendingImport.valid.length)return;
  if(!confirm(`The current bank (${bank.length} questions) will be replaced by ${pendingImport.valid.length} questions. Continue?`))return;
- bank=pendingImport.valid;save(KEYS.bank,bank);save(KEYS.import,{date:new Date().toLocaleString('en-GB'),count:bank.length,sheet:pendingImport.sheet});
- closePreview();notify(`Question bank updated: ${bank.length} questions.`);renderDashboard();
+ applyPending();
+ notify(`Question bank updated: ${bank.length} questions.`);renderDashboard();
 }
 function clearBank(){if(!bank.length){notify('There is no bank to delete.');return}if(confirm('Delete the saved question bank? Your attempt history is kept.')){bank=bank.filter(q=>q.type==='listening');save(KEYS.bank,bank);renderDashboard();notify('Question bank deleted. The listening sets remain.')}}
 function downloadTemplate(){
@@ -833,7 +878,7 @@ function finishQuiz(){
  history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total,correct,percent,mode:quiz.mode});history=history.slice(0,100);save(KEYS.history,history);showView('result');
 }
 function quitQuiz(){if(confirm('End the test without saving a result?')){quiz=null;showView('dashboard')}}
-function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});restoreExamState();renderDashboard()}
+function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
 
 /* ==================== the term paper: the English 2026/2027 shape ==================== */
 const TERM={key:'en_exam_v1',minutes:120,marks:30,objective:9,written:21,

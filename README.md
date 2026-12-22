@@ -20,6 +20,21 @@ and a listening question type.
   «الاستماع (Listening)» sheet with six sets, 18 reading passages, 30 dialogues), ready
   to import. An import replaces the questions and never removes the listening sets.
 
+## Always the latest bank
+
+- Opening the link no longer needs a manual import: the app requests `bank-version.json` with no cache, verifies the SHA-256 of `english-question-bank-prep2-term1.xlsx`, and loads it automatically when the browser has no bank or an older published one.
+- A teacher's own imported file is never replaced silently: the dashboard shows "A newer version is published" with a **Check for updates** button instead.
+- **After changing the xlsx, regenerate `bank-version.json`**, or readers keep the old bank:
+
+```bash
+python3 - <<'PY'
+import hashlib,json
+f='english-question-bank-prep2-term1.xlsx'
+b=open(f,'rb').read()
+json.dump({'app':'sultan-english','file':f,'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'updated':'2026-12-22'},open('bank-version.json','w'),ensure_ascii=False,indent=1)
+PY
+```
+
 ## Units
 
 1. Unit 1 — Digital life and screen time
