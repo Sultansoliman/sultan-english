@@ -16,9 +16,108 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{background:#F8F5EC;color:#1E293B;font-family:'Outfit','Tajawal',sans-serif}.font-outfit{font-family:'Outfit',sans-serif}.glass{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(14,112,112,.13);box-shadow:0 10px 30px -5px rgba(7,90,92,.06)}.hero{background:linear-gradient(135deg,#075A5C,#043A3B)}.btn{transition:.18s}.btn:disabled{opacity:.45;cursor:not-allowed}.choice{border:1px solid #d8e5e5;background:#fff;transition:.15s}.choice:hover{border-color:#0E7070;background:#EAF4F4}.choice.selected{border-color:#075A5C;background:#EAF4F4;box-shadow:inset 0 0 0 1px #075A5C}.choice.correct{border-color:#16a34a;background:#f0fdf4}.choice.wrong{border-color:#dc2626;background:#fef2f2}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#0E7070,#1FB5B7);border-radius:99px}.hide{display:none!important}input,select,textarea{outline-color:#0E7070}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}.muted{color:#64748b}.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:#EEF2FF;color:#4f46e5}.toast{position:fixed;bottom:20px;left:20px;z-index:100;max-width:min(92vw,440px);box-shadow:0 10px 30px #0002}.ltr{direction:ltr;unicode-bidi:plaintext}@media(max-width:640px){.hero h1{font-size:1.8rem}.mobile-stack{flex-direction:column;align-items:stretch}}
 
+/* ===== تكبير الخط في كل التطبيق ===== */
+body{font-size:16.5px}
+.text-xs{font-size:13px!important;line-height:1.6!important}
+.text-sm{font-size:15.5px!important;line-height:1.7!important}
+.text-base{font-size:17px!important}
+.text-lg{font-size:19px!important}
+.text-xl{font-size:21px!important}
+.text-2xl{font-size:25px!important}
+input,select,textarea{font-size:16px}
+.leading-7{line-height:2rem!important}
+.leading-8{line-height:2.15rem!important}
+@media(max-width:640px){body{font-size:17px}.text-sm{font-size:16px!important}}
 .role-student .teacher-only,.role-student .t-only,.role-admin .nonadmin{display:none!important}
 #login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 10%,#0E7070,#043A3B 60%);display:flex;align-items:center;justify-content:center;padding:16px}
 #login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
+/* ===== ملخصات الدروس ===== */
+.sum-sheet{line-height:2;font-size:1.06rem}
+.sum-sheet.sum-zoom{font-size:1.24rem}
+.sum-sec h2{margin-bottom:4px}
+.sum-lead{border-right-width:4px;font-size:1.02rem}
+.sum-sheet ul li{margin-bottom:2px}
+.sum-fig{margin:16px 0 8px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
+.sum-fig-cap{font-weight:900;color:#043A3B;font-size:.97rem;margin-bottom:8px;display:block}
+.sum-fig-note{font-size:.8rem;color:#64748b;margin-top:6px;line-height:1.7}
+.sum-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.75;min-width:430px}
+.sum-tbl th{background:#EAF4F4;color:#043A3B;font-weight:900;padding:7px 8px;border:1px solid #cfe0e0;text-align:right;vertical-align:top}
+.sum-tbl td{padding:7px 8px;border:1px solid #e2ebeb;vertical-align:top}
+.sum-tbl tbody tr:nth-child(even){background:#FAFCFC}
+.sum-tbl td.sum-tbl-k{font-weight:800;color:#075A5C;background:#F4FAFA}
+.sum-bars-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;font-weight:800;margin-bottom:8px}
+.sum-bars-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.sum-bar-row{display:grid;grid-template-columns:minmax(88px,30%) 1fr;gap:8px;align-items:center;margin:7px 0}
+.sum-bar-label{font-size:.86rem;font-weight:800;color:#1E293B}
+.sum-bar-track{display:flex;flex-direction:column;gap:3px}
+.sum-bar-line{display:flex;align-items:center;gap:6px}
+.sum-bar{height:16px;border-radius:4px;min-width:2px}
+.sum-bar-val{font-size:.8rem;font-weight:800;color:#334155;white-space:nowrap}
+.bg-b0{background:#0E7070}.bg-b1{background:#F59E0B}
+.sum-flow{list-style:none;padding:0;margin:0}
+.sum-flow li{display:flex;gap:10px;position:relative;padding-bottom:12px}
+.sum-flow li:not(:last-child):before{content:"";position:absolute;right:13px;top:26px;bottom:0;width:2px;background:#cfe0e0}
+.sum-flow-n{flex:0 0 26px;height:26px;border-radius:50%;background:#0E7070;color:#fff;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.sum-flow b{display:block;color:#043A3B;font-size:.97rem}
+.sum-flow .sum-flow-d{display:block;font-size:.92rem;line-height:1.85;color:#334155}
+.sum-tree-root{display:inline-block;background:#075A5C;color:#fff;font-weight:900;border-radius:10px;padding:6px 14px;font-size:.94rem;margin-bottom:8px}
+.sum-tree-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.sum-tree-branch{border:1px solid #d9e7e7;border-radius:12px;padding:8px 10px;background:#F8FBFB}
+.sum-tree-branch>b{display:block;color:#075A5C;font-size:.92rem;margin-bottom:4px}
+.sum-tree-branch ul{margin:0;padding-right:16px;list-style:disc;font-size:.88rem;line-height:1.8;color:#334155}
+@media(max-width:640px){
+ .sum-tbl{min-width:0;font-size:.96rem}
+ .sum-tbl thead{display:none}
+ .sum-tbl,.sum-tbl tbody,.sum-tbl tr,.sum-tbl td{display:block;width:100%}
+ .sum-tbl tr{border:1px solid #cfe0e0;border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}
+ .sum-tbl td{border:0;border-bottom:1px dashed #e2ebeb;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+ .sum-tbl tr td:last-child{border-bottom:0}
+ .sum-tbl td:before{content:attr(data-label);flex:0 0 38%;font-size:.74rem;font-weight:900;color:#075A5C;margin:0}
+ .sum-tbl td.sum-tbl-k{background:#F4FAFA;font-size:1.02rem;font-weight:900}
+ .sum-tbl td.sum-tbl-k:before{display:none}
+ .sum-tbl-wrap{overflow:visible}
+}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ html,body{background:#fff!important}
+ header,#toast,#login,.noprint{display:none!important}
+ main{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+ section:not(#summaries){display:none!important}
+ #summaries{display:block!important;max-width:none!important}
+ #sumUnits,#sumLessons{display:none!important}
+ #sumPage{display:block!important}
+ .glass{box-shadow:none!important;border:0!important;background:#fff!important}
+ .sum-sheet{padding:0!important;border-radius:0!important}
+ .sum-print-head{border-bottom:2px solid #043A3B!important;margin-bottom:10px!important}
+ .sum-term,.sum-q,.sum-lead{break-inside:avoid;page-break-inside:avoid}
+ .sum-sec h2{break-after:avoid;page-break-after:avoid}
+ .sum-q{page-break-inside:avoid}
+ body{font-size:12pt;color:#111!important}
+ .sum-sheet{font-size:11.8pt!important;line-height:1.85!important}
+ .sum-lead,.sum-sheet li,.sum-sheet p{font-size:11.5pt!important;line-height:1.85!important}
+ .sum-sheet h1{font-size:20pt!important}
+ .sum-sheet h2{font-size:15pt!important;color:#043A3B!important}
+ .sum-fig{border:1px solid #94a3b8!important;background:#fff!important;padding:8px!important;margin:10px 0!important}
+ .sum-fig-cap{font-size:11.5pt!important}
+ .sum-fig-note{font-size:9pt!important}
+ .sum-tbl-wrap{overflow:visible!important}
+ .sum-tbl{display:table!important}
+ .sum-tbl thead{display:table-header-group!important}
+ .sum-tbl tbody{display:table-row-group!important}
+ .sum-tbl tr{display:table-row!important;border:0!important;margin:0!important}
+ .sum-tbl td,.sum-tbl th{display:table-cell!important;width:auto!important}
+ .sum-tbl td:before{display:none!important}
+ .sum-tbl{font-size:9.8pt!important;min-width:0!important;line-height:1.6!important}
+ .sum-tbl th,.sum-tbl td{padding:4px 5px!important}
+ .sum-tbl th,.sum-tbl tbody tr:nth-child(even),.sum-tbl td.sum-tbl-k,.sum-tree-root,.sum-flow-n,.sum-bar,.sum-bars-legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-bar-row{margin:4px 0!important}
+ .sum-tree-branch ul{font-size:9.6pt!important}
+ .sum-lead{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-q .bg-teal-bg{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-term{border:1px solid #cbd5e1!important}
+ .sum-q{border:1px solid #cbd5e1!important}
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -58,6 +157,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
      <button onclick="openSetup('adaptive')" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 Adaptive test</button>
      <button onclick="showView('setup')" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ Custom test</button>
      <button onclick="openTermExam()" class="btn bg-white text-teal-dark hover:bg-teal-bg font-black px-6 py-3 rounded-2xl">📝 Term exam</button>
+     <button onclick="openSummaries()" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">📖 Lesson summaries</button>
     </div>
    </div>
   </div>
@@ -104,7 +204,8 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
   </div>
  </section>
 
- <section id="setup" class="hide max-w-2xl mx-auto">
+ <section id="summaries" class="hide max-w-3xl mx-auto" dir="rtl"><div id="sumUnits"></div><div id="sumLessons" class="hide"></div><div id="sumPage" class="hide"></div></section>
+<section id="setup" class="hide max-w-2xl mx-auto">
 <div id="termCard" class="glass rounded-3xl p-6 sm:p-8 space-y-4 border-2 border-amber-300 mb-5">
  <div class="flex flex-wrap items-start justify-between gap-3">
   <div><span class="tag" style="background:#FEF3C7;color:#92400E">Full exam paper</span><h2 class="text-2xl font-black text-teal-dark mt-2">📝 Term exam</h2></div>
@@ -241,6 +342,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
  </div>
 </div>
 
+<script src="summaries-data.js"></script>
 <script src="listening.js"></script>
 <script>
 'use strict';
@@ -316,7 +418,7 @@ function isAudioRef(v){const s=String(v||'').trim();if(!s)return false;
  return /\.(mp3|m4a|ogg|wav|aac)(\?|#|$)/i.test(s)}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim().toLowerCase()}
-function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
 
 /* ---------- units and skills ---------- */
 const UNITS=[
@@ -878,6 +980,131 @@ function finishQuiz(){
  history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total,correct,percent,mode:quiz.mode});history=history.slice(0,100);save(KEYS.history,history);showView('result');
 }
 function quitQuiz(){if(confirm('End the test without saving a result?')){quiz=null;showView('dashboard')}}
+function openSumHash(){
+ const m=location.hash.match(/^#summaries(?:\/([a-z0-9]+))?/i);
+ if(!m)return false;
+ if(m[1]){const l=(window.SUMMARIES||[]).find(x=>x.id===String(m[1]).toLowerCase());
+  if(l){sumState={view:'lesson',unit:l.unit,id:l.id};showView('summaries');return true}}
+ openSummaries();return true;
+}
+window.addEventListener('hashchange',function(){openSumHash()});
+window.addEventListener('load',function(){setTimeout(function(){if(location.hash.indexOf('#summaries')===0)openSumHash()},400)});
+
+let sumState={view:'units',unit:0,id:null};
+function openSummaries(){sumState={view:'units',unit:0,id:null};showView('summaries')}
+function sumLessonsOf(u){return (window.SUMMARIES||[]).filter(x=>x.unit===u)}
+function sumBackToUnits(){sumState={view:'units',unit:0,id:null};renderSummaries()}
+function sumOpenUnit(u){sumState={view:'lessons',unit:u,id:null};renderSummaries()}
+function sumOpenLesson(id){sumState={view:'lesson',unit:sumState.unit,id:id};renderSummaries()}
+function renderSummaries(){
+ const unitsEl=$('sumUnits'),lessonsEl=$('sumLessons'),pageEl=$('sumPage');
+ if(!unitsEl||!lessonsEl||!pageEl)return;
+ const data=window.SUMMARIES||[];
+ if(!data.length){unitsEl.classList.remove('hide');lessonsEl.classList.add('hide');pageEl.classList.add('hide');
+  unitsEl.innerHTML='<div class="glass rounded-2xl p-5 muted text-sm">لم تُضَف الملخصات بعد.</div>';return}
+ const v=sumState.view;
+ unitsEl.classList.toggle('hide',v!=='units');
+ lessonsEl.classList.toggle('hide',v!=='lessons');
+ pageEl.classList.toggle('hide',v!=='lesson');
+ if(v==='units')renderSumUnits();
+ else if(v==='lessons')renderSumLessons();
+ else renderSumLesson();
+}
+function renderSumUnits(){
+ const el=$('sumUnits'),data=window.SUMMARIES||[];
+ let h='<div class="hero rounded-3xl p-6 sm:p-8 text-white"><h1 class="text-2xl sm:text-3xl font-black">📖 ملخصات الدروس</h1><p class="text-teal-50 text-sm leading-7 mt-2">ملخص لكل درس من دروس الترم الأول الأحد عشر، مكتوب من كتاب الطالب: النقاط الأساسية، والمصطلحات، وأكثر الأسئلة المتوقعة، مع نطاق صفحات الدرس في الكتاب وزر طباعة.</p></div>';
+ h+='<div class="grid sm:grid-cols-2 gap-4 mt-4">';
+ UNITS.forEach((u,i)=>{
+  const ls=sumLessonsOf(i+1);
+  h+='<button onclick="sumOpenUnit('+(i+1)+')" class="glass rounded-2xl p-5 text-right hover:bg-teal-bg transition">'+
+   '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+'</div>'+
+   '<div class="font-black text-lg text-teal-dark mt-1 leading-7">'+escapeHTML(u.title)+'</div>'+
+   '<div class="text-sm muted mt-2">'+ls.length+' دروس</div>'+
+   '<div class="text-sm font-bold text-teal-primary mt-3">اختر الدرس ←</div></button>';
+ });
+ h+='</div>';
+ el.innerHTML=h;
+}
+function renderSumLessons(){
+ const el=$('sumLessons'),u=UNITS[sumState.unit-1],ls=sumLessonsOf(sumState.unit);
+ let h='<button onclick="sumBackToUnits()" class="text-sm font-bold text-teal-primary underline">→ كل الوحدات</button>'+
+  '<h1 class="text-2xl font-black text-teal-dark mt-2">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</h1>'+
+  '<p class="text-sm muted mt-1">اختر الدرس لعرض ملخصه وطباعته.</p><div class="space-y-3 mt-4">';
+ ls.forEach(l=>{
+  h+='<button onclick="sumOpenLesson(\''+l.id+'\')" class="w-full text-right glass rounded-2xl p-4 hover:bg-teal-bg transition flex flex-wrap items-center justify-between gap-2">'+
+   '<span><span class="block font-black text-teal-dark">'+escapeHTML(l.fullTitle)+'</span>'+
+   '<span class="block text-xs muted mt-1">صفحات الكتاب: '+escapeHTML(l.pages)+'</span></span>'+
+   '<span class="tag">'+l.sections.length+' أقسام · '+l.questions.length+' سؤالًا متوقعًا · 📊 '+((l.tables||[]).length)+' جدول · '+((l.figs||[]).length)+' رسم</span></button>';
+ });
+ h+='</div>';
+ el.innerHTML=h;
+}
+function sumZoom(){try{return localStorage.getItem('ss_sum_zoom')==='1'}catch(e){return false}}
+function sumToggleZoom(){try{localStorage.setItem('ss_sum_zoom',sumZoom()?'0':'1')}catch(e){}renderSumLesson()}
+function sumExtras(l,idx){const out=[];['tables','figs'].forEach(k=>(l[k]||[]).forEach(x=>{const af=(x.after===undefined||x.after===null)?null:x.after;if(af===idx)out.push([k,x])}));return out}
+function sumFigHTML(kind,x){
+ const cap='<figcaption class="sum-fig-cap">'+escapeHTML(x.title||'')+'</figcaption>';
+ const note=x.note?'<div class="sum-fig-note">'+escapeHTML(x.note)+'</div>':'';
+ if(kind==='tables'){
+  const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+escapeHTML(c)+'</th>').join('')+'</tr></thead>';
+  const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+escapeHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl">'+head+body+'</table></div>'+note+'</figure>';
+ }
+ if(x.kind==='bars'){
+  const series=x.series||[{name:''}];
+  let max=x.max||1;(x.rows||[]).forEach(r=>(r.vals||[]).forEach(v=>{if((v.v||0)>max)max=v.v}));
+  const legend=series.length>1?'<div class="sum-bars-legend">'+series.map((sr,i)=>'<span><i class="bg-b'+(i%2)+'"></i>'+escapeHTML(sr.name)+'</span>').join('')+'</div>':'';
+  const rows=(x.rows||[]).map(r=>{
+   const lines=(r.vals||[]).map((v,i)=>{
+    const w=Math.max(1,Math.round((v.v||0)/max*100));
+    const pre=series.length>1&&series[i%2]?escapeHTML(series[i%2].name)+': ':'';
+    return '<div class="sum-bar-line"><div class="sum-bar bg-b'+(i%2)+'" style="width:'+w+'%"></div><span class="sum-bar-val">'+pre+escapeHTML(v.text||'')+'</span></div>';
+   }).join('');
+   return '<div class="sum-bar-row"><span class="sum-bar-label">'+escapeHTML(r.label||'')+'</span><div class="sum-bar-track">'+lines+'</div></div>';
+  }).join('');
+  return '<figure class="sum-fig sum-bars-fig">'+cap+legend+'<div class="sum-bars">'+rows+'</div>'+note+'</figure>';
+ }
+ if(x.kind==='flow'){
+  const steps=(x.steps||[]).map((st,i)=>'<li><span class="sum-flow-n">'+(i+1)+'</span><div><b>'+escapeHTML(st.t||'')+'</b>'+(st.d?'<span class="sum-flow-d">'+escapeHTML(st.d)+'</span>':'')+'</div></li>').join('');
+  return '<figure class="sum-fig sum-flow-fig">'+cap+'<ol class="sum-flow">'+steps+'</ol>'+note+'</figure>';
+ }
+ const br=(x.branches||[]).map(b=>'<div class="sum-tree-branch"><b>'+escapeHTML(b.t||'')+'</b><ul>'+(b.items||[]).map(i=>'<li>'+escapeHTML(i)+'</li>').join('')+'</ul></div>').join('');
+ return '<figure class="sum-fig sum-tree-fig">'+cap+(x.root?'<div class="sum-tree-root">'+escapeHTML(x.root)+'</div>':'')+'<div class="sum-tree-branches">'+br+'</div>'+note+'</figure>';
+}
+function sumFigBlock(l,idx){const ex=sumExtras(l,idx);return ex.length?ex.map(([k,x])=>sumFigHTML(k,x)).join(''):''}
+function renderSumLesson(){
+ const el=$('sumPage'),l=(window.SUMMARIES||[]).find(x=>x.id===sumState.id);
+ if(!l){sumState.view='units';renderSummaries();return}
+ const u=UNITS[l.unit-1],zoom=sumZoom();
+ let h='<div class="flex flex-wrap items-center gap-2 noprint">'+
+  '<button onclick="sumOpenUnit('+l.unit+')" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">→ '+escapeHTML(u.key)+'</button>'+
+  '<button onclick="sumBackToUnits()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">كل الوحدات</button>'+
+  '<button onclick="sumToggleZoom()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm" title="تكبير أو تصغير خط الملخص">🔠 '+(zoom?'خط عادي':'خط أكبر')+'</button>'+
+  '<button onclick="window.print()" class="btn bg-teal-primary hover:bg-teal-light text-white font-black px-4 py-2 rounded-xl text-sm mr-auto">🖨 طباعة الملخص</button></div>';
+ h+='<div class="glass rounded-3xl p-5 sm:p-7 mt-3 sum-sheet'+(zoom?' sum-zoom':'')+'">';
+ h+='<div class="sum-print-head border-b-2 border-teal-200 pb-3 mb-4">'+
+  '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</div>'+
+  '<h1 class="text-2xl sm:text-3xl font-black text-teal-dark mt-1 leading-tight">'+escapeHTML(l.fullTitle)+'</h1>'+
+  '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
+  '<span class="text-xs muted">ملخص مبني على بنك أسئلة المنهج — الصف الثاني الإعدادي — الترم الأول ٢٠٢٦/٢٠٢٧</span></div></div>';
+ h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
+ h+=sumFigBlock(l,'lead');
+ l.sections.forEach((sec,si)=>{
+  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
+   sec.items.map(it=>'<li>'+escapeHTML(it)+'</li>').join('')+'</ul></div>';
+  h+=sumFigBlock(l,si);
+ });
+ h+=sumFigBlock(l,null);
+ if(l.terms&&l.terms.length)h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">🔑 المصطلحات والمفاهيم</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
+  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+escapeHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
+ if(l.questions&&l.questions.length)h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
+  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
+ h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مبني على أسئلة بنك المنهج ومنها ما مصدره كتاب الطالب، الصف الثاني الإعدادي، الترم الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
+ h+='</div>';
+ el.innerHTML=h;
+}
+
+function openSummaries(){sumState={view:'units',unit:0,id:null};showView('summaries')}
 function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
 
 /* ==================== the term paper: the English 2026/2027 shape ==================== */

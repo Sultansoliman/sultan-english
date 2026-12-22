@@ -20,6 +20,14 @@ and a listening question type.
   «الاستماع (Listening)» sheet with six sets, 18 reading passages, 30 dialogues), ready
   to import. An import replaces the questions and never removes the listening sets.
 
+## Lesson summaries (ملخصات الوحدات)
+
+- New section in the app: **📖 Lesson summaries** on the dashboard, or open `#summaries` (unit list) and `#summaries/u1` … `#summaries/u6`.
+- One summary per unit, built from the bank's own questions for that unit: a quick overview (counts, skills, page range), the unit's key vocabulary with the book's sentences, grammar examples with their answers, reading questions, the listening set, and writing/dialogue prompts, plus 8 expected questions with model answers.
+- Each page carries summary tables (skills distribution, grammar examples) and explanatory figures (bar chart of the skill split, tree of what the unit tests), the book pages the questions came from, and a clean A4 print button.
+- Content rule: every word, example and answer comes from the bank (which draws on the student's book); nothing is invented. If a unit has no listening set or no writing prompts, that section is simply not shown.
+- Type is larger here and across the app, with a "🔠 خط أكبر" toggle on each summary page.
+
 ## Always the latest bank
 
 - Opening the link no longer needs a manual import: the app requests `bank-version.json` with no cache, verifies the SHA-256 of `english-question-bank-prep2-term1.xlsx`, and loads it automatically when the browser has no bank or an older published one.
