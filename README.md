@@ -158,3 +158,7 @@ project with its own storage keys, so the two banks and the two histories never 
 
 - Six new listening sets (B1–B6) carry the book's own audioscripts: Gen Alpha's Digital Life, Staying Safe Online (Web Guardians), Laila's Race, the Youssef interview, A Tour Around Cairo and Ahmed Zewail. Audio: `audio/book-1.mp3` … `audio/book-6.mp3`, one per unit, each with three questions.
 - They sit in the `الاستماع (Listening)` sheet next to the six original sets, and are mirrored in `listening.js` so a first visit without the xlsx still gets them. The 18 legacy listening rows in the main sheet were removed: the app reads sets from the listening sheet only.
+
+## Unit objectives checklist (2026-12-22)
+
+- Every unit summary opens with that unit's objectives page from the student book, as a checklist the student ticks off; the counter shows progress and the ticks are kept in the browser (localStorage, one key per unit).
