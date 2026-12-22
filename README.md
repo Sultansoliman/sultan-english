@@ -167,3 +167,9 @@ project with its own storage keys, so the two banks and the two histories never 
 
 - The listening script used to be rendered inside the exam question, so a teacher account (and any account that could switch to the teacher role) could open it mid-paper and read the answers. It is no longer rendered in the exam; `#exam .teacher-only` is also hidden by CSS as a second guard. The script stays available in practice and in the bank.
 - Checked live: during a paper there is no model answer, no correction, no score and no script; the result, per-section marks and model answers appear only after Submit.
+
+## Source edition: 2026/2027 student book (checked 2026-12-22)
+
+- The summaries and the bank were first built from the 112-page term-1 file on the ministry server (`.../2026/Prepratory/Prepratory2/Term1/StudentBook/English_Prp2_Tr1.pdf`). The ministry also publishes the 2026/2027 edition at `.../2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_language_prep2_t1.pdf`: 114 pages, a scan dated 17 August 2026.
+- Compared page by page after OCR: the units, their order, the printed page numbers (Unit 1 p13, Unit 2 p27, Unit 3 p41, Review 1 p55, Unit 4 p58, Unit 5 p72, Unit 6 p87, Review 2 p100) and the audioscripts are the same text. The two extra pages are a new **Glossary** (pp. 108–112) that replaces the Notes pages.
+- So no summary text or bank question had to change; the app now credits the 2026/2027 edition and points each unit's vocabulary to the book's own glossary. Two definitions were aligned to the glossary wording: `setting` (Unit 2) and `mysterious` (Unit 5).
