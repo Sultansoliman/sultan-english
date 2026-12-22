@@ -162,3 +162,8 @@ project with its own storage keys, so the two banks and the two histories never 
 ## Unit objectives checklist (2026-12-22)
 
 - Every unit summary opens with that unit's objectives page from the student book, as a checklist the student ticks off; the counter shows progress and the ticks are kept in the browser (localStorage, one key per unit).
+
+## The term exam shows nothing until it is submitted (2026-12-22)
+
+- The listening script used to be rendered inside the exam question, so a teacher account (and any account that could switch to the teacher role) could open it mid-paper and read the answers. It is no longer rendered in the exam; `#exam .teacher-only` is also hidden by CSS as a second guard. The script stays available in practice and in the bank.
+- Checked live: during a paper there is no model answer, no correction, no score and no script; the result, per-section marks and model answers appear only after Submit.

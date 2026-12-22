@@ -29,6 +29,7 @@ input,select,textarea{font-size:16px}
 .leading-8{line-height:2.15rem!important}
 @media(max-width:640px){body{font-size:17px}.text-sm{font-size:16px!important}}
 .role-student .teacher-only,.role-student .t-only,.role-admin .nonadmin{display:none!important}
+#exam .teacher-only,#exam .t-only{display:none!important}
 #login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 10%,#0E7070,#043A3B 60%);display:flex;align-items:center;justify-content:center;padding:16px}
 #login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
 /* ===== ملخصات الدروس ===== */
@@ -1373,7 +1374,7 @@ function renderExam(){
  const area=$('examArea');
  if(q.type==='listening'){
   const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
-  area.innerHTML=listenHTML(q,'ep')+`<div class="space-y-3 mt-3">${(q.prompts||[]).map(p=>{const v=String((saved.find(x=>Number(x.n)===p.n)||{}).v||'');return `<div><label class="block font-bold text-sm mb-1">${p.n}. ${escapeHTML(p.text)}</label><textarea data-lprompt="${p.n}" rows="2" class="w-full border border-slate-300 rounded-xl p-3 text-base" placeholder="Write your answer">${escapeHTML(v)}</textarea></div>`}).join('')}</div>`+listeningScriptHTML(q);
+  area.innerHTML=listenHTML(q,'ep')+`<div class="space-y-3 mt-3">${(q.prompts||[]).map(p=>{const v=String((saved.find(x=>Number(x.n)===p.n)||{}).v||'');return `<div><label class="block font-bold text-sm mb-1">${p.n}. ${escapeHTML(p.text)}</label><textarea data-lprompt="${p.n}" rows="2" class="w-full border border-slate-300 rounded-xl p-3 text-base" placeholder="Write your answer">${escapeHTML(v)}</textarea></div>`}).join('')}</div>`;
   listenWire(q,'ep',(exam.plays&&exam.plays[it.key])||0,n=>{exam.plays=exam.plays||{};exam.plays[it.key]=n;saveExamState()});
   area.querySelectorAll('[data-lprompt]').forEach(t=>t.addEventListener('input',()=>{
    const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==Number(t.dataset.lprompt));
