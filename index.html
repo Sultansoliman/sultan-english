@@ -319,9 +319,11 @@ function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[
  const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{});
  bank=Array.isArray(b)?b:[];history=Array.isArray(h)?h:[];qStats=st&&typeof st==='object'?st:{}}
 function withListening(list){
- const base=(Array.isArray(list)?list:[]).filter(q=>q.type!=='listening');
- const sets=(window.LISTENING_SETS||[]).map(s=>({...s,type:'listening',skill:'Listening',builtin:true,answerText:(s.prompts||[]).map(p=>'('+p.n+') '+(p.answers||[])[0]).join('   ')}));
- return base.concat(sets)}
+ const all=Array.isArray(list)?list:[];
+ const base=all.filter(q=>q.type!=='listening');
+ const fromBank=all.filter(q=>q.type==='listening');
+ const sets=fromBank.length?fromBank:(window.LISTENING_SETS||[]).map(s=>({...s,type:'listening',skill:'Listening',builtin:true}));
+ return base.concat(sets.map(q=>({...q,answerText:(q.prompts||[]).map(p=>'('+p.n+') '+(p.answers||[])[0]).join('   ')})))}
 function renderDashboard(){
  bank=withListening(bank);
  $('statQuestions').textContent=bank.length;$('statAttempts').textContent=history.length;
@@ -400,7 +402,7 @@ function parseQuestion(row,idx){
  const rawQuestion=String(cell(row,'نص السؤال','السؤال','Question','question')).trim();
  const type=parseType(cell(row,'نوع السؤال','Type','type'),row);
  if(type==='UNKNOWN')return {error:'The question type is not recognised, so it was not converted to a short answer automatically'};
- if(type==='listening')return {error:'Listening sets are not read from the Excel file: they live in listening.js with their audio files, so this row was skipped'};
+ if(type==='listening')return {skip:true};
  if(!rawQuestion&&type!=='image')return {error:'The question text is empty'};
  const id=String(cell(row,'الرمز','معرف السؤال','ID','Id','Code','م')||`q_${idx}`).trim();
  const rawAns=String(cell(row,'الإجابة (حرف)','الإجابة','الإجابة الصحيحة','Answer','answer')).trim();
@@ -469,16 +471,26 @@ function importExcel(event){
  };
  read();
 }
+function sheetRows(wb,name){
+ const ws=wb.Sheets[name];if(!ws)return [];
+ const arr=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false,blankrows:false});
+ let h=-1;
+ for(let i=0;i<Math.min(arr.length,8);i++){const row=(arr[i]||[]).map(x=>String(x??'').trim());if(row.includes('الرمز')||row.includes('رمز السؤال')){h=i;break}}
+ if(h<0)return XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});
+ const head=(arr[h]||[]).map(x=>String(x??'').trim());
+ return arr.slice(h+1).filter(r=>(r||[]).some(x=>String(x??'').trim()!=='')).map(r=>{const o={};head.forEach((k,i)=>{if(k)o[k]=(r&&r[i]!==undefined&&r[i]!==null)?r[i]:''});return o});
+}
 function processWorkbook(wb){
  const sheet=wb.SheetNames.includes('بنك الأسئلة')?'بنك الأسئلة':wb.SheetNames[0];if(!sheet){notify('The file has no worksheets.');return}
- const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{defval:'',raw:false});
+ const rows=sheetRows(wb,sheet);
  const isMapSheet=/خرائط|صور/.test(sheet);
  if(!rows.length&&!isMapSheet){notify('The selected worksheet is empty.');return}
  const valid=[],errors=[];let mapImported=0,mapSkipped=0,mapSheetName='';
- if(!isMapSheet)rows.forEach((r,i)=>{const result=parseQuestion(r,i+2);if(result.error)errors.push({row:i+2,error:result.error});else valid.push(result.question)});
+ let listenSkipped=0;
+ if(!isMapSheet)rows.forEach((r,i)=>{const result=parseQuestion(r,i+2);if(result.skip){listenSkipped++;return}if(result.error)errors.push({row:i+2,error:result.error});else valid.push(result.question)});
  mapSheetName=wb.SheetNames.find(n=>/خرائط|صور/.test(n)&&n!==sheet)||(isMapSheet?sheet:'');
  if(mapSheetName){
-  const mr=XLSX.utils.sheet_to_json(wb.Sheets[mapSheetName],{defval:'',raw:false});
+  const mr=sheetRows(wb,mapSheetName);
   mr.forEach((r,i)=>{
    const img=String(cell(r,'صورة السؤال (الرابط أو اسم الملف)','صورة السؤال','رابط الصورة','Image URL','Image')||cellLike(r,'صورة السؤال')).trim();
    const marks=String(cell(r,'العناصر المرقّمة على الصورة','العناصر المرقّمة','العناصر','Marks')||cellLike(r,'العناصر')).trim();
@@ -500,7 +512,7 @@ function processWorkbook(wb){
  }
  const readSheet=wb.Sheets['فهم المقروء (Reading)'];
  if(readSheet){
-  const rr=XLSX.utils.sheet_to_json(readSheet,{defval:'',raw:false});
+  const rr=sheetRows(wb,'فهم المقروء (Reading)');
   const passageByCode=new Map();
   rr.forEach(r=>{const code=String(cell(r,'رمز القطعة','Passage ID')).trim(),p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();if(code&&p&&!/^\(تابع قطعة/.test(p))passageByCode.set(code,p)});
   const byId=new Map(rr.map(r=>[String(cell(r,'رمز السؤال','Question ID')).trim(),r]));
@@ -513,7 +525,7 @@ function processWorkbook(wb){
  // reading sheet, so a passage arrives complete: multiple-choice items and open
  // questions, which is what the paper's reading question is built from.
  if(readSheet){
-  const rr2=XLSX.utils.sheet_to_json(readSheet,{defval:'',raw:false});
+  const rr2=sheetRows(wb,'فهم المقروء (Reading)');
   const pbc=new Map();
   rr2.forEach(r=>{const code=String(cell(r,'رمز القطعة','Passage ID')).trim(),p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();if(code&&p&&!/^\(تابع قطعة/.test(p))pbc.set(code,p)});
   const known=new Set(valid.map(q=>q.id));
@@ -534,15 +546,27 @@ function processWorkbook(wb){
    valid.push(base);known.add(code);
   });
  }
+ // Listening: the bank's own sheet wins over the sets that ship with the site.
+ const listenRows=sheetRows(wb,'الاستماع (Listening)');
+ if(listenRows.length){
+  listenRows.forEach((r,i)=>{
+   const audio=String(cell(r,'ملف الصوت','Audio')).trim();
+   const script=String(cell(r,'نص الاستماع','Script')).trim();
+   if(!audio||!script)return;
+   const prompts=[1,2,3].map(n=>{const t=String(cell(r,'السؤال '+n,'Question '+n)).trim();const a=String(cell(r,'إجابة '+n,'Answer '+n)).trim();return t?{n,text:t,answers:splitAlternatives(a)}:null}).filter(Boolean);
+   if(prompts.length<3)return;
+   valid.push({id:String(cell(r,'الرمز','ID')).trim()||('L'+(i+1)),source:'',unit:parseUnit(cell(r,'الوحدة')),skill:'Listening',page:'',passage:'',diff:'medium',type:'listening',question:'Listen to the recording and answer the three questions.',originalQuestion:'',explanation:'',needsText:false,review:false,audio,script,prompts,marks:prompts.length,title:String(cell(r,'العنوان','Title')).trim()});
+  });
+ }
  const dialogueSheet=wb.Sheets['المحادثات (Dialogues)'];
- if(dialogueSheet){const dr=XLSX.utils.sheet_to_json(dialogueSheet,{defval:'',raw:false});const byId=new Map(dr.map(r=>[String(cell(r,'الرمز','ID')).trim(),r]));valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const dialogue=String(cell(r,'نص المحادثة (Complete the following dialogue)','نص المحادثة','Dialogue')).trim();const context=String(cell(r,'الموقف التمهيدي (Context)','Context')).trim();const answers=String(cell(r,'الإجابة النموذجية (Model Answers)','الإجابة النموذجية')).trim();if(dialogue)q.question=dialogue;if(context)q.context=context;if(answers){q.gapAnswers=parseNumberedAnswers(answers);q.gapNums=[...new Set([...dialogue.matchAll(/\((\d+)\)\s*\.{2,}/g)].map(m=>Number(m[1])))].sort((a,b)=>a-b);}});
+ if(dialogueSheet){const dr=sheetRows(wb,'المحادثات (Dialogues)');const byId=new Map(dr.map(r=>[String(cell(r,'الرمز','ID')).trim(),r]));valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const dialogue=String(cell(r,'نص المحادثة (Complete the following dialogue)','نص المحادثة','Dialogue')).trim();const context=String(cell(r,'الموقف التمهيدي (Context)','Context')).trim();const answers=String(cell(r,'الإجابة النموذجية (Model Answers)','الإجابة النموذجية')).trim();if(dialogue)q.question=dialogue;if(context)q.context=context;if(answers){q.gapAnswers=parseNumberedAnswers(answers);q.gapNums=[...new Set([...dialogue.matchAll(/\((\d+)\)\s*\.{2,}/g)].map(m=>Number(m[1])))].sort((a,b)=>a-b);}});
  }
  const ids=new Set(),dups=[];valid.forEach(q=>{if(ids.has(q.id))dups.push(q.id);ids.add(q.id)});
  if(dups.length){notify('Duplicate question codes: '+dups.slice(0,4).join(', '));return}
  if(!valid.length){notify('No valid question was imported, so the current bank was not changed.');return}
  const typeCounts={};valid.forEach(q=>typeCounts[q.type]=(typeCounts[q.type]||0)+1);
  pendingImport={valid,errors,sheet,fileName:'Excel file',typeCounts};
- $('previewSummary').innerHTML=`Read <b>${isMapSheet?0:rows.length}</b> rows: <b class="text-green-700">${valid.length}</b> valid questions and <b class="text-red-700">${errors.length}</b> invalid rows. Types: ${Object.entries(typeCounts).map(([k,v])=>escapeHTML(typeName(k))+': '+v).join(' • ')}. Only the valid rows replace the bank, and only after you confirm. The ${(window.LISTENING_SETS||[]).length} listening sets that ship with the site stay available.${mapSheetName?` Sheet "${escapeHTML(mapSheetName)}": ${mapImported} picture questions imported${mapSkipped?` — ${mapSkipped} rows skipped because they had no working image path`:''}.`:''}`;
+ $('previewSummary').innerHTML=`Read <b>${isMapSheet?0:rows.length}</b> rows: <b class="text-green-700">${valid.length}</b> valid questions and <b class="text-red-700">${errors.length}</b> invalid rows. Types: ${Object.entries(typeCounts).map(([k,v])=>escapeHTML(typeName(k))+': '+v).join(' • ')}. Only the valid rows replace the bank, and only after you confirm. ${listenSkipped?listenSkipped+' listening rows in the main sheet are read from the listening sheet with their audio, so they were not imported twice. ':''}The listening sets stay available after the import.${mapSheetName?` Sheet "${escapeHTML(mapSheetName)}": ${mapImported} picture questions imported${mapSkipped?` — ${mapSkipped} rows skipped because they had no working image path`:''}.`:''}`;
  $('previewErrors').innerHTML=errors.length?`<div class="bg-red-50 text-red-700 rounded-xl p-3 max-h-32 overflow-auto"><b>Rows that need attention:</b><br>${errors.slice(0,15).map(e=>`Row ${e.row}: ${escapeHTML(e.error)}`).join('<br>')}${errors.length>15?`<br>... and ${errors.length-15} more`:''}</div>`:'<div class="bg-green-50 text-green-700 rounded-xl p-3">No errors found in the rows.</div>';
  $('previewRows').innerHTML=valid.slice(0,12).map((q,i)=>`<tr class="border-b"><td class="p-2">${i+1}</td><td class="p-2">${escapeHTML(unitName(q.unit))}</td><td class="p-2">${escapeHTML(typeName(q.type))}</td><td class="p-2">${escapeHTML(q.question.slice(0,90))}</td><td class="p-2">${escapeHTML(q.type==='mcq'?q.options[q.answerIndex]:q.type==='tf'?(q.answer?'True':'False'):q.type==='matching'?'matching saved':q.type==='ordering'?'ordering saved':q.type==='image'?((q.marks||[]).length+' items • '+answerDisplay(q)):q.answerText)}</td></tr>`).join('');
  $('confirmImport').disabled=!valid.length;$('previewModal').classList.remove('hide');
@@ -870,7 +894,7 @@ function pickReading(pools,target,assigned){
   const picked=[];
   withOpts.forEach(q=>picked.push({q,marks:0.5,obj:true}));
   let sum=picked.reduce((a,x)=>a+x.marks,0);
-  for(const q of open){if(sum>=target)break;picked.push({q,marks:1,obj:false});sum+=1}
+  for(const q of open){if(sum>=target)break;const m=Math.min(1,target-sum);picked.push({q,marks:m,obj:false});sum+=m}
   if(sum<target){const last=picked[picked.length-1];if(last&&!last.obj){last.marks=roundMark(last.marks+(target-sum));sum=target}}
   if(Math.abs(sum-target)<0.001&&picked.length>=3)return picked;
  }
@@ -944,6 +968,9 @@ function paperSplit(paper){
  const obj=paper.sections.reduce((a,s)=>a+s.items.filter(i=>i.obj).reduce((b,i)=>b+i.marks,0),0);
  return {total:roundMark(total),objective:roundMark(obj),written:roundMark(total-obj),objPct:Math.round(obj/total*100),writtenPct:100-Math.round(obj/total*100)};
 }
+function paperItemCount(paper){
+ return paper.sections.reduce((a,s)=>a+s.items.reduce((b,i)=>b+(i.type==='listening'?(i.q.prompts||[]).length:i.type==='cloze'?(i.q.blanks||[]).length:i.type==='dialogue'?(i.q.gapNums||[]).length:1),0),0);
+}
 function termUnitTotals(paper){
  const o={};UNIT_KEYS.forEach(u=>o[u]=0);
  paper.sections.forEach(s=>s.items.forEach(it=>{o[it.unit]=(o[it.unit]||0)+it.marks}));
@@ -956,7 +983,7 @@ function prepareTermCard(){
  if(r.ok){
   const dist=termUnitTotals(r.paper),sp=paperSplit(r.paper);
   const lines=UNIT_KEYS.map(u=>`${u}: <b>${fmtMark(dist[u]||0)}</b>`).join(' • ');
-  box.innerHTML=`<div class="rounded-xl bg-green-50 border border-green-200 p-3 text-sm leading-7"><b>The bank can build a full paper.</b><div class="mt-1">${r.paper.sections.length} questions • <b>${fmtMark(sp.total)}</b> marks • objective ${fmtMark(sp.objective)} (${sp.objPct}%) • written ${fmtMark(sp.written)} (${sp.writtenPct}%).</div><div class="mt-1">Marks by unit: ${lines}</div></div>`;
+  box.innerHTML=`<div class="rounded-xl bg-green-50 border border-green-200 p-3 text-sm leading-7"><b>The bank can build a full paper.</b><div class="mt-1">${r.paper.sections.length} questions • ${paperItemCount(r.paper)} items • <b>${fmtMark(sp.total)}</b> marks • objective ${fmtMark(sp.objective)} (${sp.objPct}%) • written ${fmtMark(sp.written)} (${sp.writtenPct}%).</div><div class="mt-1">Marks by unit: ${lines}</div></div>`;
   btn.disabled=false;btn.classList.remove('opacity-50');
   if(sum)sum.textContent='Ready: '+fmtMark(sp.total)+' marks • '+(TERM.minutes/60)+' hours';
  }else{
