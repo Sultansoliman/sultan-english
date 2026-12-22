@@ -1041,6 +1041,20 @@ function renderSumLessons(){
 }
 function sumZoom(){try{return localStorage.getItem('ss_sum_zoom')==='1'}catch(e){return false}}
 function sumToggleZoom(){try{localStorage.setItem('ss_sum_zoom',sumZoom()?'0':'1')}catch(e){}renderSumLesson()}
+function sumObjKey(id){return 'ss_sum_obj_'+id}
+function sumObjState(id){try{return JSON.parse(localStorage.getItem(sumObjKey(id))||'[]')}catch(e){return []}}
+function sumObjToggle(id,i){const st=sumObjState(id),k=st.indexOf(i);if(k<0)st.push(i);else st.splice(k,1);try{localStorage.setItem(sumObjKey(id),JSON.stringify(st))}catch(e){}renderSumLesson()}
+function sumObjBlock(l){
+ if(!l.objectives||!l.objectives.length)return '';
+ const done=sumObjState(l.id);
+ let h='<div class="sum-obj rounded-2xl border-2 border-teal-200 bg-white p-3 mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-black text-base text-teal-dark">✅ أهداف الوحدة — علّم عليها لما تخلصها</h2><span class="text-xs font-bold text-teal-primary">'+done.length+' / '+l.objectives.length+'</span></div><ul class="mt-2 space-y-1">';
+ l.objectives.forEach((o,i)=>{
+  const on=done.indexOf(i)>=0;
+  h+='<li><button type="button" onclick="sumObjToggle(\''+l.id+'\','+i+')" class="w-full text-right flex items-start gap-2 rounded-lg px-2 py-1 hover:bg-teal-bg'+(on?' opacity-70':'')+'"><span class="shrink-0 text-lg leading-7">'+(on?'☑':'☐')+'</span><span class="text-sm sm:text-base leading-7'+(on?' line-through':'')+'">'+escapeHTML(o)+'</span></button></li>';
+ });
+ h+='</ul><div class="text-xs muted mt-2">الأهداف منقولة من صفحة أهداف الوحدة في كتاب الطالب. العلامات محفوظة على هذا الجهاز.</div></div>';
+ return h;
+}
 function sumExtras(l,idx){const out=[];['tables','figs'].forEach(k=>(l[k]||[]).forEach(x=>{const af=(x.after===undefined||x.after===null)?null:x.after;if(af===idx)out.push([k,x])}));return out}
 function sumFigHTML(kind,x){
  const cap='<figcaption class="sum-fig-cap">'+escapeHTML(x.title||'')+'</figcaption>';
@@ -1088,6 +1102,7 @@ function renderSumLesson(){
   '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
   '<span class="text-xs muted">ملخص مبني على كتاب الطالب — وزارة التربية والتعليم — الصف الثاني الإعدادي — الترم الأول</span></div></div>';
  h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
+ h+=sumObjBlock(l);
  h+=sumFigBlock(l,'lead');
  l.sections.forEach((sec,si)=>{
   h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
