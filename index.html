@@ -1012,14 +1012,14 @@ function renderSummaries(){
 }
 function renderSumUnits(){
  const el=$('sumUnits'),data=window.SUMMARIES||[];
- let h='<div class="hero rounded-3xl p-6 sm:p-8 text-white"><h1 class="text-2xl sm:text-3xl font-black">📖 ملخصات الدروس</h1><p class="text-teal-50 text-sm leading-7 mt-2">ملخص لكل درس من دروس الترم الأول الأحد عشر، مكتوب من كتاب الطالب: النقاط الأساسية، والمصطلحات، وأكثر الأسئلة المتوقعة، مع نطاق صفحات الدرس في الكتاب وزر طباعة.</p></div>';
+ let h='<div class="hero rounded-3xl p-6 sm:p-8 text-white"><h1 class="text-2xl sm:text-3xl font-black">📖 ملخصات الدروس</h1><p class="text-teal-50 text-sm leading-7 mt-2">ملخص لكل وحدة من وحدات الترم الأول الست، مكتوب من كتاب الطالب الرسمي (وزارة التربية والتعليم): أهم النقاط، والمفردات بمعاني الكتاب، والقواعد، ونصوص الاستماع، وأسئلة متوقعة بإجاباتها، مع صفحات الوحدة في الكتاب وجداول وأشكال وزر طباعة.</p></div>';
  h+='<div class="grid sm:grid-cols-2 gap-4 mt-4">';
  UNITS.forEach((u,i)=>{
   const ls=sumLessonsOf(i+1);
   h+='<button onclick="sumOpenUnit('+(i+1)+')" class="glass rounded-2xl p-5 text-right hover:bg-teal-bg transition">'+
    '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+'</div>'+
    '<div class="font-black text-lg text-teal-dark mt-1 leading-7">'+escapeHTML(u.title)+'</div>'+
-   '<div class="text-sm muted mt-2">'+ls.length+' دروس</div>'+
+   '<div class="text-sm muted mt-2">ملخص الوحدة كامل · '+((ls[0]||{}).pages?'صفحات '+ls[0].pages:'')+'</div>'+
    '<div class="text-sm font-bold text-teal-primary mt-3">اختر الدرس ←</div></button>';
  });
  h+='</div>';
@@ -1086,7 +1086,7 @@ function renderSumLesson(){
   '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</div>'+
   '<h1 class="text-2xl sm:text-3xl font-black text-teal-dark mt-1 leading-tight">'+escapeHTML(l.fullTitle)+'</h1>'+
   '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
-  '<span class="text-xs muted">ملخص مبني على بنك أسئلة المنهج — الصف الثاني الإعدادي — الترم الأول ٢٠٢٦/٢٠٢٧</span></div></div>';
+  '<span class="text-xs muted">ملخص مبني على كتاب الطالب — وزارة التربية والتعليم — الصف الثاني الإعدادي — الترم الأول</span></div></div>';
  h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
  h+=sumFigBlock(l,'lead');
  l.sections.forEach((sec,si)=>{
@@ -1099,7 +1099,7 @@ function renderSumLesson(){
   l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+escapeHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
  if(l.questions&&l.questions.length)h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
   l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
- h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مبني على أسئلة بنك المنهج ومنها ما مصدره كتاب الطالب، الصف الثاني الإعدادي، الترم الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
+ h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مكتوب من كتاب الطالب، الصف الثاني الإعدادي، الترم الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
  h+='</div>';
  el.innerHTML=h;
 }
