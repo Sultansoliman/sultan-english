@@ -851,7 +851,7 @@ function spreadPicks(byUnit,count){
  }
  return out;
 }
-function pickReading(pools,target){
+function pickReading(pools,target,assigned){
  // One unseen passage carries the whole reading question: two multiple-choice items
  // at half a mark each and open questions at one mark, and the last open question
  // takes whatever remains so the section lands exactly on its marks.
@@ -861,7 +861,8 @@ function pickReading(pools,target){
   pools.reading[u].forEach(q=>{const k=(q.passage||'').slice(0,140);if(!byPassage.has(k))byPassage.set(k,[]);byPassage.get(k).push(q)});
   byPassage.forEach((list,key)=>groups.push({unit:u,list}));
  });
- groups.sort((a,b)=>b.list.length-a.list.length);
+ const load=u=>(assigned&&assigned[u])||0;
+ groups.sort((a,b)=>(load(a.unit)-load(b.unit))||(b.list.length-a.list.length));
  for(const g of groups){
   const withOpts=shuffle(g.list.filter(q=>Array.isArray(q.options)&&q.options.filter(Boolean).length>=3)).slice(0,2);
   const open=shuffle(g.list.filter(q=>!(Array.isArray(q.options)&&q.options.filter(Boolean).length>=3)));
@@ -878,9 +879,17 @@ function pickReading(pools,target){
 function buildTermPaper(){
  const pools=termPools(),issues=[],sections=[];
  let n=0;
+ const assigned={};UNIT_KEYS.forEach(u=>assigned[u]=0);
+ // Single-question sections take their question from the unit that carries the fewest
+ // marks so far, so one unit cannot swallow half the paper.
+ const pickBalanced=cands=>{
+  const byUnit={};cands.forEach(q=>{const u=unitKey(q.unit);(byUnit[u]=byUnit[u]||[]).push(q)});
+  const units=Object.keys(byUnit).filter(u=>byUnit[u].length).sort((a,b)=>(assigned[a]||0)-(assigned[b]||0));
+  const u=units[0];if(!u)return null;const q=shuffle(byUnit[u])[0];assigned[u]=(assigned[u]||0)+1;return q;
+ };
  const mk=(q,marks,obj)=>({key:'it'+(++n),qid:q.id,type:q.type,marks,obj:!!obj,unit:unitKey(q.unit),q});
 
- const listenSet=pools.listening.length?shuffle(pools.listening)[0]:null;
+ const listenSet=pools.listening.length?pickBalanced(pools.listening):null;
  if(!listenSet)issues.push('No listening set is available. The listening sets live in listening.js next to index.html.');
  const listenItems=listenSet?[mk(listenSet,3,false)]:[];
  sections.push({key:'q1',label:'Q1 · Listening',type:'listening',marks:3,items:listenItems});
@@ -892,13 +901,13 @@ function buildTermPaper(){
  const mcqItems=mcqPicks.map(q=>mk(q,1,true));
  sections.push({key:'q2',label:'Q2 · Vocabulary',type:'mcq',marks:4,items:mcqItems});
 
- const clozeFour=shuffle(pools.cloze.filter(q=>(q.blanks||[]).length===4));
- const clozeQ=clozeFour[0]||shuffle(pools.cloze)[0]||null;
+ const clozeFour=pools.cloze.filter(q=>(q.blanks||[]).length===4);
+ const clozeQ=pickBalanced(clozeFour.length?clozeFour:pools.cloze);
  if(!clozeQ)issues.push('The bank has no cloze paragraph with four gaps, and Q3 needs one.');
  const clozeItems=clozeQ?[mk(clozeQ,4,true)]:[];
  sections.push({key:'q3',label:'Q3 · Cloze',type:'cloze',marks:4,items:clozeItems});
 
- const reading=pickReading(pools,5);
+ const reading=pickReading(pools,5,assigned);
  if(!reading)issues.push('No reading passage in the bank has enough questions for the five-mark reading question.');
  const readingItems=reading?reading.map(x=>mk(x.q,x.marks,x.obj)):[];
  sections.push({key:'q4',label:'Q4 · Reading',type:'reading',marks:5,items:readingItems});
@@ -913,13 +922,13 @@ function buildTermPaper(){
  const rewriteItems=rewritePicks.map(q=>mk(q,1,false));
  sections.push({key:'q6',label:'Q6 · Rewrite',type:'rewrite',marks:4,items:rewriteItems});
 
- const dlgThree=shuffle(pools.dialogue.filter(q=>(q.gapNums||[]).length===3));
- const dlgQ=dlgThree[0]||shuffle(pools.dialogue)[0]||null;
+ const dlgThree=pools.dialogue.filter(q=>(q.gapNums||[]).length===3);
+ const dlgQ=pickBalanced(dlgThree.length?dlgThree:pools.dialogue);
  if(!dlgQ)issues.push('The bank has no dialogue with three gaps, and Q7 needs one.');
  const dlgItems=dlgQ?[mk(dlgQ,3,false)]:[];
  sections.push({key:'q7',label:'Q7 · Dialogue',type:'dialogue',marks:3,items:dlgItems});
 
- const writeQ=shuffle(pools.writing)[0]||null;
+ const writeQ=pickBalanced(pools.writing);
  if(!writeQ)issues.push('The bank has no writing task, and Q8 needs one.');
  const writeItems=writeQ?[mk(writeQ,4,false)]:[];
  sections.push({key:'q8',label:'Q8 · Writing',type:'writing',marks:4,items:writeItems});
