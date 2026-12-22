@@ -9,14 +9,16 @@ and a listening question type.
 ## Files
 
 - `index.html` — the app itself (open it from the GitHub Pages link, not from the code view).
-- `listening.js` — the six listening sets: one per unit, each with its audio path, its
-  script and its three questions.
-- `audio/unit-1.mp3` … `audio/unit-6.mp3` — the recordings, referenced by relative path
-  from `listening.js`, so they load straight from Pages with no setup.
-- `english-question-bank-prep2-term1.xlsx` — a snapshot of the question bank on
-  22 December 2026 (1219 rows plus 12 dialogues and 72 reading sub-questions), for the
-  first import. Import the revised bank from the Google Sheet when it is ready; an
-  import replaces the bank and never removes the listening sets.
+- `listening.js` — the six listening sets that ship with the site: one per unit, each
+  with its audio path, its script and its three questions. The bank's own listening
+  sheet wins when the imported file has one; this file is the fallback.
+- `audio/unit-1.mp3` … `audio/unit-6.mp3` and `audio/unit1.mp3` … `audio/unit6.mp3` —
+  the same six recordings under both names, referenced by relative path so they load
+  straight from Pages with no setup. The bank's listening sheet uses the `unit1.mp3`
+  spelling; `listening.js` uses `unit-1.mp3`.
+- `english-question-bank-prep2-term1.xlsx` — the revised bank (1278 rows, the
+  «الاستماع (Listening)» sheet with six sets, 18 reading passages, 30 dialogues), ready
+  to import. An import replaces the questions and never removes the listening sets.
 
 ## Units
 
@@ -62,15 +64,19 @@ in the paper's own order. Nothing is revealed before the paper is submitted.
 | Q7 | Dialogue: complete the gaps | 3 |
 | Q8 | Writing: 90–110 words | 4 |
 
+The paper holds **28 items** even though it is eight questions, because a listening set
+carries three questions, a cloze paragraph four gaps and a dialogue three gaps. The term
+card shows both numbers.
+
 Objective marks are the multiple-choice items and the cloze: **9 marks (30%)**.
 Written marks are the rest: **21 marks (70%)**. The app shows the split it actually
 built, so if a bank cannot supply a section the paper says so instead of building a
 short paper.
 
-Your dialogues carry four gaps, so Q7 marks them at three quarters of a mark each and
-still totals 3. The reading question uses two multiple-choice items at half a mark and
-open questions at one mark; when a passage has three open questions the last one takes
-the remaining marks, so the section lands exactly on 5.
+The reading question uses the paper's real split: two multiple-choice items at half a
+mark and four open questions at one mark, six items, five marks. Q7 marks the dialogue's
+three gaps at one mark each; if a dialogue arrives with four gaps the section still
+totals 3 and each gap is worth three quarters.
 
 Written answers are never marked automatically: the app shows the model answer and the
 student marks their own answer (full, half or zero), exactly as the history platform
@@ -78,6 +84,9 @@ does. That is why the result screen is honest about what it can and cannot mark.
 
 ## The listening question
 
+- The bank's «الاستماع (Listening)» sheet is the source when it exists: its audio path,
+  its script and its three question/answer pairs. Without that sheet the six sets in
+  `listening.js` are used.
 - One audio player per set, with **two plays only**, like an exam hall. The button says
   how many plays are left and stops after the second; there is no rewind and no third
   play. The play count is saved with the paper, so a reload does not hand out free plays.
@@ -85,19 +94,22 @@ does. That is why the result screen is honest about what it can and cannot mark.
 - The script sits in the same set and is shown in a **Teacher only** panel. Students
   never see it: the app hides every teacher-only element from a student account.
 
-To add a set, copy a block in `listening.js`, change `id`, `unit`, `audio`, `script` and
-`prompts`, and put the new recording in `audio/`. Keep the audio a relative path such as
-`audio/unit-7.mp3`.
+To add a set without touching the bank, copy a block in `listening.js`, change `id`,
+`unit`, `audio`, `script` and `prompts`, and put the new recording in `audio/`. To add
+one through the bank, add a row to the listening sheet with its audio path, script and
+three question/answer pairs.
 
 ## Import
 
-Open the site, press **Update Excel bank**, and choose the bank file. The columns are
-the same Arabic headers your English bank already uses (`الرمز`, `الوحدة`, `نوع السؤال`,
+Open the site, press **Update Excel bank**, and choose the bank file. Each sheet's
+header row is found automatically, so the title rows above the headers in the reading,
+listening and dialogue sheets do no harm. The columns are the same Arabic headers your
+English bank already uses (`الرمز`, `الوحدة`, `نوع السؤال`,
 `المهارة`, `مستوى الصعوبة`, `نص السؤال`, `(A)`–`(D)`, `الإجابة (حرف)`, `نص الإجابة`,
 `الكلمات في الصندوق`, `إجابات مقبولة`). The reading sheet `فهم المقروء (Reading)` and the
 dialogue sheet `المحادثات (Dialogues)` are joined by question code, so a passage arrives
-with all its questions. Listening is not read from the Excel file: it lives in
-`listening.js` with its audio.
+with all its questions, and listening rows in the main sheet are read from the listening
+sheet instead of being counted twice.
 
 ## Where the data lives
 
