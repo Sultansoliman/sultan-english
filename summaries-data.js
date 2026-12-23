@@ -10,246 +10,35 @@ window.SUMMARIES=[
   "title": "Digital life and screen time",
   "fullTitle": "الوحدة 1 — Gen Alpha: الحياة الرقمية ووقت الشاشة",
   "pages": "١٣ – ٢٦",
-  "lead": "ملخص الوحدة 1 مكتوب من كتاب الطالب (طبعة ٢٠٢٦/٢٠٢٧) (صفحات 13–26)، لا من بنك الأسئلة: نصوص القراءة الثلاثة، والمفردات كما عرّفها الكتاب، وقاعدة المضارع المستمر كما وردت في Language in Use، ونص الاستماع كاملًا من ملحق النصوص (ص 103)، وقصة الوحدة، ثم مهمة الكتابة.",
+  "objAtEnd": true,
+  "termsTitle": "🔑 أهم الكلمات",
+  "questionsTitle": "❓ أهم أسئلة القصة — The Little Inventor، الفصل الأول (ص 20–21)",
+  "lead": "المهم بس: القاعدة وشرحها، أهم الكلمات، وأهم أسئلة القصة. مفيش هنا شرح للقطع ولا للقصة — دي في الكتاب، والملخص بيجيب اللي بيتسأل عليه بس.",
+  "objectives": [
+   "القراءة: أحدد الفكرة الرئيسية في نص عن العادات الرقمية لـ Gen Alpha، وأستخرج تفاصيل محددة من نص عن Gen Alpha وGen Z.",
+   "الاستماع: أحدد الموضوع الرئيسي في بودكاست عن Gen Alpha، وأحكم على العبارات (صح/خطأ) من تفاصيله.",
+   "التحدث: أعبر عن رأيي في العادات الرقمية والاتجاهات الإلكترونية، وأسأل وأجيب عن حياة الآخرين الرقمية.",
+   "اللغة: أفرّق بين استخدامات المضارع المستمر، وأستخدمه للحدث الجاري والترتيب المستقبلي المؤكد.",
+   "الكتابة: أكتب تدوينة عن «يوم في حياة مراهق من Gen Alpha» وأستخدم مفردات الوحدة وقواعدها."
+  ],
   "sections": [
    {
-    "h": "الوحدة في الكتاب: دروسها وأهدافها",
+    "h": "القاعدة: المضارع المستمر Present Continuous (Language in Use — ص 17)",
     "items": [
-     "الوحدة 1 (Gen Alpha) في كتاب الطالب، الصف الثاني الإعدادي، الترم الأول: صفحات 13 – 26، أي 14 صفحة.",
-     "أهداف الوحدة كما كتبها الكتاب: تحديد الفكرة الرئيسية في نص عن العادات الرقمية، واستخراج تفاصيل من نص ومن بودكاست، والتعبير عن الرأي في العادات الرقمية، والتفريق بين استخدامات المضارع المستمر، وكتابة تدوينة (blog post) عن «يوم في حياة مراهق من Gen Alpha».",
-     "الدرس 1: Meet Gen Alpha (ص 14–15) — نص قراءة قصير، ثم مفردات بمطابقة الكلمات بمعانيها، ثم نشاط تحدث Think-Pair-Share.",
-     "الدرس 2: Gen Alpha's Digital Life (ص 16) — استماع إلى بودكاست مع أسئلة True/False وإكمال من صندوق كلمات.",
-     "الدرس 3: The Digital Bridge (ص 18–19) — نص يقارن الجيلين Z وAlpha.",
-     "القواعد: Language in Use (ص 17) — المضارع المستمر، استخدامه للحدث الجاري والترتيب المستقبلي.",
-     "القصة: The Little Inventor — الفصل الأول The Creative Fair (ص 20–21).",
-     "المحادثة: Let's Talk — حوار Finding Balance مع طالبة عمرها 14 سنة (ص 22–23).",
-     "الكتابة: Expressing Identity Online — تدوينة من 90 إلى 100 كلمة (ص 24)، ثم صفحة تقييم (ص 25) ومراجعة ذاتية (ص 26)."
+     "الصيغة: am / is / are + الفعل + ing — I am studying. / He is playing. / They are watching TV.",
+     "النفي: بنحط not بعد am / is / are — I am not watching TV now. / Ali isn't visiting his cousin at the moment.",
+     "السؤال: بنقدّم am / is / are على الفاعل — Are you writing emails at the moment? / What is he doing now?",
+     "استخدام 1 — حاجة بتحصل دلوقتي: Look! The birds are flying in the sky. / The students are studying now.",
+     "استخدام 2 — حاجة مؤقتة مش عادة: I'm staying at my uncle's this week. / Sanaa isn't feeling very well these days.",
+     "استخدام 3 — ترتيب مستقبلي مؤكد، يعني اتفقنا عليه: I am traveling to Luxor tomorrow at 9 p.m. / They are visiting Al-Azhar Park next weekend.",
+     "كلمات بتدل عليه: now, right now, at the moment, today, these days, this week, Look!, Listen!",
+     "الفرق اللي بيتسأل عليه دايمًا: المضارع البسيط للعادة (My dad doesn't work on Fridays) — والمضارع المستمر للحدث دلوقتي (My dad isn't working right now) أو للترتيب المستقبلي (We are buying a car).",
+     "غلطات شائعة: نسيان am / is / are (Look! The birds flying ✗) — نسيان ing (The children are sing ✗) — استخدام البسيط مع now (Ali does his homework now ✗).",
+     "قبل ما تحط ing: الفعل اللي بينتهي بحرف e بنشيله (write → writing، make → making)."
     ]
-   },
-   {
-    "h": "القراءة الأولى: Meet Gen Alpha (ص 14–15)",
-    "items": [
-     "الفكرة الرئيسية: الجيل المسمّى Gen Alpha هو من وُلد في الفترة من 2010 إلى منتصف العشرينيات، وهو جيل digital natives لأنه تعلم استخدام التكنولوجيا قبل أن يتعلم القراءة.",
-     "النص يذكر أنهم ينشئون فيديوهات قصيرة يعرضون فيها هواياتهم أو آراءهم، ويستخدمون social media ليتعلموا عن العالم ويتصلوا بالآخرين.",
-     "من تفاصيله: يشاركون memes، وأحيانًا يرسلون emojis بدل الكلمات لأنهم يحبون التعبير عن المشاعر بطريقة مبتكرة ومرحة.",
-     "الآباء والمدرسون يتساءلون كيف سينشأ هذا الجيل مع كل هذه التكنولوجيا؛ والآباء الآن يحاولون limit screen time وفي الوقت نفسه تشجيع المهارات الرقمية المفيدة.",
-     "الخلاصة التي يقررها النص: Gen Alpha نادرًا ما يمضي يومًا بلا تكنولوجيا، لكنه يتعلم أيضًا أن يوازن بين الأنشطة الرقمية والعلاقات الحقيقية.",
-     "سؤال الكتاب الأول: What does Gen Alpha rarely do؟ ← rarely spends a day without using technology.",
-     "لماذا يُسمّون digital natives؟ ← لأنهم يتعلمون استخدام التكنولوجيا قبل أن يتعلموا القراءة.",
-     "لماذا يستخدمون emojis و memes؟ ← لأنهم يريدون التعبير عن مشاعرهم بطريقة إبداعية ممتعة."
-    ]
-   },
-   {
-    "h": "القراءة الثانية: The Digital Bridge (ص 18–19)",
-    "items": [
-     "النص يقارن بين جيلين: Gen Z من مواليد 1997 إلى 2012، وGen Alpha من 2010 حتى الآن.",
-     "رغم اختلاف أعمارهم، يشتركون في أنهم نشأوا في عالم رقمي: هواتف ذكية وأجهزة لوحية وحواسيب كل يوم.",
-     "يشتركون في الأنشطة: مشاهدة فيديوهات على YouTube، واستخدام التطبيقات، والألعاب عبر الإنترنت.",
-     "الـ digital trends المشتركة بينهم: الفيديوهات القصيرة، والـ emojis، والـ memes.",
-     "كثير منهم يهتمون بالبيئة واللطف والعدل، ويستخدمون التكنولوجيا لنشر أفكارهم ودعم قضايا مهمة.",
-     "خلاصة النص: الجيلان يتحدثان «اللغة الرقمية» نفسها، والتكنولوجيا تساعدهم على فهم بعضهم والعمل معًا.",
-     "مفردات النص: connect (يتصل)، include (يشمل)، in common (مشترك)، far apart (بعيدون عن بعضهم)."
-    ]
-   },
-   {
-    "h": "المفردات كما عرّفها الكتاب",
-    "items": [
-     "digital natives: أفراد نشأوا مع التكنولوجيا مثل الحواسيب والإنترنت والأجهزة المحمولة.",
-     "trends: تطورات جديدة شائعة، تُرى كثيرًا في المحتوى الرقمي أو السلوك الاجتماعي.",
-     "emojis: صور أو أيقونات رقمية صغيرة تُستخدم للتعبير عن الأفكار والمشاعر في التواصل الإلكتروني.",
-     "screen time: مقدار الوقت الذي يُقضى أمام الشاشة.",
-     "balance: حالة يكون فيها شيء ما مساويًا أو مناسبًا لشيء آخر (توازن).",
-     "generation: مجموعة من الناس وُلدوا في وقت واحد تقريبًا.",
-     "connect: ينضم أو يرتبط بشخص أو شيء (to join or link with someone or something).",
-     "include: يكون جزءًا من شيء (to be part of something).",
-     "in common: يشتركون في أفكار واهتمامات متشابهة.",
-     "far apart: في أماكن بعيدة عن بعضها.",
-     "من القصة: identity (هويتك، من أنت)، passionate (شديد الحماس لشيء)، permission (الإذن)، curious (فضولي يريد أن يعرف)، fair (منصف)، special (مختلف عن الآخرين في الخير).",
-     "من الحوار: digital habits (العادات الرقمية)، smartphone، trends، balance.",
-     "مسرد الكتاب في هذه الطبعة (ص 108–112) يجمع تعريفات الكتاب الرسمية لكل مصطلحات الوحدة، وهو المرجع الذي بُنيت عليه التعريفات أعلاه."
-    ]
-   },
-   {
-    "h": "القواعد: المضارع المستمر (ص 17)",
-    "items": [
-     "الصيغة في الكتاب: Subject + am/is/are + verb + ing.",
-     "ثلاثة استخدامات ذكرها الكتاب: حدث يقع الآن (actions happening right now)، وحدث مؤقت (temporary actions)، وترتيب مستقبلي مؤكد (future arrangements) أي أعمال اتُّفق عليها وتأكدت.",
-     "الترتيب المستقبلي يحتاج تعبيرًا زمنيًا مستقبليًا: I am traveling to Luxor tomorrow at 9 p.m.",
-     "ظروف الزمن في الكتاب: now, at the moment, today, this week, right now, next (month).",
-     "أمثلة الكتاب: I am not watching TV now. / The baby is sleeping. / The students are studying now. / Look! The birds are flying in the sky.",
-     "تصحيح تمارين الكتاب: He plays online games next week ← is playing؛ Rahma eats apples at the moment ← is eating؛ Ali doesn't visit his cousins at this moment ← isn't visiting؛ The children are sing ← are singing.",
-     "الفرق الذي يختبره الكتاب: الفعل المضارع البسيط للعادة، والمضارع المستمر للحدث الآن أو للترتيب المستقبلي."
-    ]
-   },
-   {
-    "h": "الاستماع: Gen Alpha's Digital Life (ص 16 — النص في ص 103)",
-    "items": [
-     "النص مقابلة بين مذيع وDr. Wessam عن تعريف Gen Alpha وعاداتهم.",
-     "التعريف: من وُلدوا من 2010 وما بعدها، ويُسمّون digital natives لأنهم نشأوا في بيئة رقمية كاملة، والهواتف والأجهزة الذكية والذكاء الاصطناعي أمور عادية عندهم.",
-     "عاداتهم: يتعلم كثير منهم استخدام التطبيقات قبل أن يتعلم القراءة، ويقضون ساعات على الإنترنت لا للألعاب فقط، بل لمشاركة الـ memes والـ emojis وصناعة فيديوهات قصيرة.",
-     "التحدي الأساسي في رأي الضيفة: التوازن؛ فكثرة وقت الشاشة تؤثر على الصحة والعلاقات، ولهذا يحاول الآباء تحديده وتشجيع مهارات مفيدة كالبرمجة والتعلم عبر الإنترنت.",
-     "الإيجابيات: مبدعون، سريعو التعلم، وشديدو التكيف، ويمكنهم استخدام التكنولوجيا لتحسين التعليم والتواصل.",
-     "أسئلة True/False في الكتاب وإجاباتها من النص: 1) يمكنهم القراءة قبل استخدام التكنولوجيا ← False، 2) الآباء يحاولون تحديد وقت الشاشة ← True، 3) كل وقت الشاشة سيئ ← False، 4) هم بطيئو التعلم وغير متكيفين ← False، 5) يتعلمون الموازنة بين الأنشطة الرقمية والحقيقية ← True.",
-     "كلمات صندوق الدرس: balance — limit — emojis."
-    ]
-   },
-   {
-    "h": "القصة والمحادثة",
-    "items": [
-     "القصة (الفصل الأول، ص 20–21): Amal فتاة فضولية في قرية، تحب أن تبني الأشياء، وغرفتها مليئة بالألعاب القديمة والأسلاك والآلات الصغيرة، وبعض الأطفال يسخرون منها ويقولون «أنت غريبة».",
-     "والداها يقولان لها: هويتك هي ما يجعلك مميزة، فلا تخافي من التعبير عن نفسك.",
-     "يعلن المعلم عن Creative Fair يجب أن يقدم فيه كل طفل شيئًا يحبه، فتقرر Amal بناء روبوت متكلم، وتقلق من سخرية الآخرين، فتشجعها صديقتها Yara: كن نفسك.",
-     "تعمل Amal ليلًا ونهارًا، وتستخدم الإنترنت بأمان: تطلب الإذن قبل تحميل أي شيء ولا تشارك معلوماتها الشخصية.",
-     "مفردات القصة: identity, passionate, permission, curious, fair, special.",
-     "المحادثة (ص 22–23): مقابلة مع Saja، طالبة عمرها 14 سنة؛ تقول إن وقت شاشتها من 5 إلى 6 ساعات يوميًا شاملة الواجب، وتستخدم الهاتف في الواجب والبحث والدردشة ومشاهدة المقاطع.",
-     "نصائح Saja للتوازن: تضع الهاتف جانبًا أثناء الوجبات، وتقلل الشاشة قبل النوم، وتخرج مع الأصدقاء أو تمارس الرياضة.",
-     "تعبيرات الحوار التي يطلبها الكتاب: In my opinion, For example, That's true, but in my opinion, I understand, but I prefer."
-    ]
-   },
-   {
-    "h": "الكتابة: تدوينة عن يوم في حياة مراهق (ص 24)",
-    "items": [
-     "المهمة كما في الكتاب: اكتب تدوينة (blog post) من 90 إلى 100 كلمة عن A Day in the Life of a Gen-Alpha Teen.",
-     "اللغة المستهدفة في الدرس: Today's young generation is changing the way we live and communicate. / Gen Alpha rarely spends a day without using technology.",
-     "يطلب الكتاب استخدام 6 كلمات على الأقل من: trends, emojis, digital, screen time, balance, in common, include, smartphones, connect, games.",
-     "نموذج الكتاب يبدأ بجملة عن الجيل ثم يذكر: أنهم digital natives، وأنهم يتابعون أحدث trends، ويستخدمون emojis، ويلعبون games، ويقضون screen time على الهواتف والأجهزة، ثم ينتهي بفكرة balance بين الشاشة والحياة الحقيقية.",
-     "تعريف الكتاب للتدوينة: مثل يوميات تُنشر على موقع، يكتبها blogger بانتظام، وقد تضم صورًا وروابط وفيديو."
-    ]
-   }
-  ],
-  "terms": [
-   {
-    "t": "digital native",
-    "d": "شخص نشأ مع التكنولوجيا واستخدمها قبل أن يتعلم القراءة."
-   },
-   {
-    "t": "screen time",
-    "d": "مقدار الوقت الذي يقضيه الشخص أمام الشاشة."
-   },
-   {
-    "t": "trend",
-    "d": "تطور أو موضة جديدة شائعة في المحتوى الرقمي."
-   },
-   {
-    "t": "meme",
-    "d": "صورة أو فكرة طريفة تنتشر سريعًا بين مستخدمي الإنترنت."
-   },
-   {
-    "t": "emoji",
-    "d": "أيقونة صغيرة تُستخدم للتعبير عن المشاعر في الكتابة."
-   },
-   {
-    "t": "balance",
-    "d": "التوازن بين أمرين، مثل الشاشة والحياة الحقيقية."
-   },
-   {
-    "t": "digital footprint",
-    "d": "(من مراجعة الوحدة) الأثر الذي تتركه تصرفاتك على الإنترنت."
-   },
-   {
-    "t": "future arrangement",
-    "d": "ترتيب مستقبلي مؤكد، يُعبَّر عنه بالمضارع المستمر مع ظرف زمن مستقبلي."
-   }
-  ],
-  "questions": [
-   {
-    "q": "What is the main idea of the text about Gen Alpha?",
-    "a": "That Gen Alpha are digital natives who grew up with technology, spend a lot of time online, and are learning to balance screen time with real life."
-   },
-   {
-    "q": "Why is Gen Alpha called \"digital natives\"?",
-    "a": "Because they learn to use technology before they can read, and they grow up completely in a digital environment."
-   },
-   {
-    "q": "How does Gen Alpha express their feelings online?",
-    "a": "They share memes and send emojis instead of words, because they like showing emotions in a creative, fun way."
-   },
-   {
-    "q": "What are parents currently trying to balance for Gen Alpha?",
-    "a": "They try to limit screen time while encouraging useful digital skills."
-   },
-   {
-    "q": "When were Gen Z and Gen Alpha born?",
-    "a": "Gen Z between 1997 and 2012; Gen Alpha from 2010 till now."
-   },
-   {
-    "q": "What do Gen Z and Gen Alpha have in common?",
-    "a": "They both grew up in a digital world, use smartphones, tablets and computers daily, and share digital trends like short videos, emojis and memes."
-   },
-   {
-    "q": "Complete: We use the present continuous to talk about actions happening right now, temporary actions and ______ .",
-    "a": "future arrangements (actions that are already arranged and confirmed)."
-   },
-   {
-    "q": "Rewrite in the present continuous: He plays online games next week.",
-    "a": "He is playing online games next week."
-   },
-   {
-    "q": "Why did Amal ask for permission before downloading anything?",
-    "a": "Because she remembered her digital responsibility and wanted to stay safe online; she never shared her personal information."
-   },
-   {
-    "q": "What is the writing task of Unit 1?",
-    "a": "A blog post of 90–100 words about \"A Day in the Life of a Gen-Alpha Teen\", using at least six words from the unit's target vocabulary."
    }
   ],
   "tables": [
-   {
-    "title": "دروس الوحدة 1 وصفحاتها في كتاب الطالب",
-    "head": [
-     "الدرس",
-     "النوع",
-     "صفحات الكتاب"
-    ],
-    "rows": [
-     [
-      "Meet Gen Alpha",
-      "قراءة + مفردات",
-      "14 – 15"
-     ],
-     [
-      "Gen Alpha's Digital Life",
-      "استماع (بودكاست)",
-      "16"
-     ],
-     [
-      "Language in Use",
-      "قواعد: المضارع المستمر",
-      "17"
-     ],
-     [
-      "The Digital Bridge",
-      "قراءة",
-      "18 – 19"
-     ],
-     [
-      "Story Time — ch.1 The Creative Fair",
-      "قصة",
-      "20 – 21"
-     ],
-     [
-      "Let's Talk — Finding Balance",
-      "محادثة",
-      "22 – 23"
-     ],
-     [
-      "Expressing Identity Online",
-      "كتابة: تدوينة",
-      "24"
-     ],
-     [
-      "Assessment Corner",
-      "تقييم",
-      "25"
-     ],
-     [
-      "My Self-Reflection",
-      "مراجعة ذاتية",
-      "26"
-     ]
-    ],
-    "after": 0
-   },
    {
     "title": "المضارع المستمر: الصيغة والاستخدام كما في الكتاب",
     "head": [
@@ -260,13 +49,18 @@ window.SUMMARIES=[
     "rows": [
      [
       "مثبت",
-      "Subject + am/is/are + verb + ing",
+      "am / is / are + فعل + ing",
       "The students are studying now."
      ],
      [
       "منفي",
-      "am/is/are + not + verb + ing",
+      "am / is / are + not + فعل + ing",
       "I am not watching TV now."
+     ],
+     [
+      "سؤال",
+      "Am / Is / Are + الفاعل + فعل + ing?",
+      "Are you writing emails at the moment?"
      ],
      [
       "حدث الآن",
@@ -279,91 +73,97 @@ window.SUMMARIES=[
       "I am traveling to Luxor tomorrow at 9 p.m."
      ]
     ],
-    "after": 4
+    "after": 0
    }
   ],
-  "figs": [
+  "figs": [],
+  "terms": [
    {
-    "kind": "flow",
-    "title": "ترتيب دروس الوحدة في الكتاب",
-    "steps": [
-     {
-      "t": "Meet Gen Alpha",
-      "d": "نص القراءة الأول + المفردات"
-     },
-     {
-      "t": "Gen Alpha's Digital Life",
-      "d": "استماع بودكاست + True/False"
-     },
-     {
-      "t": "Language in Use",
-      "d": "المضارع المستمر"
-     },
-     {
-      "t": "The Digital Bridge",
-      "d": "نص القراءة الثاني"
-     },
-     {
-      "t": "Story Time",
-      "d": "الفصل الأول من The Little Inventor"
-     },
-     {
-      "t": "Let's Talk + Writing",
-      "d": "حوار ثم تدوينة 90–100 كلمة"
-     }
-    ],
-    "after": 0
+    "t": "digital native",
+    "d": "اللي كبر مع التكنولوجيا واستخدمها قبل ما يتعلم القراءة."
    },
    {
-    "kind": "tree",
-    "title": "ما تختبره الوحدة 1",
-    "root": "Unit 1 — Gen Alpha",
-    "branches": [
-     {
-      "t": "القراءة",
-      "items": [
-       "الفكرة الرئيسية في نص عن العادات الرقمية",
-       "تفاصيل من نص Gen Alpha وGen Z"
-      ]
-     },
-     {
-      "t": "المفردات",
-      "items": [
-       "digital natives, trends, emojis, screen time, balance, generation",
-       "in common, include, connect, far apart"
-      ]
-     },
-     {
-      "t": "القواعد",
-      "items": [
-       "المضارع المستمر للحدث الآن",
-       "المضارع المستمر للترتيب المستقبلي"
-      ]
-     },
-     {
-      "t": "الاستماع",
-      "items": [
-       "فكرة بودكاست Gen Alpha الرئيسية",
-       "True/False من تفاصيل المقابلة"
-      ]
-     },
-     {
-      "t": "الكتابة",
-      "items": [
-       "تدوينة 90–100 كلمة",
-       "6 كلمات من مفردات الوحدة"
-      ]
-     }
-    ],
-    "after": 7
+    "t": "generation",
+    "d": "جيل: ناس اتولدوا في نفس الفترة تقريبًا."
+   },
+   {
+    "t": "screen time",
+    "d": "الوقت اللي بتقضيه قدام الشاشة."
+   },
+   {
+    "t": "balance",
+    "d": "توازن بين حاجتين، زي الشاشة والحياة الحقيقية."
+   },
+   {
+    "t": "trend",
+    "d": "ترند: حاجة جديدة شائعة في المحتوى الرقمي."
+   },
+   {
+    "t": "meme",
+    "d": "صورة أو فكرة طريفة بتنتشر بسرعة على النت."
+   },
+   {
+    "t": "emoji",
+    "d": "أيقونة صغيرة بتعبّر عن إحساسك في الكتابة."
+   },
+   {
+    "t": "connect",
+    "d": "يتصل أو يرتبط بحاجة أو بشخص."
+   },
+   {
+    "t": "in common",
+    "d": "مشترك: نفس الأفكار والاهتمامات."
+   },
+   {
+    "t": "limit",
+    "d": "يحدد أو يقلل، زي limit screen time."
+   },
+   {
+    "t": "affect",
+    "d": "يأثر في: Too much screen time affects your health."
+   },
+   {
+    "t": "identity",
+    "d": "هويتك: اللي يخليك أنت. (من القصة)"
+   },
+   {
+    "t": "curious",
+    "d": "فضولي، عايز يعرف ويعمل. (من القصة)"
+   },
+   {
+    "t": "passionate",
+    "d": "متحمس جدًا لحاجة بيحبها. (من القصة)"
+   },
+   {
+    "t": "permission",
+    "d": "إذن: ask for permission before you download. (من القصة)"
+   },
+   {
+    "t": "special",
+    "d": "مميز، مختلف عن غيره في الخير. (من القصة)"
    }
   ],
-  "objectives": [
-   "القراءة: أحدد الفكرة الرئيسية في نص عن العادات الرقمية لـ Gen Alpha، وأستخرج تفاصيل محددة من نص عن Gen Alpha وGen Z.",
-   "الاستماع: أحدد الموضوع الرئيسي في بودكاست عن Gen Alpha، وأحكم على العبارات (صح/خطأ) من تفاصيله.",
-   "التحدث: أعبر عن رأيي في العادات الرقمية والاتجاهات الإلكترونية، وأسأل وأجيب عن حياة الآخرين الرقمية.",
-   "اللغة: أفرّق بين استخدامات المضارع المستمر، وأستخدمه للحدث الجاري والترتيب المستقبلي المؤكد.",
-   "الكتابة: أكتب تدوينة عن «يوم في حياة مراهق من Gen Alpha» وأستخدم مفردات الوحدة وقواعدها."
+  "questions": [
+   {
+    "q": "What kind of things did Amal like to build in her room?",
+    "a": "She loved to build little machines using old toys and wires."
+   },
+   {
+    "q": "How did Yara encourage Amal when she was worried about the Creative Fair?",
+    "a": "Yara told her, \"Just be yourself, Amal. We believe in you.\""
+   },
+   {
+    "q": "What steps did Amal take to stay safe and responsible online while researching?",
+    "a": "She asked for permission before downloading anything and never shared her personal information."
+   },
+   {
+    "q": "Why do you think the other children called Amal \"strange\", and what does that tell us about them?",
+    "a": "Because her hobbies were different from theirs. It shows they didn't understand or appreciate her creativity at first."
+   },
+   {
+    "q": "What do you admire most about Amal's actions and choices in Chapter One?",
+    "a": "I admire that she believed in herself, worked hard day and night, and used the internet safely and responsibly."
+   }
   ]
  },
  {
