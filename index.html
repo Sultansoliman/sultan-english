@@ -1726,10 +1726,11 @@ const showSetup=()=>{g("login").classList.remove("hide");g("lstatus").classList.
 window.showSetup=showSetup;
 /* No one is signed in: show the login form, or the first-run teacher setup when the project has no accounts yet. */
 async function authScreen(){
+ showLogin();
  if(setupKnown===null){
   try{const s=await getDoc(doc(db,C.meta,"setup"));setupKnown=s.exists()}catch(e){setupKnown=true}
  }
- if(setupKnown)showLogin();else showSetup();
+ if(setupKnown===false)showSetup();
 }
 window.doLogin=async()=>{const u=g("lu").value.trim().toLowerCase(),p=g("lp").value,r=g("lerr");r.textContent="";if(!u||!p){r.textContent="Enter your username and password";return}try{await signInWithEmailAndPassword(auth,em(u),p)}catch(e){r.textContent=enErr(e)}};
 window.doLogout=()=>signOut(auth);
