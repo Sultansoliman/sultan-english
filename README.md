@@ -173,3 +173,29 @@ project with its own storage keys, so the two banks and the two histories never 
 - The summaries and the bank were first built from the 112-page term-1 file on the ministry server (`.../2026/Prepratory/Prepratory2/Term1/StudentBook/English_Prp2_Tr1.pdf`). The ministry also publishes the 2026/2027 edition at `.../2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_language_prep2_t1.pdf`: 114 pages, a scan dated 17 August 2026.
 - Compared page by page after OCR: the units, their order, the printed page numbers (Unit 1 p13, Unit 2 p27, Unit 3 p41, Review 1 p55, Unit 4 p58, Unit 5 p72, Unit 6 p87, Review 2 p100) and the audioscripts are the same text. The two extra pages are a new **Glossary** (pp. 108–112) that replaces the Notes pages.
 - So no summary text or bank question had to change; the app now credits the 2026/2027 edition and points each unit's vocabulary to the book's own glossary. Two definitions were aligned to the glossary wording: `setting` (Unit 2) and `mysterious` (Unit 5).
+
+## Accounts (cloud mode)
+
+The app ships with `FB_CFG=null`, which keeps it in local mode: no login, everything saved in the browser.
+To switch accounts on, paste the five values of the Firebase project into `FB_CFG` in the module script near the end of `index.html`:
+
+```js
+const FB_CFG={apiKey:"…",authDomain:"….firebaseapp.com",projectId:"…",storageBucket:"….appspot.com",messagingSenderId:"…",appId:"…"};
+```
+
+What the project needs, once:
+
+1. Authentication → Sign-in method → Email/Password → Enable.
+2. Firestore Database → create the database.
+3. Firestore Database → Rules → paste `firestore.rules` from this repo → Publish.
+4. Open the site. Nobody is signed in and the project has no accounts yet, so the first screen is
+   "First run: create the teacher account". That account becomes the teacher and is marked in `meta/setup`.
+   From then on the same screen is a normal sign-in.
+
+One project serves the English and the Studies app. `APP_NS` is `en` here and `ss` there, so the banks and
+the progress live in `banks_en`/`progress_en` and `banks_ss`/`progress_ss`. `users` is shared, and the sign-in
+email is `username@sultan.app` in both apps — keep `MAIL_DOMAIN` identical in both, or the same username
+would become two different accounts.
+
+The teacher's Students screen creates the student accounts (one line each: `name , username , password`) and
+shows each student's number of tests and average. The Release screen decides which units a student can see.

@@ -132,6 +132,16 @@ input,select,textarea{font-size:16px}
   <label class="block font-bold text-sm">Password<input id="lp" type="password" dir="ltr" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
   <div id="lerr" class="text-red-600 text-sm font-bold"></div>
   <button onclick="doLogin()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">Sign in</button>
+ </div>
+ <div id="lsetup" class="hide space-y-3 text-left">
+  <p class="text-sm font-bold text-teal-dark">First run: create the teacher account</p>
+  <label class="block font-bold text-sm">Name<input id="su" autocomplete="name"></label>
+  <label class="block font-bold text-sm">Username<input id="suser" dir="ltr" autocomplete="username" autocapitalize="none" placeholder="teacher"></label>
+  <label class="block font-bold text-sm">Password<input id="spw" type="password" dir="ltr" placeholder="6 characters or more"></label>
+  <label class="block font-bold text-sm">Confirm password<input id="spw2" type="password" dir="ltr"></label>
+  <div id="serr" class="text-red-600 text-sm font-bold"></div>
+  <button id="sbtn" onclick="createTeacher()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">Create account and start</button>
+  <p class="text-xs muted leading-6">This is the first account on the project, so it becomes the teacher. After that the teacher signs in and adds the students.</p>
  </div></div></div>
 <script>window.__ready=0;setTimeout(()=>{if(!window.__ready)document.getElementById('lstatus').textContent='Could not load. Check your internet connection and reopen the page.'},9000)</script>
 <header class="bg-teal-dark text-white sticky top-0 z-40 shadow-lg">
@@ -143,7 +153,7 @@ input,select,textarea{font-size:16px}
   <div class="flex flex-wrap items-center gap-2">
    <label class="teacher-only nonadmin cursor-pointer bg-amber-400 hover:bg-amber-300 text-teal-dark font-extrabold px-3 py-2 rounded-xl text-sm btn">📁 Update Excel bank<input id="excelFile" type="file" accept=".xlsx,.xls,.csv" class="hidden"></label>
    <button onclick="exportBackup()" class="teacher-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">⬇ Backup</button>
-   <button data-cloud-only onclick="showView('people')" class="t-only bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">👥 <span id="pplLbl">Students</span></button><button data-cloud-only onclick="showView('release')" class="t-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔓 Release questions</button><button onclick="showView('dashboard')" class="nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">Home</button><span id="who" class="text-xs px-2 text-teal-bg/90"></span><button onclick="changePw()" title="Change password" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔑</button><button onclick="doLogout()" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">Sign out</button>
+   <button data-cloud-only onclick="showView('people')" class="t-only bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">👥 <span id="pplLbl">Students</span></button><button data-cloud-only onclick="showView('release')" class="t-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔓 Release questions</button><button onclick="showView('dashboard')" class="nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">Home</button><span id="who" data-cloud-only class="text-xs px-2 text-teal-bg/90"></span><button data-cloud-only onclick="changePw()" title="Change password" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔑</button><button data-cloud-only onclick="doLogout()" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">Sign out</button>
   </div>
  </div>
 </header>
@@ -378,8 +388,7 @@ function applyPending(autoLabel){
  if(autoLabel){lastAutoCount=bank.length;renderDashboard()}
  return true;
 }
-async function pullLatestBank(manual){
- lastAutoCount=0;
+async function pullLatestBank(manual){  if(window.ROLE==='student')return;  lastAutoCount=0;
  if(!window.XLSX){if(manual)notify('The Excel reader did not load. Check your connection and reopen the page.');return}
  try{
   if(manual)showBankSrc('Checking the latest published version…',false);
@@ -419,7 +428,7 @@ function isAudioRef(v){const s=String(v||'').trim();if(!s)return false;
  return /\.(mp3|m4a|ogg|wav|aac)(\?|#|$)/i.test(s)}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim().toLowerCase()}
-function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(name){if((name==='people'||name==='release')&&window.ROLE!=='teacher'&&window.ROLE!=='admin')return;if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
 
 /* ---------- units and skills ---------- */
 const UNITS=[
@@ -717,7 +726,7 @@ function parseQuestion(row,idx){
  if(type==='correction'){q.answerText=ansText;q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));if(!q.answerText)return {error:'The correction answer is empty'};}
  return {question:q};
 }
-function importExcel(event){
+function importExcel(event){if(needsTeacher())return;
  const file=event.target.files?.[0];if(!file)return;
  const ext=file.name.split('.').pop().toLowerCase();
  const read=async()=>{
@@ -838,8 +847,8 @@ function confirmImport(){
  applyPending();
  notify(`Question bank updated: ${bank.length} questions.`);renderDashboard();
 }
-function clearBank(){if(!bank.length){notify('There is no bank to delete.');return}if(confirm('Delete the saved question bank? Your attempt history is kept.')){bank=bank.filter(q=>q.type==='listening');save(KEYS.bank,bank);renderDashboard();notify('Question bank deleted. The listening sets remain.')}}
-function downloadTemplate(){
+function clearBank(){if(needsTeacher())return;if(!bank.length){notify('There is no bank to delete.');return}if(confirm('Delete the saved question bank? Your attempt history is kept.')){bank=bank.filter(q=>q.type==='listening');save(KEYS.bank,bank);renderDashboard();notify('Question bank deleted. The listening sets remain.')}}
+function downloadTemplate(){if(needsTeacher())return;
  if(!window.XLSX){notify('An internet connection is needed to download the Excel template.');return}
  const data=[
  {'الرمز':'L001','م':'1','المهارة':'Listening','صفحة الكتاب':'','الوحدة':'Unit 1','مستوى الصعوبة':'متوسط','نوع السؤال':'listening','نص السؤال':'Listening sets are edited in listening.js, not in this sheet.','التفسير':'See the README for the listening set format.'},
@@ -851,9 +860,9 @@ function downloadTemplate(){
  ];
  const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'بنك الأسئلة');XLSX.writeFile(wb,'English_question_bank_template.xlsx');
 }
-function exportBackup(){const payload={app:'Sultan English',version:1,exportedAt:new Date().toISOString(),bank,history,qStats,statsArchive};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'EN_backup_'+new Date().toISOString().slice(0,10)+'.json')}
+function exportBackup(){if(needsTeacher())return;const payload={app:'Sultan English',version:1,exportedAt:new Date().toISOString(),bank,history,qStats,statsArchive};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'EN_backup_'+new Date().toISOString().slice(0,10)+'.json')}
 function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-function clearHistory(){if(confirm('Clear the attempt history and the question statistics?')){history=[];qStats={};statsArchive={};save(KEYS.history,history);save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive);renderDashboard();notify('The history and statistics were cleared.')}}
+function needsTeacher(){if(window.ROLE==='student'){notify('Only the teacher can do this.');return true}return false} function clearHistory(){if(confirm('Clear the attempt history and the question statistics?')){history=[];qStats={};statsArchive={};save(KEYS.history,history);save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive);renderDashboard();notify('The history and statistics were cleared.')}}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function openSetup(m){showView('setup');$('modeFilter').value=m}
 function setUnitChecks(v){document.querySelectorAll('#unitChecks input').forEach(x=>x.checked=v)}
@@ -1697,37 +1706,68 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');i
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,getDocs,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-// ——— Firebase (optional) ———
-// The platform runs fully locally in this browser. If you want teacher and student
-// accounts in the cloud, create a new Firebase project for the English platform and
-// put its five config values here. Never reuse the history platform's project: a new
-// question bank and a new project means completely separate data.
+/* ——— Accounts (Firebase) ———
+   Paste the five values of the project here: Firebase console → Project settings → Your apps → Web app → SDK setup and configuration.
+   While FB_CFG is null the app stays in local mode: no login, everything saved in this browser.
+   One project serves both apps. Each app keeps its own data in its own collections (banks_<APP_NS>, progress_<APP_NS>);
+   the users collection is shared, so one account signs in to both apps. The sign-in email is username@MAIL_DOMAIN and must be
+   the same in every app, otherwise the same username would create two different accounts. */
 const FB_CFG=null;
+const APP_NS="en";
+const MAIL_DOMAIN="sultan.app";
 const ADMIN="";
-const g=id=>document.getElementById(id),em=u=>u+"@sultanenglish.app";
-let app,auth,db,me=null,rel={},tm=null;
+const g=id=>document.getElementById(id),em=u=>u+"@"+MAIL_DOMAIN;
+const C={users:"users",banks:"banks_"+APP_NS,progress:"progress_"+APP_NS,meta:"meta"};
+let app,auth,db,me=null,rel={},tm=null,setupInFlight=null,setupKnown=null;
 window.__ready=1;
 const enErr=e=>({"auth/invalid-credential":"Wrong username or password","auth/invalid-email":"That username is not valid","auth/email-already-in-use":"That username is already taken","auth/weak-password":"The password is too weak","auth/too-many-requests":"Too many attempts, try again later","auth/network-request-failed":"Check your internet connection","auth/invalid-api-key":"The Firebase key is not valid","permission-denied":"You do not have permission for this action"})[e.code]||("Error: "+(e.code||e.message));
+const showLogin=()=>{g("login").classList.remove("hide");g("lstatus").classList.add("hide");g("lform").classList.remove("hide");g("lsetup").classList.add("hide")};
+const showSetup=()=>{g("login").classList.remove("hide");g("lstatus").classList.add("hide");g("lform").classList.add("hide");g("lsetup").classList.remove("hide")};
+window.showSetup=showSetup;
+/* No one is signed in: show the login form, or the first-run teacher setup when the project has no accounts yet. */
+async function authScreen(){
+ if(setupKnown===null){
+  try{const s=await getDoc(doc(db,C.meta,"setup"));setupKnown=s.exists()}catch(e){setupKnown=true}
+ }
+ if(setupKnown)showLogin();else showSetup();
+}
 window.doLogin=async()=>{const u=g("lu").value.trim().toLowerCase(),p=g("lp").value,r=g("lerr");r.textContent="";if(!u||!p){r.textContent="Enter your username and password";return}try{await signInWithEmailAndPassword(auth,em(u),p)}catch(e){r.textContent=enErr(e)}};
 window.doLogout=()=>signOut(auth);
 window.changePw=async()=>{const p=prompt("Enter the new password (6 characters or more)");if(!p)return;try{await updatePassword(auth.currentUser,p);notify("Password changed")}catch(e){notify(e.code==="auth/requires-recent-login"?"Sign out, sign in again and try once more":enErr(e))}};
-const showLogin=()=>{g("login").classList.remove("hide");g("lstatus").classList.add("hide");g("lform").classList.remove("hide")};
+window.createTeacher=async()=>{
+ const name=g("su").value.trim(),un=g("suser").value.trim().toLowerCase(),pw=g("spw").value,pw2=g("spw2").value,err=g("serr"),btn=g("sbtn");
+ err.textContent="";
+ if(!name){err.textContent="Enter a name.";return}
+ if(!/^[a-z0-9._-]{3,20}$/.test(un)){err.textContent="Username: 3 to 20 English letters, digits, dot, dash or underscore.";return}
+ if(!pw||pw.length<6){err.textContent="The password must be 6 characters or more.";return}
+ if(pw!==pw2){err.textContent="The two passwords do not match.";return}
+ btn.disabled=true;btn.textContent="Creating the account…";
+ setupInFlight=(async()=>{
+  const c=await createUserWithEmailAndPassword(auth,em(un),pw);
+  await setDoc(doc(db,C.users,c.user.uid),{name,username:un,role:"teacher",active:true,createdAt:Date.now()});
+  await setDoc(doc(db,C.meta,"setup"),{done:true,at:Date.now(),by:c.user.uid});
+  setupKnown=true;
+ })();
+ try{await setupInFlight}catch(e){err.textContent=enErr(e);btn.disabled=false;btn.textContent="Create account and start";setupInFlight=null}
+};
 function authReady(){onAuthStateChanged(auth,async u=>{
- if(!u){me=null;window.ROLE=null;showLogin();return}
+ if(setupInFlight){try{await setupInFlight}catch(e){}}
+ if(!u){me=null;window.ROLE=null;await authScreen();return}
  try{
-  let s=await getDoc(doc(db,"users",u.uid));
-  if(!s.exists()&&u.uid===ADMIN){await setDoc(doc(db,"users",u.uid),{name:"Administrator",username:u.email.split("@")[0],role:"admin",active:true,createdAt:Date.now()});s=await getDoc(doc(db,"users",u.uid))}
-  if(!s.exists()||s.data().active===false){await signOut(auth);showLogin();g("lerr").textContent="This account is not active or not registered.";return}
+  let s=await getDoc(doc(db,C.users,u.uid));
+  if(!s.exists()&&u.uid===ADMIN){await setDoc(doc(db,C.users,u.uid),{name:"Administrator",username:u.email.split("@")[0],role:"admin",active:true,createdAt:Date.now()});s=await getDoc(doc(db,C.users,u.uid))}
+  if(!s.exists()||s.data().active===false){await signOut(auth);await authScreen();g("lerr").textContent="This account is not active or not registered.";return}
   me={uid:u.uid,...s.data()};await boot()
- }catch(e){await signOut(auth);showLogin();g("lerr").textContent=enErr(e)}
+ }catch(e){await signOut(auth);await authScreen();g("lerr").textContent=enErr(e)}
 });}
 async function boot(){
  const r=me.role;window.ROLE=r;document.body.classList.remove("role-admin","role-teacher","role-student");document.body.classList.add("role-"+r);
- g("who").textContent=me.name+" • "+({admin:"Admin",teacher:"Teacher",student:"Student"})[r];g("pplLbl").textContent=r==="admin"?"Teachers":"Students";g("lp").value="";
+ if(g("who"))g("who").textContent=me.name+" • "+({admin:"Admin",teacher:"Teacher",student:"Student"})[r];if(g("pplLbl"))g("pplLbl").textContent=r==="admin"?"Teachers":"Students";if(g("lp"))g("lp").value="";
  document.querySelectorAll('[onclick*="excelFile"],[onclick*="downloadTemplate"],[onclick*="clearBank"]').forEach(x=>x.classList.add("teacher-only"));
  if(r==="admin"){window.CS={};g("login").classList.add("hide");showView("people");return}
- const p=await getDoc(doc(db,"progress",me.uid)),pd=p.exists()?p.data():{},tid=r==="teacher"?me.uid:me.teacherId;
- const qs=await getDocs(r==="teacher"?query(collection(db,"banks"),where("teacherId","==",tid)):query(collection(db,"banks"),where("teacherId","==",tid),where("released","==",true)));
+ const p=await getDoc(doc(db,C.progress,me.uid)),pd=p.exists()?p.data():{},tid=r==="teacher"?me.uid:me.teacherId;
+ if(!tid){await signOut(auth);await authScreen();g("lerr").textContent="This student account is not linked to a teacher yet.";return}
+ const qs=await getDocs(r==="teacher"?query(collection(db,C.banks),where("teacherId","==",tid)):query(collection(db,C.banks),where("teacherId","==",tid),where("released","==",true)));
  rel={};const b=[];qs.docs.map(d=>d.data()).sort((x,y)=>x.ord-y.ord||x.part-y.part).forEach(x=>{rel[x.unit]=!!x.released;b.push(...JSON.parse(x.data))});
  window.CS={bank:b,history:JSON.parse(pd.history||"[]"),stats:JSON.parse(pd.stats||"{}"),statsArchive:JSON.parse(pd.statsArchive||"{}")};
  loadBankOnStartup();g("login").classList.add("hide");showView("dashboard")
@@ -1735,33 +1775,35 @@ async function boot(){
 window.cloudSave=(k,v)=>{
  if(!me||me.role==="admin")return false;
  if(k===KEYS.bank){saveBank(v);return true}
- if(k===KEYS.history||k===KEYS.stats||k===KEYS.statsArch){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,"progress",me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),statsArchive:JSON.stringify(statsArchive),updated:Date.now()}).catch(e=>notify(enErr(e))),800);return true}
+ if(k===KEYS.history||k===KEYS.stats||k===KEYS.statsArch){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,C.progress,me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),statsArchive:JSON.stringify(statsArchive),updated:Date.now()}).catch(e=>notify(enErr(e))),800);return true}
  return false};
 async function saveBank(b){try{
- const old=await getDocs(query(collection(db,"banks"),where("teacherId","==",me.uid))),by={},nu=new Map(),nr={};
+ const old=await getDocs(query(collection(db,C.banks),where("teacherId","==",me.uid))),by={},nu=new Map(),nr={};
  b.filter(q=>q.type!=="listening").forEach(q=>(by[q.unit]=by[q.unit]||[]).push(q));let ord=0;
  for(const u of Object.keys(by)){for(let p=0;p*150<by[u].length;p++)nu.set(`${me.uid}_${ord}_${p}`,{teacherId:me.uid,unit:u,ord,part:p,released:!!rel[u],data:JSON.stringify(by[u].slice(p*150,p*150+150))});nr[u]=!!rel[u];ord++}
- const bt=writeBatch(db);old.docs.forEach(d=>{if(!nu.has(d.id))bt.delete(d.ref)});nu.forEach((v,id)=>bt.set(doc(db,"banks",id),v));await bt.commit();rel=nr;
+ const bt=writeBatch(db);old.docs.forEach(d=>{if(!nu.has(d.id))bt.delete(d.ref)});nu.forEach((v,id)=>bt.set(doc(db,C.banks,id),v));await bt.commit();rel=nr;
 }catch(e){notify("Could not save the bank: "+enErr(e))}}
-window.renderRelease=()=>{const c={};bank.filter(q=>q.type!=="listening").forEach(q=>c[q.unit]=(c[q.unit]||0)+1);
+window.renderRelease=()=>{if(window.ROLE!=="teacher"&&window.ROLE!=="admin")return;const c={};bank.filter(q=>q.type!=="listening").forEach(q=>c[q.unit]=(c[q.unit]||0)+1);
  g("relList").innerHTML=Object.keys(c).map(u=>`<label class="flex items-center justify-between bg-white rounded-xl p-3 border"><span><b>${escapeHTML(unitLong(u))}</b> <span class="tag">${c[u]} questions</span></span><input type="checkbox" class="w-5 h-5" ${rel[u]?"checked":""} data-u="${encodeURIComponent(u)}" onchange="setRel(this)"></label>`).join("")||'<div class="muted">Upload the question bank first from the "Update Excel bank" button.</div>'};
-window.setRel=async el=>{const u=decodeURIComponent(el.dataset.u),v=el.checked;try{const qs=await getDocs(query(collection(db,"banks"),where("teacherId","==",me.uid),where("unit","==",u))),bt=writeBatch(db);qs.docs.forEach(d=>bt.update(d.ref,{released:v}));await bt.commit();rel[u]=v;notify(v?"Unit released to students":"Unit hidden from students")}catch(e){el.checked=!v;notify(enErr(e))}};
+window.setRel=async el=>{if(window.ROLE!=="teacher"&&window.ROLE!=="admin")return;const u=decodeURIComponent(el.dataset.u),v=el.checked;try{const qs=await getDocs(query(collection(db,C.banks),where("teacherId","==",me.uid),where("unit","==",u))),bt=writeBatch(db);qs.docs.forEach(d=>bt.update(d.ref,{released:v}));await bt.commit();rel[u]=v;notify(v?"Unit released to students":"Unit hidden from students")}catch(e){el.checked=!v;notify(enErr(e))}};
 window.renderPeople=async()=>{
+ if(window.ROLE!=="teacher"&&window.ROLE!=="admin")return;
  const t=me.role==="admin";g("pTitle").textContent=t?"Teachers":"Students";
- const us=(await getDocs(t?query(collection(db,"users"),where("role","==","teacher")):query(collection(db,"users"),where("teacherId","==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}));
- const ps=await Promise.all(us.map(u=>t?null:getDoc(doc(db,"progress",u.id)).catch(()=>null)));
+ const us=(await getDocs(t?query(collection(db,C.users),where("role","==","teacher")):query(collection(db,C.users),where("teacherId","==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}));
+ const ps=await Promise.all(us.map(u=>t?null:getDoc(doc(db,C.progress,u.id)).catch(()=>null)));
  const rows=us.map((u,i)=>{let n="—",a="—";const p=ps[i];if(p&&p.exists()){const h=JSON.parse(p.data().history||"[]");n=h.length;if(n)a=(weightedAverage(h)??0)+"%"}
   return`<tr class="border-t"><td class="py-2">${escapeHTML(u.name)}</td><td dir="ltr">${escapeHTML(u.username)}</td>${t?"":`<td>${n}</td><td>${a}</td>`}<td><button class="btn tag" onclick="toggleU('${u.id}',${u.active!==false})">${u.active!==false?"Active ✓ (disable)":"Disabled (enable)"}</button></td></tr>`}).join("");
  g("pTbl").innerHTML=`<tr class="muted"><th>Name</th><th>Username</th>${t?"":"<th>Tests</th><th>Average</th>"}<th>Status</th></tr>`+(rows||'<tr><td class="py-3 muted" colspan="5">No accounts yet</td></tr>')};
-window.toggleU=async(id,a)=>{try{await updateDoc(doc(db,"users",id),{active:!a});renderPeople()}catch(e){notify(enErr(e))}};
+window.toggleU=async(id,a)=>{if(window.ROLE!=="teacher"&&window.ROLE!=="admin")return;try{await updateDoc(doc(db,C.users,id),{active:!a});renderPeople()}catch(e){notify(enErr(e))}};
 window.addPeople=async()=>{
+ if(window.ROLE!=="teacher"&&window.ROLE!=="admin")return;
  const m=g("pMsg"),ls=g("pBulk").value.split("\n").map(x=>x.trim()).filter(Boolean),left=[],bad=[];let ok=0;if(!ls.length)return;m.textContent="Creating…";
  const sa=getAuth(initializeApp(FB_CFG,"sec"+Date.now()));
  for(const l of ls){const[name,un,pw]=l.split(/\s*[,،\t]\s*/),u=(un||"").toLowerCase();
   if(!name||!/^[a-z0-9._-]{3,20}$/.test(u)||!pw||pw.length<6){left.push(l);bad.push(l+" ← not valid");continue}
   try{const c=await createUserWithEmailAndPassword(sa,em(u),pw);await signOut(sa);
    const d={name,username:u,role:me.role==="admin"?"teacher":"student",active:true,createdAt:Date.now()};if(me.role==="teacher")d.teacherId=me.uid;
-   await setDoc(doc(db,"users",c.user.uid),d);ok++}catch(e){left.push(l);bad.push(u+" ← "+enErr(e))}}
+   await setDoc(doc(db,C.users,c.user.uid),d);ok++}catch(e){left.push(l);bad.push(u+" ← "+enErr(e))}}
  m.innerHTML=`Created ${ok} account(s).`+(bad.length?"<br>Could not create: "+bad.map(escapeHTML).join("<br>"):"");g("pBulk").value=left.join("\n");renderPeople()};
 function localMode(){
  document.body.classList.remove("role-admin","role-teacher","role-student");document.body.classList.add("role-teacher");
