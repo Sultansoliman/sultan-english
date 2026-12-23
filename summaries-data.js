@@ -174,7 +174,7 @@ window.SUMMARIES=[
    "title": "Online safety and privacy",
    "fullTitle": "الوحدة 2 — My Digital Footprint: الأمان والخصوصية على الإنترنت",
    "pages": "٢٧ – ٤٠",
-   "lead": "المهم بس: قاعدة المبني للمجهول وشرحها، أهم الكلمات، وأهم أسئلة الفصل التاني من القصة.",
+   "lead": "المهم بس: قاعدة المبني للمجهول وشرحها، أهم الكلمات، وأهم أسئلة القصة — The Little Inventor، الفصل التاني.",
    "sections": [
     {
      "h": "القاعدة: المبني للمجهول Present Simple Passive (Language in Use — ص 31)",
@@ -327,7 +327,7 @@ window.SUMMARIES=[
    "title": "Challenges and solutions",
    "fullTitle": "الوحدة 3 — Facing Challenges: مواجهة التحديات",
    "pages": "٤١ – ٥٤",
-   "lead": "المهم بس: قاعدة الماضي البسيط والماضي المستمر وشرحها، أهم الكلمات، وأهم أسئلة الفصل التالت من القصة.",
+   "lead": "المهم بس: قاعدة الماضي البسيط والماضي المستمر وشرحها، أهم الكلمات، وأهم أسئلة القصة — The Little Inventor، الفصل التالت.",
    "sections": [
     {
      "h": "القاعدة: الماضي البسيط والماضي المستمر (Language in Use — ص 45)",
@@ -476,7 +476,7 @@ window.SUMMARIES=[
    "title": "Art and creativity",
    "fullTitle": "الوحدة 4 — Art and Expression: الفن والتعبير",
    "pages": "٥٨ – ٧١",
-   "lead": "المهم بس: الروابط ومعانيها، أهم الكلمات، وأهم أسئلة الفصل الأول من The Hidden Island.",
+   "lead": "المهم بس: الروابط ومعانيها، أهم الكلمات، وأهم أسئلة القصة — The Hidden Island، الفصل الأول.",
    "sections": [
     {
      "h": "القاعدة: الروابط because / so / but / although (Language in Use — ص 62)",
@@ -624,7 +624,7 @@ window.SUMMARIES=[
    "title": "Travel and landmarks",
    "fullTitle": "الوحدة 5 — Around the World: السفر والمعالم",
    "pages": "٧٢ – ٨٦",
-   "lead": "المهم بس: المقارنة والتفضيل، أهم الكلمات، وأهم أسئلة الفصل التاني من The Hidden Island.",
+   "lead": "المهم بس: المقارنة والتفضيل، أهم الكلمات، وأهم أسئلة القصة — The Hidden Island، الفصل التاني.",
    "sections": [
     {
      "h": "القاعدة: المقارنة والتفضيل (Language in Use — ص 76)",
@@ -772,7 +772,7 @@ window.SUMMARIES=[
    "title": "Innovation and inventors",
    "fullTitle": "الوحدة 6 — Young Innovators: الابتكار والمبتكرون",
    "pages": "٨٧ – ٩٩",
-   "lead": "المهم بس: الشرط الأول والشرط التاني، أهم الكلمات، وأهم أسئلة الفصل التالت من The Hidden Island.",
+   "lead": "المهم بس: الشرط الأول والشرط التاني، أهم الكلمات، وأهم أسئلة القصة — The Hidden Island، الفصل التالت.",
    "sections": [
     {
      "h": "القاعدة: الشرط الأول والشرط التاني (Language in Use — ص 91)",
