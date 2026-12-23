@@ -25,16 +25,16 @@ window.SUMMARIES=[
    {
     "h": "القاعدة: المضارع المستمر Present Continuous (Language in Use — ص 17)",
     "items": [
-     "الصيغة: am / is / are + الفعل + ing — I am studying. / He is playing. / They are watching TV.",
+     "الصيغة: [[ltr]]am / is / are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]] — I am studying. / He is playing. / They are watching TV.",
      "النفي: بنحط not بعد am / is / are — I am not watching TV now. / Ali isn't visiting his cousin at the moment.",
      "السؤال: بنقدّم am / is / are على الفاعل — Are you writing emails at the moment? / What is he doing now?",
      "استخدام 1 — حاجة بتحصل دلوقتي: Look! The birds are flying in the sky. / The students are studying now.",
      "استخدام 2 — حاجة مؤقتة مش عادة: I'm staying at my uncle's this week. / Sanaa isn't feeling very well these days.",
      "استخدام 3 — ترتيب مستقبلي مؤكد، يعني اتفقنا عليه: I am traveling to Luxor tomorrow at 9 p.m. / They are visiting Al-Azhar Park next weekend.",
      "كلمات بتدل عليه: now, right now, at the moment, today, these days, this week, Look!, Listen!",
-     "الفرق اللي بيتسأل عليه دايمًا: المضارع البسيط للعادة (My dad doesn't work on Fridays) — والمضارع المستمر للحدث دلوقتي (My dad isn't working right now) أو للترتيب المستقبلي (We are buying a car).",
+     "كلمات بتدل عليه: [[ltr]]now, right now, at the moment, today, these days, this week, Look!, Listen![[/ltr]]",
      "غلطات شائعة: نسيان am / is / are (Look! The birds flying ✗) — نسيان ing (The children are sing ✗) — استخدام البسيط مع now (Ali does his homework now ✗).",
-     "قبل ما تحط ing: الفعل اللي بينتهي بحرف e بنشيله (write → writing، make → making)."
+     "قبل ما تحط ing: الفعل اللي بينتهي بحرف e بنشيله ([[ltr]]write → writing[[/ltr]]، [[ltr]]make → making[[/ltr]])."
     ]
    }
   ],
@@ -49,27 +49,27 @@ window.SUMMARIES=[
     "rows": [
      [
       "مثبت",
-      "am / is / are + فعل + ing",
+      "[[ltr]]am / is / are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
       "The students are studying now."
      ],
      [
       "منفي",
-      "am / is / are + not + فعل + ing",
+      "[[ltr]]am / is / are + not + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
       "I am not watching TV now."
      ],
      [
       "سؤال",
-      "Am / Is / Are + الفاعل + فعل + ing?",
+      "[[ltr]]Am / Is / Are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing?[[/ltr]]",
       "Are you writing emails at the moment?"
      ],
      [
       "حدث الآن",
-      "مضارع مستمر + now / at the moment",
+      "[[ltr]][[rtl]]مضارع مستمر[[/rtl]] + now / at the moment[[/ltr]]",
       "Look! The birds are flying in the sky."
      ],
      [
       "ترتيب مستقبلي",
-      "مضارع مستمر + ظرف زمن مستقبلي",
+      "[[ltr]][[rtl]]مضارع مستمر[[/rtl]] + [[rtl]]ظرف زمن مستقبلي[[/rtl]][[/ltr]]",
       "I am traveling to Luxor tomorrow at 9 p.m."
      ]
     ],

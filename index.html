@@ -353,7 +353,7 @@ input,select,textarea{font-size:16px}
  </div>
 </div>
 
-<script src="summaries-data.js?v=20261223"></script>
+<script src="summaries-data.js?v=20261223b"></script>
 <script src="listening.js"></script>
 <script>
 'use strict';
@@ -1173,6 +1173,11 @@ function sumToggleZoom(){try{localStorage.setItem('ss_sum_zoom',sumZoom()?'0':'1
 function sumObjKey(id){return 'ss_sum_obj_'+id}
 function sumObjState(id){try{return JSON.parse(localStorage.getItem(sumObjKey(id))||'[]')}catch(e){return []}}
 function sumObjToggle(id,i){const st=sumObjState(id),k=st.indexOf(i);if(k<0)st.push(i);else st.splice(k,1);try{localStorage.setItem(sumObjKey(id),JSON.stringify(st))}catch(e){}renderSumLesson()}
+function sumRich(s){
+ return escapeHTML(s)
+  .replace(/\[\[ltr\]\]/g,'<span dir="ltr">').replace(/\[\[\/ltr\]\]/g,'</span>')
+  .replace(/\[\[rtl\]\]/g,'<span dir="rtl">').replace(/\[\[\/rtl\]\]/g,'</span>');
+}
 function sumObjBlock(l,bare){
  if(!l.objectives||!l.objectives.length)return '';
  const done=sumObjState(l.id);
@@ -1190,8 +1195,8 @@ function sumFigHTML(kind,x){
  const cap='<figcaption class="sum-fig-cap">'+escapeHTML(x.title||'')+'</figcaption>';
  const note=x.note?'<div class="sum-fig-note">'+escapeHTML(x.note)+'</div>':'';
  if(kind==='tables'){
-  const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+escapeHTML(c)+'</th>').join('')+'</tr></thead>';
-  const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+escapeHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+sumRich(c)+'</th>').join('')+'</tr></thead>';
+  const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+sumRich(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
   return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl">'+head+body+'</table></div>'+note+'</figure>';
  }
  if(x.kind==='bars'){
@@ -1236,14 +1241,14 @@ function renderSumLesson(){
  h+=sumFigBlock(l,'lead');
  l.sections.forEach((sec,si)=>{
   h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
-   sec.items.map(it=>'<li>'+escapeHTML(it)+'</li>').join('')+'</ul></div>';
+   sec.items.map(it=>'<li>'+sumRich(it)+'</li>').join('')+'</ul></div>';
   h+=sumFigBlock(l,si);
  });
  h+=sumFigBlock(l,null);
  if(l.terms&&l.terms.length)h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(l.termsTitle||'🔑 المصطلحات والمفاهيم')+'</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
-  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+escapeHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
+  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+escapeHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+sumRich(t.d)+'</div></div>').join('')+'</div></div>';
  if(l.questions&&l.questions.length)h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(l.questionsTitle||'❓ أسئلة متوقعة وإجاباتها')+'</h2><div class="space-y-3 mt-2">'+
-  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
+  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+sumRich(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
  if(l.objAtEnd&&l.objectives&&l.objectives.length)h+='<details class="mt-6"><summary class="cursor-pointer text-sm font-bold text-teal-primary">🎯 أهداف الوحدة من الكتاب — دوس تشوفها وتعلّم عليها</summary>'+sumObjBlock(l,true)+'</details>';
  h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مكتوب من كتاب الطالب (طبعة ٢٠٢٦/٢٠٢٧، ومسرد الكتاب في ص 108–112)، الصف الثاني الإعدادي، الترم الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
  h+='</div>';
