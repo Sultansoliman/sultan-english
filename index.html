@@ -167,7 +167,7 @@ input,select,textarea{font-size:16px}
    <div class="glass rounded-2xl p-5"><div class="text-sm muted">Total questions</div><div id="statQuestions" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
    <div class="glass rounded-2xl p-5"><div class="text-sm muted">Tests completed</div><div id="statAttempts" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
    <div class="glass rounded-2xl p-5"><div class="text-sm muted">Average score</div><div id="statAverage" class="text-3xl font-black text-teal-dark mt-1">—</div><div id="statAvgNote" class="text-xs muted mt-1">—</div></div>
-   <div class="glass rounded-2xl p-5"><div class="text-sm muted">Coverage and mastery</div><div class="mt-2 space-y-2"><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>Coverage</span><span id="statCoverage" class="ltr">—</span></div><div class="progress mt-1"><span id="statCoverageBar" style="width:0%;background:#94a3b8"></span></div></div><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>Mastery</span><span id="statMastery" class="ltr">—</span></div><div class="progress mt-1"><span id="statMasteryBar" style="width:0%"></span></div></div></div><div id="statStates" class="text-xs muted mt-2">—</div><div id="statDef" class="text-[11px] muted mt-1 leading-5">Mastery = the last two attempts right, over at least three attempts on the question, with accuracy of 75% or more.</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">Coverage and mastery</div><div class="mt-2 space-y-2"><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>Coverage</span><span id="statCoverage" class="ltr">—</span></div><div class="progress mt-1"><span id="statCoverageBar" style="width:0%;background:#94a3b8"></span></div></div><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>Mastery</span><span id="statMastery" class="ltr">—</span></div><div class="progress mt-1"><span id="statMasteryBar" style="width:0%"></span></div></div></div><div id="statStates" class="text-xs muted mt-2">—</div><div id="statDef" class="text-[11px] muted mt-1 leading-5">Mastery = the questions you last answered correctly, out of the questions you have tried. Repeats are not counted.</div></div>
   </div>
   <div class="grid lg:grid-cols-3 gap-5">
    <div class="glass rounded-2xl p-5 lg:col-span-2">
@@ -473,7 +473,7 @@ function withListening(list){
  return base.concat(sets.map(q=>({...q,answerText:(q.prompts||[]).map(p=>'('+p.n+') '+(p.answers||[])[0]).join('   ')})))}
 
 /* ============ Progress model: coverage, mastery, per-question state ============ */
-const PROG={MIN_ATT:4,MIN_Q:3,STRONG:0.8,KEEP:6,MIN_TOTAL:12};
+const PROG={MIN_Q:3,MASTERED_MIN:3,STRONG:0.8,KEEP:6,MIN_TOTAL:12};
 const STATE_LABEL={solid:'Solid',shaky:'Shaky',weak:'Weak',new:'Not tried'};
 const RULE_EN={
  'المفردات في السياق':'Vocabulary in context','الأزمنة':'Tenses','فهم مقروء':'Reading comprehension',
@@ -529,15 +529,16 @@ function reconcileStats(){
  return moved;
 }
 function progStats(list){
- const out={total:0,attempted:0,seen:0,correct:0,solid:0,shaky:0,weak:0};
+ const out={total:0,attempted:0,seen:0,correct:0,solved:0,solid:0,shaky:0,weak:0};
  (list||bank).forEach(q=>{
   out.total++;
   const st=qStats[q.id];if(!st||!st.seen)return;
-  out.attempted++;out.seen+=Number(st.seen)||0;out.correct+=Number(st.correct)||0;
+  out.attempted++;out.seen+=Number(st.seen)||0;out.correct+=Number(st.correct)||0;if(st.last===1)out.solved++;
   const s=qState(q.id);if(s==='solid')out.solid++;else if(s==='weak')out.weak++;else out.shaky++;
  });
  out.coverage=out.total?out.attempted/out.total:0;
- out.mastery=out.attempted?out.solid/out.attempted:0;
+ out.mastery=out.attempted?out.solved/out.attempted:0;
+ out.mastered=out.solved>=PROG.MASTERED_MIN;
  out.accuracy=out.seen?out.correct/out.seen:null;
  return out;
 }
@@ -547,8 +548,13 @@ function groupBy(list,keyFn,labelFn){
  return [...m.values()].map(g=>({key:g.key,label:g.label,...progStats(g.list)}));
 }
 function rankWeak(groups,limit){
- const ok=groups.filter(g=>g.seen>=PROG.MIN_ATT&&g.attempted>=PROG.MIN_Q&&g.accuracy!=null&&g.accuracy<0.85);
- ok.sort((a,b)=>a.accuracy-b.accuracy||b.seen-a.seen);
+ const ok=groups.filter(g=>g.attempted>=PROG.MIN_Q&&!g.mastered);
+ ok.sort((a,b)=>(a.mastery-b.mastery)||(b.attempted-a.attempted));
+ return ok.slice(0,limit||3);
+}
+function masteredGroups(groups,limit){
+ const ok=groups.filter(g=>g.mastered);
+ ok.sort((a,b)=>b.solved-a.solved||b.attempted-a.attempted);
  return ok.slice(0,limit||3);
 }
 function pctv(x){return Math.round((Number(x)||0)*100)}
@@ -571,33 +577,36 @@ function renderDashboard(){
  $('statCoverageBar').style.width=pctv(all.coverage)+'%';
  $('statMastery').textContent=all.attempted?(all.solid+' of '+all.attempted+' tried ('+pctv(all.mastery)+'%)'):'—';
  $('statMasteryBar').style.width=pctv(all.mastery)+'%';
- $('statStates').textContent=all.attempted?('Solid '+all.solid+' • Shaky '+all.shaky+' • Weak '+all.weak):'You have not answered a question yet.';
+ $('statStates').textContent=all.attempted?('Per-question state: Solid '+all.solid+' • Shaky '+all.shaky+' • Weak '+all.weak):'You have not answered a question yet.';
  const nt=bank.filter(q=>q.needsText).length;
  $('bankStatus').textContent=bank.length?`${bank.length} questions saved${nt?' • '+nt+' need a passage':''}`:'No bank loaded yet';
  const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`Last update: ${imp.date} • ${imp.count} questions • sheet: ${imp.sheet}`:'No import recorded in this browser.';
  setWT(withText());
  const units=unitList();
- $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u),g=progStats(qs);return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${g.attempted?pctv(g.mastery)+'% mastery':'not tested yet'}</span></div><div class="text-xs muted mt-2">Coverage: ${g.attempted} of ${g.total} questions (${pctv(g.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">Mastery: ${g.solid} of ${g.attempted} tried (${pctv(g.mastery)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.mastery)}%"></span></div><div class="text-xs muted mt-2">Answer accuracy ${g.accuracy==null?'—':pctv(g.accuracy)+'%'} • ${g.seen} attempts</div></div>`}).join(''):'<p class="muted text-sm">Unit statistics appear once the bank is loaded and some tests are done.</p>';
+ $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u),g=progStats(qs);return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${g.attempted?pctv(g.mastery)+'% mastery':'not tested yet'}</span></div><div class="text-xs muted mt-2">Coverage: ${g.attempted} of ${g.total} questions (${pctv(g.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">Mastery: ${g.solved} of ${g.attempted} questions tried (${pctv(g.mastery)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.mastery)}%"></span></div><div class="text-xs muted mt-2">Answer accuracy ${g.accuracy==null?'—':pctv(g.accuracy)+'%'} • ${g.seen} attempts</div></div>`}).join(''):'<p class="muted text-sm">Unit statistics appear once the bank is loaded and some tests are done.</p>';
  $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('Term paper • '+h.score+'/'+h.outOf):h.total+' questions'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'No attempts yet.';
  renderProgress();
 }
 function renderProgress(){
  const rows=groupBy(bank,q=>q.skill||'Vocabulary').sort((a,b)=>(a.mastery-b.mastery)||(b.seen-a.seen));
- $('skillProgress').innerHTML=rows.length?rows.map(r=>{const col=r.attempted?(r.mastery>=0.6?'#0E7070':r.mastery>=0.3?'#D97706':'#dc2626'):'#cbd5e1';return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span>${escapeHTML(r.label)}</span><span>${r.attempted?pctv(r.mastery)+'% mastery':'not tested'}</span></div><div class="text-xs muted mt-2">Coverage: ${r.attempted} of ${r.total} questions (${pctv(r.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(r.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">Mastery: ${r.solid} of ${r.attempted} • accuracy ${r.accuracy==null?'—':pctv(r.accuracy)+'%'}</div><div class="progress mt-1"><span style="width:${pctv(r.mastery)}%;background:${col}"></span></div>${SKILL_WEIGHTS[r.key]?`<div class="text-xs muted mt-1">Target weight ${SKILL_WEIGHTS[r.key]}%</div>`:''}<div class="flex justify-between text-xs muted mt-2"><span>${r.total} questions • ${r.seen} attempts</span><button data-skill="${escapeHTML(r.key)}" class="text-teal-primary font-bold underline">Practise</button></div></div>`}).join(''):'<p class="muted text-sm">Load a question bank to see the skills.</p>';
+ $('skillProgress').innerHTML=rows.length?rows.map(r=>{const col=r.attempted?(r.mastery>=0.6?'#0E7070':r.mastery>=0.3?'#D97706':'#dc2626'):'#cbd5e1';return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span>${escapeHTML(r.label)}</span><span>${r.attempted?pctv(r.mastery)+'% mastery':'not tested'}</span></div><div class="text-xs muted mt-2">Coverage: ${r.attempted} of ${r.total} questions (${pctv(r.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(r.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">Mastery: ${r.solved} of ${r.attempted} questions • answer accuracy ${r.accuracy==null?'—':pctv(r.accuracy)+'%'}</div><div class="progress mt-1"><span style="width:${pctv(r.mastery)}%;background:${col}"></span></div>${SKILL_WEIGHTS[r.key]?`<div class="text-xs muted mt-1">Target weight ${SKILL_WEIGHTS[r.key]}%</div>`:''}<div class="flex justify-between text-xs muted mt-2"><span>${r.total} questions • ${r.seen} attempts</span><button data-skill="${escapeHTML(r.key)}" class="text-teal-primary font-bold underline">Practise</button></div></div>`}).join(''):'<p class="muted text-sm">Load a question bank to see the skills.</p>';
  const h=history.slice(0,20).reverse();
  if(h.length<2)$('progressChart').innerHTML='<p class="muted text-sm">Two tests are needed to draw the progress line.</p>';
  else{const W=600,H=170,P=30,xs=i=>P+i*(W-2*P)/(h.length-1),ys=p=>H-P-(p/100)*(H-2*P);
   $('progressChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="w-full ltr" role="img" aria-label="Score progress across tests">${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e5e7eb"/><text x="2" y="${ys(v)+4}" font-size="11" fill="#64748b">${v}%</text>`).join('')}<polyline points="${h.map((x,i)=>xs(i).toFixed(1)+','+ys(x.percent).toFixed(1)).join(' ')}" fill="none" stroke="#0E7070" stroke-width="3"/>${h.map((x,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(x.percent).toFixed(1)}" r="4.5" fill="#F59E0B"><title>${escapeHTML(x.date)}: ${x.percent}%</title></circle>`).join('')}</svg><div class="text-xs muted">Oldest (left) to newest (right)</div>`}
  const all=progStats(bank);
+ const hasRule=bank.filter(q=>q.rule).length>bank.length*0.3;
+ const third=hasRule?['Rules',groupBy(bank,q=>q.rule||q.skill,q=>ruleLabel(q.rule||q.skill)),'rule']:['Question types',groupBy(bank,q=>q.type,q=>typeName(q.type)),'type'];
+ const dims=[['Units',groupBy(bank,q=>q.unit,q=>unitLong(q.unit)),'unit'],['Skills',groupBy(bank,q=>q.skill||'Vocabulary'),'skill'],third];
+ const rankable=dims.some(([t,g])=>g.some(x=>x.attempted>=PROG.MIN_Q));
  let f='';
- if(all.seen<PROG.MIN_TOTAL){
-  f='<p class="muted">Not enough evidence yet. You need at least '+PROG.MIN_TOTAL+' answers to rank your weak spots honestly — you have '+all.seen+'.</p>';
+ if(!rankable){
+  f='<p class="muted">Not enough evidence yet. You need at least '+PROG.MIN_Q+' different questions in one unit or skill before weak spots can be ranked — you have tried '+all.attempted+' different questions so far.</p>';
  }else{
-  const hasRule=bank.filter(q=>q.rule).length>bank.length*0.3;
-  const third=hasRule?['Rules',groupBy(bank,q=>q.rule||q.skill,q=>ruleLabel(q.rule||q.skill)),'rule']:['Question types',groupBy(bank,q=>q.type,q=>typeName(q.type)),'type'];
-  const dims=[['Units',groupBy(bank,q=>q.unit,q=>unitLong(q.unit)),'unit'],['Skills',groupBy(bank,q=>q.skill||'Vocabulary'),'skill'],third];
-  f=dims.map(([t,g,k])=>{const r=rankWeak(g,3);return '<div class="mt-3"><div class="font-black text-teal-dark text-sm">'+t+'</div>'+(r.length?r.map(x=>`<div class="flex items-start justify-between gap-2 border-b border-slate-100 py-2"><span class="min-w-0"><b class="block leading-6">${escapeHTML(x.label)}</b><span class="text-xs muted">accuracy ${pctv(x.accuracy)}% • ${x.seen} attempts across ${x.attempted} questions</span></span><button data-practice="${k}|${encodeURIComponent(String(x.key))}" class="btn bg-teal-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">Practise</button></div>`).join(''):'<div class="text-xs muted mt-1">Not enough evidence in this group yet (4 attempts across 3 questions at least).</div>')+'</div>'}).join('');
-  f+='<div class="text-xs muted mt-3">Ranked by lowest accuracy. A group needs at least '+PROG.MIN_ATT+' attempts across '+PROG.MIN_Q+' questions to be ranked.</div>';
+  f=dims.map(([t,g,k])=>{const r=rankWeak(g,3);return '<div class="mt-3"><div class="font-black text-teal-dark text-sm">'+t+'</div>'+(r.length?r.map(x=>`<div class="flex items-start justify-between gap-2 border-b border-slate-100 py-2"><span class="min-w-0"><b class="block leading-6">${escapeHTML(x.label)}</b><span class="text-xs muted">mastered ${x.solved} of ${x.attempted} questions • answer accuracy ${x.accuracy==null?'—':pctv(x.accuracy)+'%'}</span></span><button data-practice="${k}|${encodeURIComponent(String(x.key))}" class="btn bg-teal-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">Practise</button></div>`).join(''):'<div class="text-xs muted mt-1">Not enough evidence in this group yet (3 different questions at least).</div>')+'</div>'}).join('');
+  const mstr=dims.map(([t,g])=>{const m=masteredGroups(g,3);return m.length?t+': '+m.map(x=>escapeHTML(x.label)+' ('+x.solved+')').join(', '):''}).filter(Boolean).join(' • ');
+  if(mstr)f+='<div class="mt-3 text-xs text-green-800 bg-green-50 border border-green-200 rounded-lg p-2">Already mastered — '+mstr+'</div>';
+  f+='<div class="text-xs muted mt-3">Ranked by lowest mastery. Mastery here counts the different questions you last answered correctly, so repeats are not counted. A group needs '+PROG.MIN_Q+' different questions to appear, and '+PROG.MASTERED_MIN+' correct questions to count as mastered.</div>';
  }
  $('focusBox').innerHTML=f;
  renderExamResume();
