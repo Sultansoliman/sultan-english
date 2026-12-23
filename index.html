@@ -1712,7 +1712,7 @@ import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,getDocs,w
    One project serves both apps. Each app keeps its own data in its own collections (banks_<APP_NS>, progress_<APP_NS>);
    the users collection is shared, so one account signs in to both apps. The sign-in email is username@MAIL_DOMAIN and must be
    the same in every app, otherwise the same username would create two different accounts. */
-const FB_CFG=null;
+const FB_CFG={apiKey:"AIzaSyAK_YHF0MYoFCU1rRWo9_ddNh9XG3gl5bs",authDomain:"sultan-apps.firebaseapp.com",projectId:"sultan-apps",storageBucket:"sultan-apps.firebasestorage.app",messagingSenderId:"1054905083644",appId:"1:1054905083644:web:31807d6ae38d93e12fd979"};
 const APP_NS="en";
 const MAIL_DOMAIN="sultan.app";
 const ADMIN="";
