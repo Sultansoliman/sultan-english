@@ -14,7 +14,7 @@
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
 <style>
-:root{color-scheme:light}*{box-sizing:border-box}body{background:#F8F5EC;color:#1E293B;font-family:'Outfit','Tajawal',sans-serif}.font-outfit{font-family:'Outfit',sans-serif}.glass{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(14,112,112,.13);box-shadow:0 10px 30px -5px rgba(7,90,92,.06)}.hero{background:linear-gradient(135deg,#075A5C,#043A3B)}.btn{transition:.18s}.btn:disabled{opacity:.45;cursor:not-allowed}.choice{border:1px solid #d8e5e5;background:#fff;transition:.15s}.choice:hover{border-color:#0E7070;background:#EAF4F4}.choice.selected{border-color:#075A5C;background:#EAF4F4;box-shadow:inset 0 0 0 1px #075A5C}.choice.correct{border-color:#16a34a;background:#f0fdf4}.choice.wrong{border-color:#dc2626;background:#fef2f2}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#0E7070,#1FB5B7);border-radius:99px}.hide{display:none!important}input,select,textarea{outline-color:#0E7070}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}.muted{color:#64748b}.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:#EEF2FF;color:#4f46e5}.toast{position:fixed;bottom:20px;left:20px;z-index:100;max-width:min(92vw,440px);box-shadow:0 10px 30px #0002}.ltr{direction:ltr;unicode-bidi:plaintext}@media(max-width:640px){.hero h1{font-size:1.8rem}.mobile-stack{flex-direction:column;align-items:stretch}}
+:root{color-scheme:light}*{box-sizing:border-box}body{background:#F8F5EC;color:#1E293B;font-family:'Outfit','Tajawal',sans-serif}.font-outfit{font-family:'Outfit',sans-serif}.glass{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(14,112,112,.13);box-shadow:0 10px 30px -5px rgba(7,90,92,.06)}.hero{background:linear-gradient(135deg,#075A5C,#043A3B)}.btn{transition:.18s}.btn:disabled{opacity:.45;cursor:not-allowed}.choice{border:1px solid #d8e5e5;background:#fff;transition:.15s}.choice:hover{border-color:#0E7070;background:#EAF4F4}.choice.selected{border-color:#075A5C;background:#EAF4F4;box-shadow:inset 0 0 0 1px #075A5C}.choice.correct{border-color:#16a34a;background:#f0fdf4}.choice.wrong{border-color:#dc2626;background:#fef2f2}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#0E7070,#1FB5B7);border-radius:99px}.progress>span[style*="width:0%"]{display:none}.hide{display:none!important}input,select,textarea{outline-color:#0E7070}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}.muted{color:#64748b}.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:#EEF2FF;color:#4f46e5}.toast{position:fixed;bottom:20px;left:20px;z-index:100;max-width:min(92vw,440px);box-shadow:0 10px 30px #0002}.ltr{direction:ltr;unicode-bidi:plaintext}@media(max-width:640px){.hero h1{font-size:1.8rem}.mobile-stack{flex-direction:column;align-items:stretch}}
 
 /* ===== تكبير الخط في كل التطبيق ===== */
 body{font-size:16.5px}
@@ -166,8 +166,8 @@ input,select,textarea{font-size:16px}
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
    <div class="glass rounded-2xl p-5"><div class="text-sm muted">Total questions</div><div id="statQuestions" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
    <div class="glass rounded-2xl p-5"><div class="text-sm muted">Tests completed</div><div id="statAttempts" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
-   <div class="glass rounded-2xl p-5"><div class="text-sm muted">Average score</div><div id="statAverage" class="text-3xl font-black text-teal-dark mt-1">—</div></div>
-   <div class="glass rounded-2xl p-5"><div class="text-sm muted">Approximate mastery</div><div id="statMastery" class="text-3xl font-black text-teal-dark mt-1">—</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">Average score</div><div id="statAverage" class="text-3xl font-black text-teal-dark mt-1">—</div><div id="statAvgNote" class="text-xs muted mt-1">—</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">Coverage and mastery</div><div class="mt-2 space-y-2"><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>Coverage</span><span id="statCoverage" class="ltr">—</span></div><div class="progress mt-1"><span id="statCoverageBar" style="width:0%;background:#94a3b8"></span></div></div><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>Mastery</span><span id="statMastery" class="ltr">—</span></div><div class="progress mt-1"><span id="statMasteryBar" style="width:0%"></span></div></div></div><div id="statStates" class="text-xs muted mt-2">—</div><div id="statDef" class="text-[11px] muted mt-1 leading-5">Mastery = the last two attempts right, over at least three attempts on the question, with accuracy of 75% or more.</div></div>
   </div>
   <div class="grid lg:grid-cols-3 gap-5">
    <div class="glass rounded-2xl p-5 lg:col-span-2">
@@ -354,11 +354,11 @@ input,select,textarea{font-size:16px}
    units, English skills with weights, the 2026/2027 English paper in the term
    exam, and a listening question type with two plays and a teacher-only script.
    ========================================================================== */
-const KEYS={bank:'en_bank_v1',history:'en_history_v1',stats:'en_question_stats_v1',import:'en_last_import_v1'};
+const KEYS={bank:'en_bank_v1',history:'en_history_v1',stats:'en_question_stats_v1',import:'en_last_import_v1',statsArch:'en_question_stats_arch_v1'};
 const BRAND='Sultan English';
 const SUBTITLE='English – الصف الثاني الإعدادي – الترم الأول';
 function noBankMsg(){if(window.ROLE==='student'){notify('No questions are available yet. Your teacher will release them soon.')}else{notify('Upload an Excel file first to load the question bank.');document.getElementById('excelFile').click()}}
-let bank=[],history=[],qStats={},pendingImport=null,quiz=null,toastTimer=null;
+let bank=[],history=[],qStats={},statsArchive={},pendingImport=null,quiz=null,toastTimer=null;
 const $=id=>document.getElementById(id);
 function safeParse(s,fallback){try{return s?JSON.parse(s):fallback}catch{return fallback}}
 function save(key,value){if(window.cloudSave&&window.cloudSave(key,value))return true;try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){notify('Could not save. Your browser storage may be full.');return false}}
@@ -462,43 +462,142 @@ const SKILL_MAP=[
 function normSkill(v){const s=String(v||'').trim();if(!s)return 'Vocabulary';for(const [re,name] of SKILL_MAP){if(re.test(s))return name}return 'Vocabulary'}
 
 /* ---------- data ---------- */
-function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[];qStats=c.stats||{};return}
- const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{});
- bank=Array.isArray(b)?b:[];history=Array.isArray(h)?h:[];qStats=st&&typeof st==='object'?st:{}}
+function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[];qStats=c.stats||{};statsArchive=c.statsArchive||{};return}
+ const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{}),ar=safeParse(localStorage.getItem(KEYS.statsArch),{});
+ bank=Array.isArray(b)?b:[];history=Array.isArray(h)?h:[];qStats=st&&typeof st==='object'?st:{};statsArchive=ar&&typeof ar==='object'?ar:{}}
 function withListening(list){
  const all=Array.isArray(list)?list:[];
  const base=all.filter(q=>q.type!=='listening');
  const fromBank=all.filter(q=>q.type==='listening');
  const sets=fromBank.length?fromBank:(window.LISTENING_SETS||[]).map(s=>({...s,type:'listening',skill:'Listening',builtin:true}));
  return base.concat(sets.map(q=>({...q,answerText:(q.prompts||[]).map(p=>'('+p.n+') '+(p.answers||[])[0]).join('   ')})))}
+
+/* ============ Progress model: coverage, mastery, per-question state ============ */
+const PROG={MIN_ATT:4,MIN_Q:3,STRONG:0.8,KEEP:6,MIN_TOTAL:12};
+const STATE_LABEL={solid:'Solid',shaky:'Shaky',weak:'Weak',new:'Not tried'};
+const RULE_EN={
+ 'المفردات في السياق':'Vocabulary in context','الأزمنة':'Tenses','فهم مقروء':'Reading comprehension',
+ 'الإكمال من الصندوق (Cloze)':'Cloze','المترادفات والأضداد':'Synonyms and antonyms','أدوات الربط':'Linking words',
+ 'المبني للمجهول':'Passive voice','المقارنة والتفضيل':'Comparison and superlatives',
+ 'البادئات واللواحق وتكوين الكلمات':'Prefixes, suffixes, word building','حروف الجر والتراكيب':'Prepositions and structures',
+ 'الجمل الشرطية':'Conditionals','فهم القصة والتفكير النقدي':'Story comprehension and critical thinking',
+ 'المحادثة والتواصل':'Dialogue and communication','المصدر والـ-ing':'Infinitives and -ing',
+ 'فهم القصة':'Story comprehension','القراءة':'Reading','القصة':'Story'
+};
+function ruleLabel(v){
+ const s=String(v||'').trim();
+ if(!s)return '';
+ if(RULE_EN[s])return RULE_EN[s];
+ if(/^الكتابة الإبداعية/.test(s))return 'Creative writing: '+s.replace(/^الكتابة الإبداعية\s*[–-]?\s*/,'').replace(/\(.*\)/,'').trim();
+ return s;
+}
+function recordAttempt(qid,score){
+ const s=Math.max(0,Math.min(1,Number(score)||0));
+ const st=qStats[qid]||(qStats[qid]={seen:0,correct:0});
+ st.seen=(Number(st.seen)||0)+1;
+ st.correct=Math.round(((Number(st.correct)||0)+s)*100)/100;
+ st.last=s>=PROG.STRONG?1:0;
+ st.res=((Array.isArray(st.res)?st.res:[]).concat([Math.round(s*100)/100])).slice(-PROG.KEEP);
+ st.at=Date.now();
+ return st;
+}
+function unrecordAttempt(qid,score){
+ const st=qStats[qid];if(!st||!st.seen)return;
+ const s=Math.max(0,Math.min(1,Number(score)||0));
+ st.seen=Math.max(0,(Number(st.seen)||0)-1);
+ st.correct=Math.max(0,Math.round(((Number(st.correct)||0)-s)*100)/100);
+ if(Array.isArray(st.res)&&st.res.length){const r=[...st.res];const i=r.lastIndexOf(Math.round(s*100)/100);if(i>=0)r.splice(i,1);st.res=r}
+ const last=Array.isArray(st.res)&&st.res.length?st.res[st.res.length-1]:null;
+ st.last=last!==null&&last>=PROG.STRONG?1:0;
+ if(!st.seen)delete qStats[qid];
+}
+function qAcc(st){return st&&st.seen?(Number(st.correct)||0)/st.seen:null}
+function qState(qid){
+ const st=qStats[qid];if(!st||!st.seen)return 'new';
+ const n=Number(st.seen)||0,acc=qAcc(st),res=Array.isArray(st.res)?st.res:[];
+ let streak=0;for(let i=res.length-1;i>=0;i--){if(res[i]>=PROG.STRONG)streak++;else break}
+ if(n>=2&&acc<0.5)return 'weak';
+ if(n>=3&&streak>=2&&acc>=0.75)return 'solid';
+ return 'shaky';
+}
+function reconcileStats(){
+ const ids=new Set(bank.map(q=>String(q.id)));let moved=0;
+ Object.keys(qStats).forEach(k=>{if(!ids.has(String(k))){statsArchive[k]=qStats[k];delete qStats[k];moved++}});
+ Object.keys(statsArchive).forEach(k=>{if(ids.has(String(k))){qStats[k]=statsArchive[k];delete statsArchive[k]}});
+ const keys=Object.keys(statsArchive);
+ if(keys.length>400){keys.sort((a,b)=>((statsArchive[a].at||0)-(statsArchive[b].at||0)));keys.slice(0,keys.length-400).forEach(k=>delete statsArchive[k])}
+ return moved;
+}
+function progStats(list){
+ const out={total:0,attempted:0,seen:0,correct:0,solid:0,shaky:0,weak:0};
+ (list||bank).forEach(q=>{
+  out.total++;
+  const st=qStats[q.id];if(!st||!st.seen)return;
+  out.attempted++;out.seen+=Number(st.seen)||0;out.correct+=Number(st.correct)||0;
+  const s=qState(q.id);if(s==='solid')out.solid++;else if(s==='weak')out.weak++;else out.shaky++;
+ });
+ out.coverage=out.total?out.attempted/out.total:0;
+ out.mastery=out.attempted?out.solid/out.attempted:0;
+ out.accuracy=out.seen?out.correct/out.seen:null;
+ return out;
+}
+function groupBy(list,keyFn,labelFn){
+ const m=new Map();
+ (list||bank).forEach(q=>{const k=keyFn(q);if(k==null||k==='')return;let g=m.get(k);if(!g){g={key:k,label:labelFn?labelFn(q):String(k),list:[]};m.set(k,g)}g.list.push(q)});
+ return [...m.values()].map(g=>({key:g.key,label:g.label,...progStats(g.list)}));
+}
+function rankWeak(groups,limit){
+ const ok=groups.filter(g=>g.seen>=PROG.MIN_ATT&&g.attempted>=PROG.MIN_Q&&g.accuracy!=null&&g.accuracy<0.85);
+ ok.sort((a,b)=>a.accuracy-b.accuracy||b.seen-a.seen);
+ return ok.slice(0,limit||3);
+}
+function pctv(x){return Math.round((Number(x)||0)*100)}
+function weightedAverage(h){
+ const rows=(h||[]).filter(x=>x&&isFinite(x.percent));
+ if(!rows.length)return null;
+ let num=0,den=0;
+ rows.forEach(x=>{const m=Number(x.marks)||Number(x.outOf)||Number(x.total)||1;const e=(x.earned!=null?Number(x.earned):(Number(x.percent)/100*m));num+=e;den+=m});
+ return den?Math.round(num/den*100):null;
+}
+
 function renderDashboard(){
  bank=withListening(bank);
  $('statQuestions').textContent=bank.length;$('statAttempts').textContent=history.length;
- $('statAverage').textContent=history.length?Math.round(history.reduce((a,x)=>a+x.percent,0)/history.length)+'%':'—';
- const vals=Object.values(qStats),mastery=vals.length?Math.round(vals.reduce((a,x)=>a+(x.correct||0),0)/Math.max(1,vals.reduce((a,x)=>a+(x.seen||0),0))*100):null;
- $('statMastery').textContent=mastery===null?'—':mastery+'%';
+ const avg=weightedAverage(history);
+ $('statAverage').textContent=avg===null?'—':avg+'%';
+ if($('statAvgNote'))$('statAvgNote').textContent=history.length?'Weighted by the marks in each test':'';
+ const all=progStats(bank);
+ $('statCoverage').textContent=all.total?(all.attempted+' of '+all.total+' ('+pctv(all.coverage)+'%)'):'—';
+ $('statCoverageBar').style.width=pctv(all.coverage)+'%';
+ $('statMastery').textContent=all.attempted?(all.solid+' of '+all.attempted+' tried ('+pctv(all.mastery)+'%)'):'—';
+ $('statMasteryBar').style.width=pctv(all.mastery)+'%';
+ $('statStates').textContent=all.attempted?('Solid '+all.solid+' • Shaky '+all.shaky+' • Weak '+all.weak):'You have not answered a question yet.';
  const nt=bank.filter(q=>q.needsText).length;
  $('bankStatus').textContent=bank.length?`${bank.length} questions saved${nt?' • '+nt+' need a passage':''}`:'No bank loaded yet';
- const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`Last update: ${imp.date} • ${imp.count} questions • sheet: ${imp.sheet}`:'No import recorded in this browser yet.';
+ const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`Last update: ${imp.date} • ${imp.count} questions • sheet: ${imp.sheet}`:'No import recorded in this browser.';
  setWT(withText());
  const units=unitList();
- $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u);let seen=0,correct=0;qs.forEach(q=>{let s=qStats[q.id];if(s){seen+=s.seen||0;correct+=s.correct||0}});let p=seen?Math.round(correct/seen*100):0;return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${seen?p+'%':'not tested yet'}</span></div><div class="progress mt-2"><span style="width:${p}%"></span></div><div class="text-xs muted mt-2">${qs.length} questions • ${seen} answers recorded</div></div>`}).join(''):'<p class="muted text-sm">Unit statistics appear once the bank is loaded and you complete some tests.</p>';
- $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('Term exam • '+h.score+'/'+h.outOf):h.total+' questions'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'No attempts yet.';
+ $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u),g=progStats(qs);return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${g.attempted?pctv(g.mastery)+'% mastery':'not tested yet'}</span></div><div class="text-xs muted mt-2">Coverage: ${g.attempted} of ${g.total} questions (${pctv(g.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">Mastery: ${g.solid} of ${g.attempted} tried (${pctv(g.mastery)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.mastery)}%"></span></div><div class="text-xs muted mt-2">Answer accuracy ${g.accuracy==null?'—':pctv(g.accuracy)+'%'} • ${g.seen} attempts</div></div>`}).join(''):'<p class="muted text-sm">Unit statistics appear once the bank is loaded and some tests are done.</p>';
+ $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('Term paper • '+h.score+'/'+h.outOf):h.total+' questions'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'No attempts yet.';
  renderProgress();
 }
 function renderProgress(){
- const rows=Object.entries(skillStats()).map(([k,x])=>({k,...x,p:x.seen?Math.round(x.correct/x.seen*100):null})).sort((a,b)=>(a.p??101)-(b.p??101));
- $('skillProgress').innerHTML=rows.length?rows.map(r=>{const col=r.p===null?'#cbd5e1':r.p>=75?'#0E7070':r.p>=50?'#D97706':'#dc2626';return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span>${escapeHTML(r.k)}</span><span>${r.p===null?'not tested':r.p+'%'}</span></div><div class="progress mt-2"><span style="width:${r.p||0}%;background:${col}"></span></div>${SKILL_WEIGHTS[r.k]?`<div class="text-xs muted mt-1">Target weight ${SKILL_WEIGHTS[r.k]}%</div>`:''}<div class="flex justify-between text-xs muted mt-2"><span>${r.total} questions • ${r.seen} answers</span><button data-skill="${escapeHTML(r.k)}" class="text-teal-primary font-bold underline">Practise</button></div></div>`}).join(''):'<p class="muted text-sm">Load the question bank to see your skills.</p>';
+ const rows=groupBy(bank,q=>q.skill||'Vocabulary').sort((a,b)=>(a.mastery-b.mastery)||(b.seen-a.seen));
+ $('skillProgress').innerHTML=rows.length?rows.map(r=>{const col=r.attempted?(r.mastery>=0.6?'#0E7070':r.mastery>=0.3?'#D97706':'#dc2626'):'#cbd5e1';return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span>${escapeHTML(r.label)}</span><span>${r.attempted?pctv(r.mastery)+'% mastery':'not tested'}</span></div><div class="text-xs muted mt-2">Coverage: ${r.attempted} of ${r.total} questions (${pctv(r.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(r.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">Mastery: ${r.solid} of ${r.attempted} • accuracy ${r.accuracy==null?'—':pctv(r.accuracy)+'%'}</div><div class="progress mt-1"><span style="width:${pctv(r.mastery)}%;background:${col}"></span></div>${SKILL_WEIGHTS[r.key]?`<div class="text-xs muted mt-1">Target weight ${SKILL_WEIGHTS[r.key]}%</div>`:''}<div class="flex justify-between text-xs muted mt-2"><span>${r.total} questions • ${r.seen} attempts</span><button data-skill="${escapeHTML(r.key)}" class="text-teal-primary font-bold underline">Practise</button></div></div>`}).join(''):'<p class="muted text-sm">Load a question bank to see the skills.</p>';
  const h=history.slice(0,20).reverse();
  if(h.length<2)$('progressChart').innerHTML='<p class="muted text-sm">Two tests are needed to draw the progress line.</p>';
  else{const W=600,H=170,P=30,xs=i=>P+i*(W-2*P)/(h.length-1),ys=p=>H-P-(p/100)*(H-2*P);
-  $('progressChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="w-full ltr" role="img" aria-label="Score progress across tests">${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e5e7eb"/><text x="2" y="${ys(v)+4}" font-size="11" fill="#64748b">${v}%</text>`).join('')}<polyline points="${h.map((x,i)=>xs(i).toFixed(1)+','+ys(x.percent).toFixed(1)).join(' ')}" fill="none" stroke="#0E7070" stroke-width="3"/>${h.map((x,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(x.percent).toFixed(1)}" r="4.5" fill="#F59E0B"><title>${escapeHTML(x.date)}: ${x.percent}%</title></circle>`).join('')}</svg><div class="text-xs muted">Oldest on the left, newest on the right</div>`}
- const weak=rows.filter(r=>r.seen>=3&&r.p<75).slice(0,3),unseen=rows.filter(r=>!r.seen).slice(0,3);let f='';
- if(!history.length)f='Start with an adaptive test, and we will find your strong and weak skills from there.';
- else{
-  f=weak.length?weak.map(r=>`<div class="flex items-center justify-between gap-2 border-b border-slate-100 py-2"><span><b>${escapeHTML(r.k)}</b> — ${r.p}%</span><button data-skill="${escapeHTML(r.k)}" class="btn bg-teal-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">Practise now</button></div>`).join(''):'<b class="text-green-700">Your tested skills are in good shape ✅</b> Try the hard questions or a new skill.';
-  if(unseen.length)f+=`<div class="text-xs muted mt-2">Not tried yet: ${unseen.map(r=>escapeHTML(r.k)).join(', ')}</div>`;
-  if(history.length>=4){const a=history.slice(0,3),b=history.slice(3,6),av=x=>x.reduce((s,y)=>s+y.percent,0)/x.length,d=Math.round(av(a)-av(b));f+=`<div class="text-xs mt-2 ${d>=0?'text-green-700':'text-red-600'}">${d>=3?'📈 Up '+d+'% on your earlier tests':d<=-3?'📉 Down '+Math.abs(d)+'% on your earlier tests — review the mistakes':'↔ Your level is steady'}</div>`}
+  $('progressChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="w-full ltr" role="img" aria-label="Score progress across tests">${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e5e7eb"/><text x="2" y="${ys(v)+4}" font-size="11" fill="#64748b">${v}%</text>`).join('')}<polyline points="${h.map((x,i)=>xs(i).toFixed(1)+','+ys(x.percent).toFixed(1)).join(' ')}" fill="none" stroke="#0E7070" stroke-width="3"/>${h.map((x,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(x.percent).toFixed(1)}" r="4.5" fill="#F59E0B"><title>${escapeHTML(x.date)}: ${x.percent}%</title></circle>`).join('')}</svg><div class="text-xs muted">Oldest (left) to newest (right)</div>`}
+ const all=progStats(bank);
+ let f='';
+ if(all.seen<PROG.MIN_TOTAL){
+  f='<p class="muted">Not enough evidence yet. You need at least '+PROG.MIN_TOTAL+' answers to rank your weak spots honestly — you have '+all.seen+'.</p>';
+ }else{
+  const hasRule=bank.filter(q=>q.rule).length>bank.length*0.3;
+  const third=hasRule?['Rules',groupBy(bank,q=>q.rule||q.skill,q=>ruleLabel(q.rule||q.skill)),'rule']:['Question types',groupBy(bank,q=>q.type,q=>typeName(q.type)),'type'];
+  const dims=[['Units',groupBy(bank,q=>q.unit,q=>unitLong(q.unit)),'unit'],['Skills',groupBy(bank,q=>q.skill||'Vocabulary'),'skill'],third];
+  f=dims.map(([t,g,k])=>{const r=rankWeak(g,3);return '<div class="mt-3"><div class="font-black text-teal-dark text-sm">'+t+'</div>'+(r.length?r.map(x=>`<div class="flex items-start justify-between gap-2 border-b border-slate-100 py-2"><span class="min-w-0"><b class="block leading-6">${escapeHTML(x.label)}</b><span class="text-xs muted">accuracy ${pctv(x.accuracy)}% • ${x.seen} attempts across ${x.attempted} questions</span></span><button data-practice="${k}|${encodeURIComponent(String(x.key))}" class="btn bg-teal-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">Practise</button></div>`).join(''):'<div class="text-xs muted mt-1">Not enough evidence in this group yet (4 attempts across 3 questions at least).</div>')+'</div>'}).join('');
+  f+='<div class="text-xs muted mt-3">Ranked by lowest accuracy. A group needs at least '+PROG.MIN_ATT+' attempts across '+PROG.MIN_Q+' questions to be ranked.</div>';
  }
  $('focusBox').innerHTML=f;
  renderExamResume();
@@ -559,7 +658,7 @@ function parseQuestion(row,idx){
  const skill=normSkill(String(cell(row,'المهارة','Skill','skill')||''));
  let passage=passageCol,question=rawQuestion;
  if((type==='reading'||type==='story')&&!passage){const m=rawQuestion.match(/\n\s*(?:Question|السؤال)\s*[:：]\s*/i);if(m){passage=rawQuestion.slice(0,m.index).trim();question=rawQuestion.slice(m.index+m[0].length).trim()}}
- const q={id,source:String(cell(row,'المصدر','Source')).trim(),unit:parseUnit(cell(row,'الوحدة','Unit','unit')),skill,page:String(cell(row,'صفحة الكتاب','Page')).trim(),passage,diff:parseDiff(cell(row,'مستوى الصعوبة','الصعوبة','Difficulty','difficulty')),type,question,originalQuestion:rawQuestion,explanation:String(cell(row,'التفسير','الشرح','Explanation','explanation')||'').trim(),needsText:false,review:/منخفضة/.test(status)};
+ const q={id,source:String(cell(row,'المصدر','Source')).trim(),unit:parseUnit(cell(row,'الوحدة','Unit','unit')),skill,rule:String(cell(row,'المهارة','Skill','skill')||'').trim(),page:String(cell(row,'صفحة الكتاب','Page')).trim(),passage,diff:parseDiff(cell(row,'مستوى الصعوبة','الصعوبة','Difficulty','difficulty')),type,question,originalQuestion:rawQuestion,explanation:String(cell(row,'التفسير','الشرح','Explanation','explanation')||'').trim(),needsText:false,review:/منخفضة/.test(status)};
  if(type==='mcq'){
   q.options=['A','B','C','D'].map(L=>String(cell(row,'('+L+')',L,'اختيار '+L)).trim());const m=rawAns.toUpperCase().match(/^[\s(]*([ABCD])[\s).]*$/);
   if(!m)return {error:'A multiple-choice answer must be one letter from A to D'};q.answerIndex='ABCD'.indexOf(m[1]);
@@ -739,9 +838,9 @@ function downloadTemplate(){
  ];
  const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'بنك الأسئلة');XLSX.writeFile(wb,'English_question_bank_template.xlsx');
 }
-function exportBackup(){const payload={app:'Sultan English',version:1,exportedAt:new Date().toISOString(),bank,history,qStats};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'Sultan_English_backup_'+new Date().toISOString().slice(0,10)+'.json')}
+function exportBackup(){const payload={app:'Sultan English',version:1,exportedAt:new Date().toISOString(),bank,history,qStats,statsArchive};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'EN_backup_'+new Date().toISOString().slice(0,10)+'.json')}
 function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-function clearHistory(){if(confirm('Clear the attempt history and the question statistics?')){history=[];qStats={};save(KEYS.history,history);save(KEYS.stats,qStats);renderDashboard();notify('History and statistics cleared.')}}
+function clearHistory(){if(confirm('Clear the attempt history and the question statistics?')){history=[];qStats={};statsArchive={};save(KEYS.history,history);save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive);renderDashboard();notify('The history and statistics were cleared.')}}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function openSetup(m){showView('setup');$('modeFilter').value=m}
 function setUnitChecks(v){document.querySelectorAll('#unitChecks input').forEach(x=>x.checked=v)}
@@ -792,8 +891,9 @@ function startQuiz(opts={}){
   if(opts.type&&opts.type!=='all')list=list.filter(q=>q.type===opts.type);
   if(opts.diff&&opts.diff!=='all')list=list.filter(q=>q.diff===opts.diff);
   if(opts.skill&&opts.skill!=='all')list=list.filter(q=>q.skill===opts.skill);
+   if(opts.rule&&opts.rule!=='all')list=list.filter(q=>(q.rule||q.skill)===opts.rule);
   if(!(opts.withText??withText()))list=list.filter(q=>!q.needsText||!!q.passage||/Passage|Question:/i.test(q.originalQuestion||q.question));
-  if(opts.mode==='weak')list=list.filter(q=>{const s=qStats[q.id];return s&&s.seen>0&&(s.last===0||s.correct/s.seen<0.7)});
+  if(opts.mode==='weak')list=list.filter(q=>{const s=qState(q.id);return s==='weak'||s==='shaky'})
  }
  if(!list.length){notify(opts.mode==='weak'?'No weak questions are recorded yet.':'No questions match the chosen filters (try including questions that need a passage).');return}
  list=shuffle(list);
@@ -961,7 +1061,7 @@ function finalize(q,correct,a,note){
  if(q.type==='writing')score=Number(a.score);
  if(q.type==='image'){const g=markGrade(q,a);score=Math.round(g.correct/Math.max(1,(q.marks||[]).length)*100)}
  quiz.answers.push({id:q.id,correct,answer:a,score});
- const st=qStats[q.id]||(qStats[q.id]={seen:0,correct:0});st.seen++;if(correct)st.correct++;st.last=correct?1:0;save(KEYS.stats,qStats);
+ recordAttempt(q.id,score/100);save(KEYS.stats,qStats);
  const part=q.type==='image'?markGrade(q,a):q.type==='listening'?listenGrade(q,a):null,partial=!!part&&part.correct>0&&part.correct<part.total;
  const fb=$('feedback');fb.classList.remove('hide');fb.className='rounded-2xl p-4 leading-8 '+(partial?'bg-amber-50 text-amber-900':correct?'bg-green-50 text-green-800':'bg-red-50 text-red-800');
  fb.innerHTML=`<b>${partial?'Partly correct — check the items you missed':correct?'Well done, that is correct ✓':'That is not the correct answer ✕'}</b>${escapeHTML(note||'')}<div class="mt-1"><b>Model answer:</b> <span dir="auto">${escapeHTML(answerDisplay(q))}</span></div>${q.type==='writing'?`<div class="mt-1"><b>Rubric mark:</b> ${a.score}/100 — content ${a.scores[0].value}/25, organisation ${a.scores[1].value}/25, grammar ${a.scores[2].value}/25, vocabulary ${a.scores[3].value}/25</div><div class="mt-1 text-sm">Model: ${escapeHTML(q.answerText)}</div>`:''}${q.type==='dialogue'?`<div class="mt-1"><b>Gap answers:</b> ${escapeHTML(answerDisplay(q))}</div>`:''}${q.type==='listening'?(()=>{const g=listenGrade(q,a);return `<div class="mt-2 space-y-1">${g.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} your answer: ${escapeHTML(r.given||'—')} • model: ${escapeHTML(r.accepted.join(' / '))}</div>`).join('')}</div>`})():''}${q.type==='image'?(()=>{const g=markGrade(q,a);return `<div class="mt-2 space-y-1">${g.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} your answer: ${escapeHTML(r.given||'—')} • correct: ${escapeHTML(r.accepted.join(' / '))}</div>`).join('')}</div>`})():''}${q.explanation?`<div class="mt-1"><b>Why:</b> ${escapeHTML(q.explanation)}</div>`:''}${q.review?'<div class="mt-1 text-xs">⚠ This answer or wording is still being checked by the teacher.</div>':''}`;
@@ -971,14 +1071,17 @@ function finalize(q,correct,a,note){
 }
 function nextQuestion(){if(!quiz.locked)return;if(quiz.index<quiz.questions.length-1){quiz.index++;renderQuestion()}else finishQuiz()}
 function finishQuiz(){
- const correct=quiz.answers.filter(x=>x.correct).length,total=quiz.questions.length,percent=Math.round(quiz.answers.reduce((sum,x)=>sum+(Number.isFinite(x.score)?x.score:(x.correct?100:0)),0)/total);
+ const wt=q=>q.type==='image'?Math.max(1,(q.marks||[]).length):q.type==='listening'?2:q.type==='writing'?4:(q.type==='short'?2:1);
+ const marksTotal=quiz.questions.reduce((s,q)=>s+wt(q),0)||1;
+ const earned=quiz.answers.reduce((s,x,i)=>{const q=quiz.questions[i]||{};const sc=Number.isFinite(x.score)?x.score/100:(x.correct?1:0);return s+sc*wt(q)},0);
+ const correct=quiz.answers.filter(x=>x.correct).length,total=quiz.questions.length,percent=Math.round(earned/marksTotal*100);
  $('resultPercent').textContent=percent;$('resultCorrect').textContent=correct;$('resultWrong').textContent=total-correct;$('resultTotal').textContent=total;
  $('resultSummary').textContent=percent>=90?'Excellent. Keep going.':percent>=75?'Very good. Review the mistakes to lock the skills in.':percent>=50?'A fair start. You need more practice.':'Do not worry: use the mistake review and try again.';
  const mistakes=quiz.questions.map((q,i)=>({q,a:quiz.answers[i]})).filter(x=>!x.a?.correct);lastMistakes=mistakes.map(x=>x.q.id);
  const by={};quiz.questions.forEach((q,i)=>{const o=by[q.skill]||(by[q.skill]={c:0,t:0});o.t++;if(quiz.answers[i]?.correct)o.c++});
  const skills=`<h3 class="font-black text-lg text-teal-dark mt-4">Your performance by skill</h3><div class="flex flex-wrap gap-2">${Object.entries(by).map(([k,o])=>`<span class="tag">${escapeHTML(k)}: ${o.c}/${o.t}</span>`).join('')}</div>`;
- $('resultReview').innerHTML=skills+(mistakes.length?`<h3 class="font-black text-lg text-teal-dark mt-4">Questions to review</h3>`+mistakes.map(x=>`<div class="border border-red-100 bg-red-50 rounded-xl p-3"><b dir="auto">${escapeHTML(x.q.type==='cloze'?'(cloze) '+x.q.question.slice(0,80)+'…':x.q.question)}</b><div class="text-sm mt-1" dir="auto">Correct: ${escapeHTML(answerDisplay(x.q))}</div></div>`).join(''):'<p class="text-green-700 font-bold mt-4">No mistakes at all. Excellent.</p>');
- history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total,correct,percent,mode:quiz.mode});history=history.slice(0,100);save(KEYS.history,history);showView('result');
+ $('resultReview').innerHTML=skills+(mistakes.length?`<h3 class="font-black text-lg text-teal-dark mt-4">Questions to review</h3>`+mistakes.map(x=>`<div class="border border-red-100 bg-red-50 rounded-xl p-3"><b dir="auto">${escapeHTML(x.q.type==='cloze'?'(cloze) '+x.q.question.slice(0,80)+'…':x.q.question)}</b><span class="tag">${STATE_LABEL[qState(x.q.id)]}</span><div class="text-sm mt-1" dir="auto">Correct: ${escapeHTML(answerDisplay(x.q))}</div></div>`).join(''):'<p class="text-green-700 font-bold mt-4">No mistakes at all. Excellent.</p>');
+ history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total,correct,percent,mode:quiz.mode,earned:Math.round(earned*100)/100,marks:marksTotal});history=history.slice(0,100);save(KEYS.history,history);showView('result');
 }
 function quitQuiz(){if(confirm('End the test without saving a result?')){quiz=null;showView('dashboard')}}
 function openSumHash(){
@@ -1121,7 +1224,7 @@ function renderSumLesson(){
 }
 
 function openSummaries(){sumState={view:'units',unit:0,id:null};showView('summaries')}
-function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
+function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});const moved=reconcileStats();if(moved){save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive)}restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
 
 /* ==================== the term paper: the English 2026/2027 shape ==================== */
 const TERM={key:'en_exam_v1',minutes:120,marks:30,objective:9,written:21,
@@ -1508,9 +1611,9 @@ function submitExam(auto,silent){
  res.auto=!!auto;res.missing=missing;res.leftMs=left;
  exam.result=res;
  try{localStorage.removeItem(TERM.key)}catch(e){}
- history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total:examItems().length,correct:res.rows.filter(r=>r.g.marks===r.g.total).length,percent:Math.round(res.score/TERM.marks*100),mode:'term',score:res.score,outOf:TERM.marks});
+ history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total:examItems().length,correct:res.rows.filter(r=>r.g.marks===r.g.total).length,percent:Math.round(res.score/TERM.marks*100),mode:'term',score:res.score,outOf:TERM.marks,earned:res.score,marks:TERM.marks});
  history=history.slice(0,100);save(KEYS.history,history);
- res.rows.forEach(r=>{const st=qStats[r.it.qid]||(qStats[r.it.qid]={seen:0,correct:0});st.seen++;if(r.g.marks===r.g.total)st.correct++;st.last=r.g.marks===r.g.total?1:0});
+ res.rows.forEach(r=>recordAttempt(r.it.qid,r.g.total?r.g.marks/r.g.total:0));
  save(KEYS.stats,qStats);
  if(auto&&!silent)notify('The two hours ended and the paper was submitted automatically.');
  renderExamResult(res,auto);
@@ -1519,15 +1622,18 @@ function submitExam(auto,silent){
 function examSelfMark(itemKey,marks){
  if(!exam||!exam.result)return;
  const row=exam.result.rows.find(r=>r.it.key===itemKey);if(!row)return;
+ const old01=row.g.total?row.g.marks/row.g.total:0;
  const val=Math.max(0,Math.min(row.it.marks,Number(marks)));
  row.g={...row.g,marks:roundMark(val),total:row.it.marks,self:true};
+ const new01=row.g.total?row.g.marks/row.g.total:0;
+ if(new01!==old01){unrecordAttempt(row.it.qid,old01);recordAttempt(row.it.qid,new01);save(KEYS.stats,qStats)}
  const score=roundMark(exam.result.rows.reduce((s,r)=>s+r.g.marks,0));
  exam.result.score=score;
  exam.result.bySec=exam.paper.sections.map(sec=>{const rs=exam.result.rows.filter(r=>sec.items.indexOf(r.it)>=0);return {key:sec.key,label:sec.label,marks:roundMark(sec.items.reduce((a,i)=>a+i.marks,0)),earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),count:rs.length}});
  exam.result.byUnit=UNIT_KEYS.map(u=>{const rs=exam.result.rows.filter(r=>r.it.unit===u);return {unit:u,earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),total:roundMark(rs.reduce((s,r)=>s+r.g.total,0))}});
  exam.result.obj=roundMark(exam.result.rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.marks,0));
  exam.result.written=roundMark(score-exam.result.obj);
- if(history[0]&&history[0].mode==='term'){history[0].score=score;history[0].percent=Math.round(score/TERM.marks*100);save(KEYS.history,history)}
+ if(history[0]&&history[0].mode==='term'){history[0].score=score;history[0].percent=Math.round(score/TERM.marks*100);history[0].earned=score;save(KEYS.history,history)}
  saveExamState();
  renderExamResult(exam.result,false);
 }
@@ -1570,6 +1676,7 @@ function renderExamResume(){
 }
 $('excelFile').addEventListener('change',importExcel);
 $('questionText').setAttribute('dir','auto');
+document.addEventListener('click',e=>{const p=e.target.closest('[data-practice]');if(p){const[a,bv]=String(p.dataset.practice).split('|');const o={mode:'adaptive',count:10};if(a==='unit')o.unit=decodeURIComponent(bv);else if(a==='skill')o.skill=decodeURIComponent(bv);else if(a==='type')o.type=decodeURIComponent(bv);else if(a==='rule')o.rule=decodeURIComponent(bv);startQuiz(o);return}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(b)startQuiz({mode:'adaptive',skill:b.dataset.skill})});
 
 </script>
@@ -1609,13 +1716,13 @@ async function boot(){
  const p=await getDoc(doc(db,"progress",me.uid)),pd=p.exists()?p.data():{},tid=r==="teacher"?me.uid:me.teacherId;
  const qs=await getDocs(r==="teacher"?query(collection(db,"banks"),where("teacherId","==",tid)):query(collection(db,"banks"),where("teacherId","==",tid),where("released","==",true)));
  rel={};const b=[];qs.docs.map(d=>d.data()).sort((x,y)=>x.ord-y.ord||x.part-y.part).forEach(x=>{rel[x.unit]=!!x.released;b.push(...JSON.parse(x.data))});
- window.CS={bank:b,history:JSON.parse(pd.history||"[]"),stats:JSON.parse(pd.stats||"{}")};
+ window.CS={bank:b,history:JSON.parse(pd.history||"[]"),stats:JSON.parse(pd.stats||"{}"),statsArchive:JSON.parse(pd.statsArchive||"{}")};
  loadBankOnStartup();g("login").classList.add("hide");showView("dashboard")
 }
 window.cloudSave=(k,v)=>{
  if(!me||me.role==="admin")return false;
  if(k===KEYS.bank){saveBank(v);return true}
- if(k===KEYS.history||k===KEYS.stats){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,"progress",me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),updated:Date.now()}).catch(e=>notify(enErr(e))),800);return true}
+ if(k===KEYS.history||k===KEYS.stats||k===KEYS.statsArch){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,"progress",me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),statsArchive:JSON.stringify(statsArchive),updated:Date.now()}).catch(e=>notify(enErr(e))),800);return true}
  return false};
 async function saveBank(b){try{
  const old=await getDocs(query(collection(db,"banks"),where("teacherId","==",me.uid))),by={},nu=new Map(),nr={};
@@ -1630,7 +1737,7 @@ window.renderPeople=async()=>{
  const t=me.role==="admin";g("pTitle").textContent=t?"Teachers":"Students";
  const us=(await getDocs(t?query(collection(db,"users"),where("role","==","teacher")):query(collection(db,"users"),where("teacherId","==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}));
  const ps=await Promise.all(us.map(u=>t?null:getDoc(doc(db,"progress",u.id)).catch(()=>null)));
- const rows=us.map((u,i)=>{let n="—",a="—";const p=ps[i];if(p&&p.exists()){const h=JSON.parse(p.data().history||"[]");n=h.length;if(n)a=Math.round(h.reduce((x,y)=>x+y.percent,0)/n)+"%"}
+ const rows=us.map((u,i)=>{let n="—",a="—";const p=ps[i];if(p&&p.exists()){const h=JSON.parse(p.data().history||"[]");n=h.length;if(n)a=(weightedAverage(h)??0)+"%"}
   return`<tr class="border-t"><td class="py-2">${escapeHTML(u.name)}</td><td dir="ltr">${escapeHTML(u.username)}</td>${t?"":`<td>${n}</td><td>${a}</td>`}<td><button class="btn tag" onclick="toggleU('${u.id}',${u.active!==false})">${u.active!==false?"Active ✓ (disable)":"Disabled (enable)"}</button></td></tr>`}).join("");
  g("pTbl").innerHTML=`<tr class="muted"><th>Name</th><th>Username</th>${t?"":"<th>Tests</th><th>Average</th>"}<th>Status</th></tr>`+(rows||'<tr><td class="py-3 muted" colspan="5">No accounts yet</td></tr>')};
 window.toggleU=async(id,a)=>{try{await updateDoc(doc(db,"users",id),{active:!a});renderPeople()}catch(e){notify(enErr(e))}};
