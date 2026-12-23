@@ -1148,7 +1148,7 @@ function renderSumUnits(){
   h+='<button onclick="sumOpenUnit('+(i+1)+')" class="glass rounded-2xl p-5 text-right hover:bg-teal-bg transition">'+
    '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+'</div>'+
    '<div class="font-black text-lg text-teal-dark mt-1 leading-7">'+escapeHTML(u.title)+'</div>'+
-   '<div class="text-sm muted mt-2">ملخص الوحدة كامل · '+((ls[0]||{}).pages?'صفحات '+ls[0].pages:'')+'</div>'+
+   '<div class="text-sm muted mt-2">ملخص الوحدة · '+((ls[0]||{}).pages?'صفحات '+ls[0].pages:'')+'</div>'+
    '<div class="text-sm font-bold text-teal-primary mt-3">اختر الدرس ←</div></button>';
  });
  h+='</div>';
