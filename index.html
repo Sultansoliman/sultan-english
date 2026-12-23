@@ -37,6 +37,16 @@ input,select,textarea{font-size:16px}
 .sum-sheet.sum-zoom{font-size:1.24rem}
 .sum-sec h2{margin-bottom:4px}
 .sum-lead{border-right-width:4px;font-size:1.02rem}
+.rule-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:10px 12px;margin:8px 0;break-inside:avoid;page-break-inside:avoid}
+.rule-exp{font-size:1rem;line-height:1.95;color:#0f3d3a}
+.rule-chip{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:7px 10px;margin-top:8px;border:1px solid}
+.rule-f{background:#FEF3C7;border-color:#FDE68A}
+.rule-ex{background:#EEF2FF;border-color:#C7D2FE}
+.rule-tag{font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;margin-top:3px;color:#fff}
+.rule-f .rule-tag{background:#D97706}
+.rule-ex .rule-tag{background:#4F46E5}
+.rule-body{flex:1;min-width:0;font-size:.95rem;line-height:1.85;word-break:break-word}
+@media (max-width:640px){.rule-exp{font-size:.97rem;line-height:1.9}.rule-body{font-size:.9rem;line-height:1.8}.rule-card{padding:9px 10px}.rule-chip{padding:6px 8px}}
 .sum-sheet ul li{margin-bottom:2px}
 .sum-fig{margin:16px 0 8px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
 .sum-fig-cap{font-weight:900;color:#043A3B;font-size:.97rem;margin-bottom:8px;display:block}
@@ -353,7 +363,7 @@ input,select,textarea{font-size:16px}
  </div>
 </div>
 
-<script src="summaries-data.js?v=20261223d"></script>
+<script src="summaries-data.js?v=20261223e"></script>
 <script src="listening.js"></script>
 <script>
 'use strict';
@@ -1178,6 +1188,14 @@ function sumRich(s){
   .replace(/\[\[ltr\]\]/g,'<span dir="ltr">').replace(/\[\[\/ltr\]\]/g,'</span>')
   .replace(/\[\[rtl\]\]/g,'<span dir="rtl">').replace(/\[\[\/rtl\]\]/g,'</span>');
 }
+function sumRuleCard(it){
+ if(typeof it==='string')return '<div class="rule-card"><div class="rule-exp">'+sumRich(it)+'</div></div>';
+ let h='<div class="rule-card">';
+ if(it.exp)h+='<div class="rule-exp">'+sumRich(it.exp)+'</div>';
+ if(it.f)h+='<div class="rule-chip rule-f"><span class="rule-tag">صيغة</span><span class="rule-body" dir="ltr">'+sumRich(it.f)+'</span></div>';
+ if(it.ex)h+='<div class="rule-chip rule-ex"><span class="rule-tag">مثال</span><span class="rule-body" dir="ltr">'+sumRich(it.ex)+'</span></div>';
+ return h+'</div>';
+}
 function sumObjBlock(l,bare){
  if(!l.objectives||!l.objectives.length)return '';
  const done=sumObjState(l.id);
@@ -1240,8 +1258,10 @@ function renderSumLesson(){
  if(!l.objAtEnd)h+=sumObjBlock(l);
  h+=sumFigBlock(l,'lead');
  l.sections.forEach((sec,si)=>{
-  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
-   sec.items.map(it=>'<li>'+sumRich(it)+'</li>').join('')+'</ul></div>';
+  const cards=sec.items.some(it=>typeof it!=='string');
+  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2>'+
+   (cards?'<div class="mt-2">'+sec.items.map(sumRuleCard).join('')+'</div>'
+         :'<ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+sec.items.map(it=>'<li>'+sumRich(it)+'</li>').join('')+'</ul>')+'</div>';
   h+=sumFigBlock(l,si);
  });
  h+=sumFigBlock(l,null);

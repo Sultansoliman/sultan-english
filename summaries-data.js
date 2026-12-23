@@ -25,16 +25,54 @@ window.SUMMARIES=[
     {
      "h": "القاعدة: المضارع المستمر Present Continuous (Language in Use — ص 17)",
      "items": [
-      "الصيغة: [[ltr]]am / is / are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]] — I am studying. / He is playing. / They are watching TV.",
-      "النفي: بنحط not بعد am / is / are — I am not watching TV now. / Ali isn't visiting his cousin at the moment.",
-      "السؤال: بنقدّم am / is / are على الفاعل — Are you writing emails at the moment? / What is he doing now?",
-      "استخدام 1 — حاجة بتحصل دلوقتي: Look! The birds are flying in the sky. / The students are studying now.",
-      "استخدام 2 — حاجة مؤقتة مش عادة: I'm staying at my uncle's this week. / Sanaa isn't feeling very well these days.",
-      "استخدام 3 — ترتيب مستقبلي مؤكد، يعني اتفقنا عليه: I am traveling to Luxor tomorrow at 9 p.m. / They are visiting Al-Azhar Park next weekend.",
-      "كلمات بتدل عليه: now, right now, at the moment, today, these days, this week, Look!, Listen!",
-      "كلمات بتدل عليه: [[ltr]]now, right now, at the moment, today, these days, this week, Look!, Listen![[/ltr]]",
-      "غلطات شائعة: نسيان am / is / are (Look! The birds flying ✗) — نسيان ing (The children are sing ✗) — استخدام البسيط مع now (Ali does his homework now ✗).",
-      "قبل ما تحط ing: الفعل اللي بينتهي بحرف e بنشيله ([[ltr]]write → writing[[/ltr]]، [[ltr]]make → making[[/ltr]])."
+      {
+       "exp": "الصيغة الأساسية للمضارع المستمر.",
+       "f": "[[ltr]]am / is / are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "ex": "I am studying. / He is playing. / They are watching TV."
+      },
+      {
+       "exp": "النفي: بنحط not بعد am / is / are.",
+       "f": "[[ltr]]am / is / are + not + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "ex": "I am not watching TV now. / Ali isn't visiting his cousin at the moment."
+      },
+      {
+       "exp": "السؤال: بنقدّم am / is / are على الفاعل.",
+       "f": "[[ltr]]Am / Is / Are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing?[[/ltr]]",
+       "ex": "Are you writing emails at the moment? / What is he doing now?"
+      },
+      {
+       "exp": "استخدام 1 — حاجة بتحصل دلوقتي.",
+       "f": "[[ltr]][[rtl]]مضارع مستمر[[/rtl]] + now / right now[[/ltr]]",
+       "ex": "Look! The birds are flying in the sky. / The students are studying now."
+      },
+      {
+       "exp": "استخدام 2 — حاجة مؤقتة، مش عادة ثابتة.",
+       "f": "[[ltr]][[rtl]]مضارع مستمر[[/rtl]] + these days / this week[[/ltr]]",
+       "ex": "I'm staying at my uncle's this week. / Sanaa isn't feeling very well these days."
+      },
+      {
+       "exp": "استخدام 3 — ترتيب مستقبلي مؤكد، يعني اتفقنا عليه.",
+       "f": "[[ltr]][[rtl]]مضارع مستمر[[/rtl]] + [[rtl]]ظرف زمن مستقبلي[[/rtl]][[/ltr]]",
+       "ex": "I am traveling to Luxor tomorrow at 9 p.m. / They are visiting Al-Azhar Park next weekend."
+      },
+      {
+       "exp": "كلمات بتدل عليه.",
+       "f": "[[ltr]]now, right now, at the moment, today, these days, this week, Look!, Listen![[/ltr]]"
+      },
+      {
+       "exp": "الفرق اللي بيتسأل عليه دايمًا: البسيط للعادة، والمستمر للحدث دلوقتي أو للترتيب المستقبلي.",
+       "f": "[[ltr]][[rtl]]مضارع بسيط[[/rtl]] (عادة)  ≠  [[rtl]]مضارع مستمر[[/rtl]] (دلوقتي / ترتيب)[[/ltr]]",
+       "ex": "My dad doesn't work on Fridays. / My dad isn't working right now. / We are buying a car."
+      },
+      {
+       "exp": "غلطات شائعة: نسيان am / is / are، ونسيان ing، واستخدام البسيط مع now.",
+       "f": "[[ltr]]Look! The birds flying ✗ → are flying ✓[[/ltr]]  [[ltr]]The children are sing ✗ → are singing ✓[[/ltr]]",
+       "ex": "Ali does his homework now ✗ → Ali is doing his homework now ✓"
+      },
+      {
+       "exp": "قبل ما تحط ing: الفعل اللي بينتهي بحرف e بنشيله.",
+       "f": "[[ltr]]write → writing[[/ltr]]  [[ltr]]make → making[[/ltr]]"
+      }
      ]
     }
    ],
@@ -179,18 +217,38 @@ window.SUMMARIES=[
     {
      "h": "القاعدة: المبني للمجهول Present Simple Passive (Language in Use — ص 31)",
      "items": [
-      "الفكرة: بنحوّل الجملة للمجهول لما المفعول يبقى أهم من اللي عمله.",
-      "الصيغة: [[ltr]]object + am / is / are + past participle[[/ltr]] — يعني المفعول الأول، وبعده am / is / are، وبعده الفعل بالتصريف التالت.",
-      "من المعلوم للمجهول: [[ltr]]People create a digital trail[[/ltr]] ← بتتحول لـ [[ltr]]A digital trail is created by people[[/ltr]].",
-      "مثال تاني: [[ltr]]People share photos online[[/ltr]] ← [[ltr]]Photos are shared online[[/ltr]].",
-      "الفاعل بيتشال لو مش مهم، أو بيتحط بعد [[ltr]]by[[/ltr]] زي المثال الأول.",
-      "مع الأفعال الناقصة: [[ltr]]object + modal + be + past participle[[/ltr]] — الفعل الناقص (should / can / must) + [[ltr]]be[[/ltr]] + التصريف التالت.",
-      "مثال: [[ltr]]You should keep your passwords secret[[/ltr]] ← [[ltr]]Your passwords should be kept secret[[/ltr]].",
-      "ومثال: [[ltr]]You should limit the use of social media[[/ltr]] ← [[ltr]]The use of social media should be limited[[/ltr]].",
-      "غلطة شائعة: نسيان [[ltr]]be[[/ltr]] بعد الفعل الناقص — [[ltr]]should change ✗ → should be changed ✓[[/ltr]].",
-      "غلطة شائعة: نسيان التصريف التالت — [[ltr]]should been chosen ✗ → should be chosen ✓[[/ltr]].",
-      "السؤال في المجهول: [[ltr]]Is breakfast prepared?[[/ltr]] مش [[ltr]]Does breakfast prepared?[[/ltr]]",
-      "اللي بيتسأل عليه: تحوّل من معلوم لمجهول، وتختار [[ltr]]am / is / are[[/ltr]] ولا [[ltr]]modal + be[[/ltr]] حسب الجملة."
+      {
+       "exp": "المجهول في المضارع البسيط: المفعول الأول، وبعده am / is / are، وبعده الفعل بالتصريف التالت. الفاعل بيتشال لو مش مهم، أو بيتحط بعد by.",
+       "f": "[[ltr]]object + am / is / are + past participle[[/ltr]]",
+       "ex": "People create a digital trail → A digital trail is created by people."
+      },
+      {
+       "exp": "مثال تاني من الكتاب على نفس القاعدة.",
+       "ex": "People share photos online → Photos are shared online."
+      },
+      {
+       "exp": "مع الأفعال الناقصة: الفعل الناقص (should / can / must) + be + التصريف التالت.",
+       "f": "[[ltr]]object + modal + be + past participle[[/ltr]]",
+       "ex": "You should keep your passwords secret → Your passwords should be kept secret."
+      },
+      {
+       "exp": "ومثال تاني على الأفعال الناقصة.",
+       "ex": "You should limit the use of social media → The use of social media should be limited."
+      },
+      {
+       "exp": "غلطة شائعة: نسيان be بعد الفعل الناقص.",
+       "f": "[[ltr]]should change ✗ → should be changed ✓[[/ltr]]",
+       "ex": "Your passwords should been chosen ✗ → should be chosen ✓"
+      },
+      {
+       "exp": "السؤال في المجهول بيبدأ بـ Is / Are.",
+       "f": "[[ltr]]Is breakfast prepared?[[/ltr]]",
+       "ex": "Does breakfast prepared? ✗"
+      },
+      {
+       "exp": "اللي بيتسأل عليه: تحوّل من معلوم لمجهول، وتختار am / is / are ولا modal + be حسب الجملة.",
+       "f": "[[ltr]]am / is / are + past participle[[/ltr]]  |  [[ltr]]modal + be + past participle[[/ltr]]"
+      }
      ]
     }
    ],
@@ -332,14 +390,36 @@ window.SUMMARIES=[
     {
      "h": "القاعدة: الماضي البسيط والماضي المستمر (Language in Use — ص 45)",
      "items": [
-      "الماضي البسيط: حدث بدأ وخلص في الماضي — [[ltr]]She passed her next quiz.[[/ltr]]",
-      "الماضي المستمر: حدث كان شغّال في لحظة معينة في الماضي — [[ltr]]She was running when she fell.[[/ltr]]",
-      "صيغة الماضي المستمر: [[ltr]]was / were + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]] — [[ltr]]was[[/ltr]] مع [[ltr]]I / he / she / it[[/ltr]]، و[[ltr]]were[[/ltr]] مع [[ltr]]you / we / they[[/ltr]].",
-      "الفكرة اللي بيتسأل عليها: الحدث الطويل في الماضي المستمر، والحدث القصير اللي بيقطعه في الماضي البسيط.",
-      "[[ltr]]while[[/ltr]] بتيجي مع الماضي المستمر، و[[ltr]]when[[/ltr]] بتيجي مع الماضي البسيط — [[ltr]]While I was walking to school, I saw my friend.[[/ltr]]",
-      "أمثلة الكتاب: [[ltr]]We were eating dinner when the phone rang.[[/ltr]] / [[ltr]]It was raining when we left the house.[[/ltr]]",
-      "من تمارين الكتاب: [[ltr]]I broke my arm while I was riding my bike.[[/ltr]] / [[ltr]]As I was walking to school, it began to rain.[[/ltr]] / [[ltr]]She was cooking dinner when the phone rang.[[/ltr]]",
-      "اللي بيتسأل عليه: تختار الزمن الصح — الطويل مستمر، والقصير اللي قطعه بسيط."
+      {
+       "exp": "الماضي البسيط: حدث بدأ وخلص في الماضي.",
+       "ex": "She passed her next quiz."
+      },
+      {
+       "exp": "الماضي المستمر: حدث كان شغّال في لحظة معينة في الماضي.",
+       "f": "[[ltr]]was / were + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "ex": "She was running when she fell."
+      },
+      {
+       "exp": "was مع I / he / she / it، و were مع you / we / they.",
+       "f": "[[ltr]]I / he / she / it → was[[/ltr]]  |  [[ltr]]you / we / they → were[[/ltr]]"
+      },
+      {
+       "exp": "الفكرة اللي بيتسأل عليها: الحدث الطويل في الماضي المستمر، والحدث القصير اللي بيقطعه في الماضي البسيط.",
+       "f": "[[ltr]]While + [[rtl]]ماضي مستمر[[/rtl]] , [[rtl]]ماضي بسيط[[/rtl]][[/ltr]]",
+       "ex": "While I was walking to school, I saw my friend."
+      },
+      {
+       "exp": "while بتيجي مع الماضي المستمر، و when بتيجي مع الماضي البسيط.",
+       "f": "[[ltr]]while + past continuous[[/ltr]]  |  [[ltr]]when + past simple[[/ltr]]",
+       "ex": "We were eating dinner when the phone rang. / It was raining when we left the house."
+      },
+      {
+       "exp": "من تمارين الكتاب.",
+       "ex": "I broke my arm while I was riding my bike. / As I was walking to school, it began to rain. / She was cooking dinner when the phone rang."
+      },
+      {
+       "exp": "اللي بيتسأل عليه: تختار الزمن الصح — الطويل مستمر، والقصير اللي قطعه بسيط."
+      }
      ]
     }
    ],
@@ -481,13 +561,37 @@ window.SUMMARIES=[
     {
      "h": "القاعدة: الروابط because / so / but / although (Language in Use — ص 62)",
      "items": [
-      "[[ltr]]because[[/ltr]] للسبب — [[ltr]]I didn't give up because I believed in myself.[[/ltr]]",
-      "[[ltr]]so[[/ltr]] للنتيجة — [[ltr]]I worked hard, so I improved my skills.[[/ltr]]",
-      "[[ltr]]but[[/ltr]] للتناقض بين جملتين — [[ltr]]I was tired, but I kept trying.[[/ltr]]",
-      "[[ltr]]although[[/ltr]] للتناقض كمان، وبتبدأ الجملة أو بتيجي في نصها — [[ltr]]Although I was tired, I kept trying.[[/ltr]] / [[ltr]]I kept trying although I was tired.[[/ltr]]",
-      "الفرق: [[ltr]]because[[/ltr]] و[[ltr]]so[[/ltr]] بيعكسوا الاتجاه (سبب ← نتيجة)، و[[ltr]]but[[/ltr]] و[[ltr]]although[[/ltr]] للتناقض.",
-      "أمثلة تمارين الكتاب: [[ltr]]He showed great effort, so the teacher was proud of him.[[/ltr]] / [[ltr]]I was nervous because it was my first time on stage.[[/ltr]] / [[ltr]]She got high marks although the exam was difficult.[[/ltr]]",
-      "اللي بيتسأل عليه: تختار الرابط اللي يناسب المعنى — سبب، نتيجة، ولا تناقض."
+      {
+       "exp": "because للسبب.",
+       "f": "[[ltr]]because[[/ltr]]",
+       "ex": "I didn't give up because I believed in myself."
+      },
+      {
+       "exp": "so للنتيجة.",
+       "f": "[[ltr]]so[[/ltr]]",
+       "ex": "I worked hard, so I improved my skills."
+      },
+      {
+       "exp": "but للتناقض بين جملتين.",
+       "f": "[[ltr]]but[[/ltr]]",
+       "ex": "I was tired, but I kept trying."
+      },
+      {
+       "exp": "although للتناقض كمان، وبتبدأ الجملة أو بتيجي في نصها.",
+       "f": "[[ltr]]although[[/ltr]]",
+       "ex": "Although I was tired, I kept trying. / I kept trying although I was tired."
+      },
+      {
+       "exp": "الفرق: because و so بيعكسوا الاتجاه (سبب ← نتيجة)، و but و although للتناقض.",
+       "f": "[[ltr]]because: [[rtl]]سبب[[/rtl]][[/ltr]]  |  [[ltr]]so: [[rtl]]نتيجة[[/rtl]][[/ltr]]  |  [[ltr]]but / although: [[rtl]]تناقض[[/rtl]][[/ltr]]"
+      },
+      {
+       "exp": "من تمارين الكتاب.",
+       "ex": "He showed great effort, so the teacher was proud of him. / I was nervous because it was my first time on stage. / She got high marks although the exam was difficult."
+      },
+      {
+       "exp": "اللي بيتسأل عليه: تختار الرابط اللي يناسب المعنى — سبب، نتيجة، ولا تناقض."
+      }
      ]
     }
    ],
@@ -629,13 +733,39 @@ window.SUMMARIES=[
     {
      "h": "القاعدة: المقارنة والتفضيل (Language in Use — ص 76)",
      "items": [
-      "مقارنة بين اتنين — صفة قصيرة: [[ltr]]adj + er + than[[/ltr]] — [[ltr]]The population in Marrakech is smaller than Tokyo's.[[/ltr]]",
-      "مقارنة بين اتنين — صفة طويلة: [[ltr]]more + adj + than[[/ltr]] — [[ltr]]Mount Fuji is more impressive than any mountain I've visited.[[/ltr]]",
-      "تفضيل بين 3 أو أكتر — صفة قصيرة: [[ltr]]the + adj + est[[/ltr]] — [[ltr]]Cairo is the biggest city in Egypt.[[/ltr]]",
-      "تفضيل — صفة طويلة: [[ltr]]the most + adj[[/ltr]] — [[ltr]]Tokyo is one of the most organized places I've ever seen.[[/ltr]]",
-      "من تمارين الكتاب: [[ltr]]My hometown is quieter than Cairo.[[/ltr]] / [[ltr]]July is usually the hottest month of the year in Egypt.[[/ltr]] / [[ltr]]This museum is much more interesting than the one we visited last week.[[/ltr]]",
-      "ملاحظة الكتاب: [[ltr]]present perfect[[/ltr]] للخبرة ([[ltr]]I've seen the Citadel[[/ltr]]) و[[ltr]]past simple[[/ltr]] للتفاصيل التاريخية ([[ltr]]It was built in 1176[[/ltr]]).",
-      "اللي بيتسأل عليه: تختار بين [[ltr]]er / est[[/ltr]] و[[ltr]]more / most[[/ltr]] حسب طول الصفة."
+      {
+       "exp": "مقارنة بين اتنين — صفة قصيرة.",
+       "f": "[[ltr]]adj + er + than[[/ltr]]",
+       "ex": "The population in Marrakech is smaller than Tokyo's."
+      },
+      {
+       "exp": "مقارنة بين اتنين — صفة طويلة.",
+       "f": "[[ltr]]more + adj + than[[/ltr]]",
+       "ex": "Mount Fuji is more impressive than any mountain I've visited."
+      },
+      {
+       "exp": "تفضيل بين 3 أو أكتر — صفة قصيرة.",
+       "f": "[[ltr]]the + adj + est[[/ltr]]",
+       "ex": "Cairo is the biggest city in Egypt."
+      },
+      {
+       "exp": "تفضيل — صفة طويلة.",
+       "f": "[[ltr]]the most + adj[[/ltr]]",
+       "ex": "Tokyo is one of the most organized places I've ever seen."
+      },
+      {
+       "exp": "من تمارين الكتاب.",
+       "ex": "My hometown is quieter than Cairo. / July is usually the hottest month of the year in Egypt. / This museum is much more interesting than the one we visited last week."
+      },
+      {
+       "exp": "ملاحظة الكتاب: present perfect للخبرة، و past simple للتفاصيل التاريخية.",
+       "f": "[[ltr]]present perfect ≠ past simple[[/ltr]]",
+       "ex": "I've seen the Citadel. / It was built in 1176."
+      },
+      {
+       "exp": "اللي بيتسأل عليه: تختار بين er / est و more / most حسب طول الصفة.",
+       "f": "[[ltr]]er / est: [[rtl]]صفة قصيرة[[/rtl]][[/ltr]]  |  [[ltr]]more / most: [[rtl]]صفة طويلة[[/rtl]][[/ltr]]"
+      }
      ]
     }
    ],
@@ -777,14 +907,40 @@ window.SUMMARIES=[
     {
      "h": "القاعدة: الشرط الأول والشرط التاني (Language in Use — ص 91)",
      "items": [
-      "الشرط الأول — موقف حقيقي أو محتمل في المستقبل: [[ltr]]If + [[rtl]]مضارع بسيط[[/rtl]], will + [[rtl]]مصدر[[/rtl]][[/ltr]] — [[ltr]]If it rains, we will stay home.[[/ltr]]",
-      "الشرط التاني — موقف تخيلي مش حقيقي في الحاضر أو المستقبل: [[ltr]]If + [[rtl]]ماضي بسيط[[/rtl]], would + [[rtl]]مصدر[[/rtl]][[/ltr]] — [[ltr]]If I had wings, I would fly.[[/ltr]]",
-      "من تمارين الكتاب: [[ltr]]If you study, you will pass the test.[[/ltr]] / [[ltr]]If I got up early, I would not be late.[[/ltr]] / [[ltr]]If I had a plane, I would fly around the world.[[/ltr]]",
-      "غلطة شائعة: ممنوع [[ltr]]will[[/ltr]] بعد [[ltr]]if[[/ltr]] — [[ltr]]If it will rain ✗ → If it rains ✓[[/ltr]]",
-      "غلطة شائعة: [[ltr]]will[[/ltr]] في جواب الشرط التاني — [[ltr]]If I had a car, I will drive ✗ → would drive ✓[[/ltr]]",
-      "غلطة شائعة في الفعل: [[ltr]]If she study hard ✗ → studies ✓[[/ltr]] / [[ltr]]If I wins the race ✗ → win ✓[[/ltr]]",
-      "مع [[ltr]]I[[/ltr]] في الشرط التاني بنقدر نستخدم [[ltr]]were[[/ltr]]: [[ltr]]If I were a bird, I would fly to school.[[/ltr]]",
-      "اللي بيتسأل عليه: تشوف الموقف حقيقي ولا تخيلي، وتختار [[ltr]]will[[/ltr]] ولا [[ltr]]would[[/ltr]]."
+      {
+       "exp": "الشرط الأول — موقف حقيقي أو محتمل في المستقبل.",
+       "f": "[[ltr]]If + [[rtl]]مضارع بسيط[[/rtl]] , will + [[rtl]]مصدر[[/rtl]][[/ltr]]",
+       "ex": "If it rains, we will stay home."
+      },
+      {
+       "exp": "الشرط التاني — موقف تخيلي مش حقيقي في الحاضر أو المستقبل.",
+       "f": "[[ltr]]If + [[rtl]]ماضي بسيط[[/rtl]] , would + [[rtl]]مصدر[[/rtl]][[/ltr]]",
+       "ex": "If I had wings, I would fly."
+      },
+      {
+       "exp": "من تمارين الكتاب.",
+       "ex": "If you study, you will pass the test. / If I got up early, I would not be late. / If I had a plane, I would fly around the world."
+      },
+      {
+       "exp": "غلطة شائعة: ممنوع will بعد if.",
+       "f": "[[ltr]]If it will rain ✗ → If it rains ✓[[/ltr]]"
+      },
+      {
+       "exp": "غلطة شائعة: will في جواب الشرط التاني.",
+       "f": "[[ltr]]If I had a car, I will drive ✗ → would drive ✓[[/ltr]]"
+      },
+      {
+       "exp": "غلطة شائعة في الفعل.",
+       "f": "[[ltr]]If she study hard ✗ → studies ✓[[/ltr]]  [[ltr]]If I wins the race ✗ → win ✓[[/ltr]]"
+      },
+      {
+       "exp": "مع I في الشرط التاني بنقدر نستخدم were.",
+       "ex": "If I were a bird, I would fly to school."
+      },
+      {
+       "exp": "اللي بيتسأل عليه: تشوف الموقف حقيقي ولا تخيلي، وتختار will ولا would.",
+       "f": "[[ltr]]will: [[rtl]]حقيقي[[/rtl]][[/ltr]]  |  [[ltr]]would: [[rtl]]تخيلي[[/rtl]][[/ltr]]"
+      }
      ]
     }
    ],
