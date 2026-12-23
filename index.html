@@ -474,7 +474,7 @@ function withListening(list){
 
 /* ============ Progress model: coverage, mastery, per-question state ============ */
 const PROG={MIN_Q:3,MASTERED_MIN:3,STRONG:0.8,KEEP:6,MIN_TOTAL:12};
-const STATE_LABEL={solid:'Solid',shaky:'Shaky',weak:'Weak',new:'Not tried'};
+const STATE_LABEL={solid:'Steady',shaky:'Shaky',weak:'Weak',new:'Not tried'};
 const RULE_EN={
  'المفردات في السياق':'Vocabulary in context','الأزمنة':'Tenses','فهم مقروء':'Reading comprehension',
  'الإكمال من الصندوق (Cloze)':'Cloze','المترادفات والأضداد':'Synonyms and antonyms','أدوات الربط':'Linking words',
@@ -575,9 +575,9 @@ function renderDashboard(){
  const all=progStats(bank);
  $('statCoverage').textContent=all.total?(all.attempted+' of '+all.total+' ('+pctv(all.coverage)+'%)'):'—';
  $('statCoverageBar').style.width=pctv(all.coverage)+'%';
- $('statMastery').textContent=all.attempted?(all.solid+' of '+all.attempted+' tried ('+pctv(all.mastery)+'%)'):'—';
+ $('statMastery').textContent=all.attempted?(all.solved+' of '+all.attempted+' tried ('+pctv(all.solved/all.attempted)+'%)'):'—';
  $('statMasteryBar').style.width=pctv(all.mastery)+'%';
- $('statStates').textContent=all.attempted?('Per-question state: Solid '+all.solid+' • Shaky '+all.shaky+' • Weak '+all.weak):'You have not answered a question yet.';
+ $('statStates').textContent=all.attempted?('Per-question state: Steady '+all.solid+' • Shaky '+all.shaky+' • Weak '+all.weak):'You have not answered a question yet.';
  const nt=bank.filter(q=>q.needsText).length;
  $('bankStatus').textContent=bank.length?`${bank.length} questions saved${nt?' • '+nt+' need a passage':''}`:'No bank loaded yet';
  const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`Last update: ${imp.date} • ${imp.count} questions • sheet: ${imp.sheet}`:'No import recorded in this browser.';
