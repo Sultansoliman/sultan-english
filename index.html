@@ -257,7 +257,7 @@ input,select,textarea{font-size:16px}
      <div class="flex flex-wrap items-center gap-2 mt-2 text-sm"><span>From</span><select id="unitFrom" class="border border-slate-300 rounded-lg p-2 bg-white"></select><span>To</span><select id="unitTo" class="border border-slate-300 rounded-lg p-2 bg-white"></select><button type="button" onclick="applyUnitRange()" class="btn bg-teal-bg text-teal-dark font-bold px-3 py-2 rounded-lg">Apply range</button><button type="button" onclick="setUnitChecks(true)" class="btn border border-slate-300 px-3 py-2 rounded-lg">All</button><button type="button" onclick="setUnitChecks(false)" class="btn border border-slate-300 px-3 py-2 rounded-lg">Clear</button></div>
      <div id="unitChecks" class="flex flex-wrap gap-2 mt-3"></div></div>
     <label class="block"><span class="font-bold text-sm">Test mode</span><select id="modeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="custom">Standard (random)</option><option value="adaptive">Adaptive (focuses on your weak spots)</option></select></label>
-    <label class="block"><span class="font-bold text-sm">Question type</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">All types</option><option value="listening">Listening</option><option value="mcq">Multiple choice</option><option value="tf">True / False</option><option value="cloze">Cloze (word box)</option><option value="rewrite">Rewrite</option><option value="correction">Correct the word</option><option value="reading">Reading</option><option value="story">Story</option><option value="dialogue">Dialogue</option><option value="writing">Writing</option><option value="short">Short answer</option><option value="matching">Matching</option><option value="ordering">Ordering</option><option value="image">Picture question</option></select></label>
+    <label class="block"><span class="font-bold text-sm">Question type</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">All types</option><option value="listening">Listening</option><option value="mcq">Multiple choice</option><option value="tf">True / False</option><option value="cloze">Cloze (word box)</option><option value="rewrite">Rewrite</option><option value="fix">Correct the sentence</option><option value="correction">Correct the word</option><option value="reading">Reading</option><option value="story">Story</option><option value="dialogue">Dialogue</option><option value="writing">Writing</option><option value="short">Short answer</option><option value="matching">Matching</option><option value="ordering">Ordering</option><option value="image">Picture question</option></select></label>
     <label class="block"><span class="font-bold text-sm">Difficulty</span><select id="diffFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
     <label class="block"><span class="font-bold text-sm">Skill</span><select id="skillFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">All skills</option></select></label>
     <label class="block"><span class="font-bold text-sm">Session size (in marks)</span><select id="countFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="20" selected>20 marks — 13 questions (30% objective / 70% written)</option><option value="40">40 marks — 26 questions (30% / 70%)</option><option value="60">60 marks — 39 questions (30% / 70%)</option><option value="all">Every available question</option></select></label>
@@ -473,8 +473,16 @@ let lastMistakes=[];
 function unitList(){return [...new Set(bank.map(q=>q.unit))]}
 function skillStats(){const o={};bank.forEach(q=>{const k=q.skill||'Vocabulary',s=qStats[q.id],x=o[k]||(o[k]={seen:0,correct:0,total:0});x.total++;if(s){x.seen+=s.seen||0;x.correct+=s.correct||0}});return o}
 function normEn(v){let s=String(v??'').toLowerCase().replace(/[’‘`]/g,"'");[["can't","cannot"],["won't","will not"],["shan't","shall not"],["n't"," not"],["'m"," am"],["'re"," are"],["'ve"," have"],["'ll"," will"],["'d"," would"],["'s"," is"]].forEach(([a,b])=>{s=s.split(a).join(b)});return s.replace(/[.,!?;:"“”()\-]/g,' ').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim()}
-const TYPE_NAMES={listening:'Listening',mcq:'Multiple choice',tf:'True / False',short:'Short answer',cloze:'Cloze',rewrite:'Rewrite',matching:'Matching',ordering:'Ordering',correction:'Correct the word',reading:'Reading',story:'Story',dialogue:'Dialogue',writing:'Writing',image:'Picture question'};
+const TYPE_NAMES={listening:'Listening',mcq:'Multiple choice',tf:'True / False',short:'Short answer',cloze:'Cloze',rewrite:'Rewrite',fix:'Correct the sentence',matching:'Matching',ordering:'Ordering',correction:'Correct the word',reading:'Reading',story:'Story',dialogue:'Dialogue',writing:'Writing',image:'Picture question'};
 function typeName(t){return TYPE_NAMES[t]||t}
+/* The bank files two different tasks under «إعادة صياغة»: the bracket task the
+   paper's Q6 uses, and "Rewrite the following sentence correctly: …", which is
+   the correct-the-error task and has no word in brackets at all. The app keeps
+   them apart here, at load and at import, so practice can label each one and the
+   paper can never pick the wrong kind. */
+const FIX_SENT_RE=/^\s*rewrite the following sentence correctly/i;
+function splitFixType(q){if(q&&q.type==='rewrite'&&FIX_SENT_RE.test(String(q.question||'')))q.type='fix';return q}
+function splitFixBank(list){return (list||[]).map(splitFixType)}
 function diffName(d){return ({easy:'Easy',medium:'Medium',hard:'Hard'})[d]||'Medium'}
 const SKILL_MAP=[
  [/استماع|سماع|listening/i,'Listening'],
@@ -744,6 +752,7 @@ function parseQuestion(row,idx){
   q.answerText=ansText;if(!q.answerText)return {error:'The model answer is empty'};q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));
  }
  if(type==='correction'){q.answerText=ansText;q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));if(!q.answerText)return {error:'The correction answer is empty'};}
+ splitFixType(q);
  return {question:q};
 }
 function importExcel(event){if(needsTeacher())return;
@@ -898,7 +907,7 @@ function balancedPick(list,count){
  if(out.length<count){const used=new Set(out.map(q=>q.id));out=out.concat(shuffle(list.filter(q=>!used.has(q.id))).slice(0,count-out.length))}
  return out.slice(0,count)}
 const PAPER={objShare:30,essayShare:70,essayMarks:2,objMarks:1,defaultMarks:20};
-function isEssayType(t){return ['listening','short','writing','reading','story','dialogue','correction','rewrite'].includes(t)}
+function isEssayType(t){return ['listening','short','writing','reading','story','dialogue','correction','rewrite','fix'].includes(t)}
 function isEssayQ(q){return !!q&&(q.type==='story'||q.type==='reading'||(q.type==='short'&&(q.answerText||'').length>60))}
 function qMarks(q){if(q.type==='listening')return (q.prompts||[]).length||3;if(q.type==='image')return (q.marks||[]).length||5;return isEssayType(q.type)?PAPER.essayMarks:PAPER.objMarks}
 function paperMixPick(list,marksTarget){
@@ -1017,8 +1026,8 @@ function renderQuestion(){
   area.innerHTML=`<div dir="auto" class="leading-10 whitespace-pre-wrap text-base">${filled}</div><p class="text-xs muted">Answer each gap on its own. The recorded alternatives for each gap are accepted.</p>`;
  }else if(q.type==='writing'){
   area.innerHTML=`<label class="block font-bold text-sm mb-2">Write your piece</label><textarea id="shortAnswer" dir="auto" rows="8" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Write 90 to 110 words..."></textarea><div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm leading-7"><b>Marking criteria (100 points)</b><p>Content and task 25 • Organisation 25 • Grammar 25 • Vocabulary 25</p><p class="text-xs mt-1">After you write, you compare your piece with the model and the criteria and mark yourself on each one. The app never claims to mark writing automatically.</p></div><div class="grid sm:grid-cols-2 gap-3">${q.rubric.map(r=>`<label class="text-sm font-bold">${r.label} (${r.weight})<input type="number" min="0" max="${r.weight}" step="1" data-rubric="${r.key}" class="block w-full border rounded-lg p-2 mt-1" placeholder="0 to ${r.weight}"></label>`).join('')}</div>`;
- }else if(q.type==='rewrite'){
-  area.innerHTML=`<label class="block font-bold text-sm mb-2">Write your answer as a full sentence</label><textarea id="shortAnswer" dir="ltr" rows="2" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Type your answer here..."></textarea><p class="text-xs muted">Marking ignores punctuation, capital letters and contractions (isn't = is not). If your wording differs, you compare it with the model and mark yourself.</p>`;
+ }else if(q.type==='rewrite'||q.type==='fix'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">${q.type==='fix'?'Write the sentence correctly':'Write your answer as a full sentence'}</label><textarea id="shortAnswer" dir="ltr" rows="2" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Type your answer here..."></textarea><p class="text-xs muted">Marking ignores punctuation, capital letters and contractions (isn't = is not). If your wording differs, you compare it with the model and mark yourself.</p>`;
  }else if(q.type==='cloze'){
   const html=escapeHTML(q.question).replace(/\((\d+)\)\s*_+/g,(m,n)=>`<b class="text-teal-primary">(${n})</b> <select data-blank="${n}" class="border border-slate-300 rounded-lg px-2 py-1 bg-white mx-1"><option value="">— choose —</option>${q.words.map(w=>`<option>${escapeHTML(w)}</option>`).join('')}</select>`);
   area.innerHTML=`<div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><b class="text-sm">📦 Word box:</b><div class="flex flex-wrap gap-2 mt-2 ltr">${q.words.map(w=>`<span class="tag" style="background:#FEF3C7;color:#92400E">${escapeHTML(w)}</span>`).join('')}</div></div><div dir="auto" class="text-lg leading-[2.8rem] mt-3">${html}</div>`;
@@ -1064,7 +1073,7 @@ function isCorrect(q,a){
  if(q.type==='listening'){const g=listenGrade(q,a);return g.total>0&&g.correct===g.total}
  if(q.type==='image'){const g=markGrade(q,a);return g.total>0&&g.correct===g.total}
  if(q.type==='mcq')return a===q.answerIndex;if(q.type==='tf')return a===q.answer;
- if(['short','rewrite','correction'].includes(q.type)){const f=x=>norm(normEn(x));return [q.answerText,...(q.accepted||[])].flatMap(x=>splitAlternatives(x)).map(f).filter(Boolean).includes(f(a))}
+ if(['short','rewrite','correction','fix'].includes(q.type)){const f=x=>norm(normEn(x));return [q.answerText,...(q.accepted||[])].flatMap(x=>splitAlternatives(x)).map(f).filter(Boolean).includes(f(a))}
  if(q.type==='reading'||q.type==='story')return flexibleTextMatch(q.answerText,q.accepted,a);
  if(q.type==='cloze')return a.length===q.blanks.length&&a.every((v,i)=>normEn(v)===normEn(q.blanks[i]));
  if(q.type==='dialogue')return Array.isArray(a)&&a.length===q.gapNums.length&&a.every(x=>(q.gapAnswers[x.n]||[]).some(v=>normEn(v)===normEn(x.v)));
@@ -1074,7 +1083,7 @@ function isCorrect(q,a){
 }
 function answerDisplay(q){
  if(q.type==='listening')return (q.prompts||[]).map(p=>`(${p.n}) ${(p.answers||[]).join(' / ')}`).join('   ');
- if(q.type==='image')return (q.marks||[]).map(m=>`(${m.n}) ${(q.itemAnswers[m.n]||[]).join(' / ')}`).join('   ');if(q.type==='mcq')return q.options[q.answerIndex];if(q.type==='tf')return q.answer?'True':'False';if(q.type==='cloze')return q.blanks.map((b,i)=>`(${i+1}) ${b}`).join('   ');if(['short','rewrite','correction','reading','story','writing'].includes(q.type))return q.answerText||'Compare your answer with the model';if(q.type==='dialogue')return q.gapNums.map(n=>`(${n}) ${(q.gapAnswers[n]||[]).join(' / ')}`).join('   ');if(q.type==='matching')return q.pairs.map(p=>p.left+' → '+p.right).join(', ');if(q.type==='ordering')return q.items.join(' → ');return ''}
+ if(q.type==='image')return (q.marks||[]).map(m=>`(${m.n}) ${(q.itemAnswers[m.n]||[]).join(' / ')}`).join('   ');if(q.type==='mcq')return q.options[q.answerIndex];if(q.type==='tf')return q.answer?'True':'False';if(q.type==='cloze')return q.blanks.map((b,i)=>`(${i+1}) ${b}`).join('   ');if(['short','rewrite','correction','fix','reading','story','writing'].includes(q.type))return q.answerText||'Compare your answer with the model';if(q.type==='dialogue')return q.gapNums.map(n=>`(${n}) ${(q.gapAnswers[n]||[]).join(' / ')}`).join('   ');if(q.type==='matching')return q.pairs.map(p=>p.left+' → '+p.right).join(', ');if(q.type==='ordering')return q.items.join(' → ');return ''}
 function checkAnswer(){
  if(quiz.locked||quiz.pending)return;const q=quiz.questions[quiz.index],a=getCurrentAnswer(q);
  if(a===undefined||a===''||(Array.isArray(a)&&a.some(x=>x===''||!x||Number.isNaN(x)||x.v===''))){notify('Answer the question first.');return}
@@ -1283,7 +1292,7 @@ function renderSumLesson(){
 }
 
 function openSummaries(){sumState={view:'units',unit:0,id:null};showView('summaries')}
-function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});const moved=reconcileStats();if(moved){save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive)}restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
+function loadBankOnStartup(){loadData();bank=withListening(splitFixBank(bank));bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});const moved=reconcileStats();if(moved){save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive)}restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
 
 /* ==================== the term paper: the English 2026/2027 shape ==================== */
 const TERM={key:'en_exam_v1',minutes:120,marks:30,objective:10,written:20,
