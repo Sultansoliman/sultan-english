@@ -1563,7 +1563,8 @@ function renderExam(){
  if($('examItemNo'))$('examItemNo').textContent='Question '+(exam.index+1)+' of '+all.length;
  if($('examItemMarks'))$('examItemMarks').textContent=fmtMark(it.marks)+' '+(it.marks===1?'mark':'marks');
  if($('examInstr')){const ins=(TERM.sections.find(s=>s.key===sec.key)||{}).instr||'';$('examInstr').textContent=ins;$('examInstr').classList.toggle('hide',!ins)}
- if($('examText'))$('examText').textContent=stripBankNumber(q.question||'');
+ const qtext=q.type==='listening'?'':stripBankNumber(q.question||'');
+ if($('examText')){$('examText').textContent=qtext;$('examText').classList.toggle('hide',!qtext)}
  renderExamPassage(q);
  const area=$('examArea');
  if(q.type==='listening'){
