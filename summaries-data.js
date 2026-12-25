@@ -27,12 +27,12 @@ window.SUMMARIES=[
      "items": [
       {
        "exp": "الصيغة الأساسية للمضارع المستمر.",
-       "f": "[[ltr]]am / is / are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "f": "[[ltr]][[rtl]]الفاعل[[/rtl]] + am / is / are + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
        "ex": "I am studying. / He is playing. / They are watching TV."
       },
       {
        "exp": "النفي: بنحط not بعد am / is / are.",
-       "f": "[[ltr]]am / is / are + not + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "f": "[[ltr]][[rtl]]الفاعل[[/rtl]] + am / is / are + not + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
        "ex": "I am not watching TV now. / Ali isn't visiting his cousin at the moment."
       },
       {
@@ -87,12 +87,12 @@ window.SUMMARIES=[
      "rows": [
       [
        "مثبت",
-       "[[ltr]]am / is / are + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "[[ltr]][[rtl]]الفاعل[[/rtl]] + am / is / are + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
        "The students are studying now."
       ],
       [
        "منفي",
-       "[[ltr]]am / is / are + not + [[rtl]]الفاعل[[/rtl]] + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "[[ltr]][[rtl]]الفاعل[[/rtl]] + am / is / are + not + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
        "I am not watching TV now."
       ],
       [
@@ -396,7 +396,7 @@ window.SUMMARIES=[
       },
       {
        "exp": "الماضي المستمر: حدث كان شغّال في لحظة معينة في الماضي.",
-       "f": "[[ltr]]was / were + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
+       "f": "[[ltr]][[rtl]]الفاعل[[/rtl]] + was / were + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
        "ex": "She was running when she fell."
       },
       {
