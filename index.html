@@ -242,7 +242,7 @@ input,select,textarea{font-size:16px}
   <li>✏️ <b>Q6 Rewrite:</b> four sentences rewritten with the word in brackets — 4 marks.</li>
   <li>💬 <b>Q7 Dialogue:</b> complete three gaps — 3 marks.</li>
   <li>📝 <b>Q8 Writing:</b> one piece of 90–110 words — 4 marks.</li>
-  <li>⚖️ <b>Objective and written:</b> 9 marks objective (30%) and 21 marks written (70%).</li>
+  <li>⚖️ <b>Objective and written:</b> 10 marks objective (33%) and 20 marks written (67%).</li>
   <li>⏱ <b>Time:</b> two hours on a visible timer, and early submission is allowed.</li>
   <li>🔀 <b>Navigation:</b> move freely between the questions and change any answer before you submit.</li>
  </ul>
@@ -1286,7 +1286,7 @@ function openSummaries(){sumState={view:'units',unit:0,id:null};showView('summar
 function loadBankOnStartup(){loadData();bank=withListening(bank);bank.forEach(q=>{q.skill=q.skill||'Vocabulary'});const moved=reconcileStats();if(moved){save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive)}restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
 
 /* ==================== the term paper: the English 2026/2027 shape ==================== */
-const TERM={key:'en_exam_v1',minutes:120,marks:30,objective:9,written:21,
+const TERM={key:'en_exam_v1',minutes:120,marks:30,objective:10,written:20,
  sections:[
   {key:'q1',label:'Q1 · Listening',type:'listening',marks:3,instr:'Listen to the text and answer the following questions:'},
   {key:'q2',label:'Q2 · Vocabulary',type:'mcq',marks:4,instr:'Choose the correct answer from a, b, c, or d:'},
