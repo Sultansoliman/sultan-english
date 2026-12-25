@@ -367,6 +367,7 @@ input,select,textarea{font-size:16px}
 
 <script src="summaries-data.js?v=20261225a"></script>
 <script src="listening.js"></script>
+<script src="story-tf.js?v=20261225b"></script>
 <script>
 'use strict';
 /* ============================================================================
@@ -1296,7 +1297,7 @@ const roundMark=x=>Math.round(x*2)/2;
 const fmtMark=x=>{const n=roundMark(x);return Number.isInteger(n)?String(n):n.toFixed(1)};
 
 function termPools(){
- const pools={listening:[],mcq:{},cloze:[],reading:{},story:[],rewrite:[],dialogue:[],writing:[]};
+ const pools={listening:[],mcq:{},cloze:[],reading:{},story:[],storyTf:{},rewrite:[],dialogue:[],writing:[]};
  (bank||[]).forEach(q=>{
   if(q.type==='listening'){pools.listening.push(q);return}
   const u=unitKey(q.unit);
@@ -1309,6 +1310,9 @@ function termPools(){
   else if(q.type==='dialogue'&&(q.gapNums||[]).length>=3)pools.dialogue.push(q);
   else if(q.type==='writing'&&q.answerText)pools.writing.push(q);
  });
+ // The story's true/false statements ship with the site in story-tf.js, the same
+ // way the listening sets do. They are not part of the imported bank.
+ (window.STORY_TF||[]).forEach(t=>{const u=unitKey(t.unit);if(UNIT_KEYS.indexOf(u)<0)return;(pools.storyTf[u]=pools.storyTf[u]||[]).push({id:t.id,type:'tf',unit:u,text:t.text,answer:!!t.answer})});
  return pools;
 }
 function spreadPicks(byUnit,count){
@@ -1361,6 +1365,12 @@ function buildTermPaper(){
  const listenSet=pools.listening.length?pickBalanced(pools.listening):null;
  if(!listenSet)issues.push('No listening set is available. The listening sets live in listening.js next to index.html.');
  const listenItems=listenSet?[mk(listenSet,3,false)]:[];
+ // The book's listening section is two multiple-choice items then three open
+ // questions. The two items are worth half a mark each and the three open ones
+ // take the remaining two marks, so the section stays at three.
+ if(listenItems[0]&&(listenSet.mcqs||[]).length){
+  const it=listenItems[0];it.mcqMarks=(listenSet.mcqs||[]).map(()=>0.5);it.openMarks=[0.5,0.5,1];
+ }
  sections.push({key:'q1',label:'Q1 · Listening',type:'listening',marks:3,items:listenItems});
 
  const vocabPools={};UNIT_KEYS.forEach(u=>{vocabPools[u]=(pools.mcq[u]||[]).filter(q=>q.skill==='Vocabulary')});
@@ -1381,9 +1391,15 @@ function buildTermPaper(){
  const readingItems=reading?reading.map(x=>mk(x.q,x.marks,x.obj)):[];
  sections.push({key:'q4',label:'Q4 · Reading',type:'reading',marks:5,items:readingItems});
 
- const storyPicks=spreadPicks((()=>{const o={};pools.story.forEach(q=>{const u=unitKey(q.unit);(o[u]=o[u]||[]).push(q)});return o})(),3);
- if(storyPicks.length<3)issues.push('The bank has '+storyPicks.length+' story questions and Q5 needs 3.');
- const storyItems=storyPicks.map(q=>mk(q,1,false));
+ // Q5 is the book's story section: four true/false statements worth a quarter
+ // mark each, then two open questions at a mark each. The section keeps its
+ // three marks.
+ const tfPicks=spreadPicks(pools.storyTf,4);
+ if(tfPicks.length<4)issues.push('Only '+tfPicks.length+' story true/false statements are available and Q5 needs 4.');
+ const tfItem=tfPicks.length?[{key:'it'+(++n),qid:'TF-SET',type:'tf',marks:1,obj:true,unit:unitKey(tfPicks[0].unit),q:{type:'tf',id:'TF-SET',unit:unitKey(tfPicks[0].unit),statements:tfPicks.map((t,i)=>({n:i+1,text:t.text,answer:!!t.answer}))}}]:[];
+ const storyPicks=spreadPicks((()=>{const o={};pools.story.forEach(q=>{const u=unitKey(q.unit);(o[u]=o[u]||[]).push(q)});return o})(),2);
+ if(storyPicks.length<2)issues.push('The bank has '+storyPicks.length+' open story questions and Q5 needs 2.');
+ const storyItems=tfItem.concat(storyPicks.map(q=>mk(q,1,false)));
  sections.push({key:'q5',label:'Q5 · Story',type:'story',marks:3,items:storyItems});
 
  const rewritePicks=spreadPicks((()=>{const o={};pools.rewrite.forEach(q=>{const u=unitKey(q.unit);(o[u]=o[u]||[]).push(q)});return o})(),4);
@@ -1414,7 +1430,7 @@ function paperSplit(paper){
  return {total:roundMark(total),objective:roundMark(obj),written:roundMark(total-obj),objPct:Math.round(obj/total*100),writtenPct:100-Math.round(obj/total*100)};
 }
 function paperItemCount(paper){
- return paper.sections.reduce((a,s)=>a+s.items.reduce((b,i)=>b+(i.type==='listening'?(i.q.prompts||[]).length:i.type==='cloze'?(i.q.blanks||[]).length:i.type==='dialogue'?(i.q.gapNums||[]).length:1),0),0);
+ return paper.sections.reduce((a,s)=>a+s.items.reduce((b,i)=>b+(i.type==='listening'?((i.q.prompts||[]).length+(Array.isArray(i.mcqMarks)&&Array.isArray(i.q.mcqs)?i.q.mcqs.length:0)):i.type==='cloze'?(i.q.blanks||[]).length:i.type==='dialogue'?(i.q.gapNums||[]).length:1),0),0);
 }
 function termUnitTotals(paper){
  const o={};UNIT_KEYS.forEach(u=>o[u]=0);
@@ -1456,7 +1472,8 @@ function examCurrent(){const a=examItems();return a[exam.index]||a[0]}
 function isAnswered(it){
  const a=exam&&exam.answers?exam.answers[it.key]:undefined;
  if(a===undefined||a===null)return false;
- if(it.type==='listening'){const q=it.q||{};const list=Array.isArray(a)?a:[];return (q.prompts||[]).every(p=>String((list.find(x=>Number(x.n)===p.n)||{}).v||'').trim()!=='')}
+ if(it.type==='listening'){const q=it.q||{};const list=Array.isArray(a)?a:[];const mcqs=Array.isArray(it.mcqMarks)&&Array.isArray(q.mcqs)?q.mcqs:[];return mcqs.every((m,mi)=>(list.find(x=>x.n==='m'+mi)||{}).v!==undefined)&&(q.prompts||[]).every(p=>String((list.find(x=>Number(x.n)===p.n)||{}).v||'').trim()!=='')}
+ if(it.type==='tf')return Array.isArray(a)&&(it.q?.statements||[]).length>0&&(it.q.statements||[]).every(s=>(a.find(x=>Number(x.n)===s.n)||{}).v!==undefined);
  if(it.type==='image')return Array.isArray(a)&&(it.q?.marks||[]).length>0&&(it.q.marks||[]).every(m=>String((a.find(x=>Number(x.n)===m.n)||{}).v||'').trim()!=='');
  if(it.type==='mcq')return Number.isFinite(Number(a))&&a!=='';
  return String(a||'').trim()!=='';
@@ -1466,7 +1483,7 @@ function saveExamState(){
  try{
   if(!exam){localStorage.removeItem(TERM.key);return}
   const copy=JSON.parse(JSON.stringify(exam));
-  copy.paper.sections.forEach(s=>s.items.forEach(it=>{delete it.q}));
+  copy.paper.sections.forEach(s=>s.items.forEach(it=>{if(it.type!=='tf')delete it.q}));
   if(copy.result)copy.result=null;
   localStorage.setItem(TERM.key,JSON.stringify(copy));
  }catch(e){}
@@ -1479,7 +1496,7 @@ function restoreExamState(){
   if(!st||!st.paper||!st.paper.sections)return;
   const byId=new Map(bank.map(q=>[String(q.id),q]));
   let ok=true;
-  st.paper.sections.forEach(s=>s.items.forEach(it=>{const q=byId.get(String(it.qid));if(!q){ok=false}else it.q=q}));
+  st.paper.sections.forEach(s=>s.items.forEach(it=>{const q=byId.get(String(it.qid));if(!q){if(!(it.type==='tf'&&it.q))ok=false}else it.q=q}));
   if(!ok){localStorage.removeItem(TERM.key);return}
   exam=st;if(!exam.plays)exam.plays={};
   if(!exam.submitted&&Date.now()>=exam.deadline){submitExam(true,true)}
@@ -1547,8 +1564,17 @@ function renderExam(){
  const area=$('examArea');
  if(q.type==='listening'){
   const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
-  area.innerHTML=listenHTML(q,'ep')+`<div class="space-y-3 mt-3">${(q.prompts||[]).map(p=>{const v=String((saved.find(x=>Number(x.n)===p.n)||{}).v||'');return `<div><label class="block font-bold text-sm mb-1">${p.n}. ${escapeHTML(p.text)}</label><textarea data-lprompt="${p.n}" rows="2" class="w-full border border-slate-300 rounded-xl p-3 text-base" placeholder="Write your answer">${escapeHTML(v)}</textarea></div>`}).join('')}</div>`;
+  const mcqs=Array.isArray(it.mcqMarks)&&Array.isArray(q.mcqs)?q.mcqs:[];
+  const mcqHTML=mcqs.length?`<div class="mt-3"><div class="font-bold text-sm mb-2">A) Choose the correct answer from a, b, c, or d:</div><div class="space-y-4">${mcqs.map((m,mi)=>`<div><div class="font-bold text-base leading-7">${mi+1}. ${escapeHTML(m.text)}</div><div class="mt-2 space-y-2">${m.options.map((o,oi)=>`<button type="button" data-mcq="${mi}" data-opt="${oi}" class="choice w-full text-left rounded-xl p-3 flex gap-3 items-center ${Number((saved.find(x=>x.n==='m'+mi)||{}).v)===oi?'selected':''}"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${'ABCD'[oi]}</span><span dir="auto">${escapeHTML(o)}</span></button>`).join('')}</div></div>`).join('')}</div></div>`:'';
+  const openHTML=`<div class="mt-4"><div class="font-bold text-sm mb-2">${mcqs.length?'B) ':''}Listen again and answer the following questions:</div><div class="space-y-3">${(q.prompts||[]).map(p=>{const v=String((saved.find(x=>Number(x.n)===p.n)||{}).v||'');return `<div><label class="block font-bold text-sm mb-1">${p.n}. ${escapeHTML(p.text)}</label><textarea data-lprompt="${p.n}" rows="2" class="w-full border border-slate-300 rounded-xl p-3 text-base" placeholder="Write your answer">${escapeHTML(v)}</textarea></div>`}).join('')}</div></div>`;
+  area.innerHTML=listenHTML(q,'ep')+mcqHTML+openHTML;
   listenWire(q,'ep',(exam.plays&&exam.plays[it.key])||0,n=>{exam.plays=exam.plays||{};exam.plays[it.key]=n;saveExamState()});
+  area.querySelectorAll('[data-mcq]').forEach(b=>b.addEventListener('click',()=>{
+   const mi=Number(b.dataset.mcq),oi=Number(b.dataset.opt);
+   area.querySelectorAll('[data-mcq="'+mi+'"]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+   const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>x.n!=='m'+mi);
+   cur.push({n:'m'+mi,v:oi});exam.answers[it.key]=cur;examChanged();
+  }));
   area.querySelectorAll('[data-lprompt]').forEach(t=>t.addEventListener('input',()=>{
    const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==Number(t.dataset.lprompt));
    cur.push({n:Number(t.dataset.lprompt),v:t.value});exam.answers[it.key]=cur;examChanged();
@@ -1561,6 +1587,15 @@ function renderExam(){
   area.querySelectorAll('[data-mark]').forEach(inp=>inp.addEventListener('input',()=>{
    const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==Number(inp.dataset.mark));
    cur.push({n:Number(inp.dataset.mark),v:inp.value});exam.answers[it.key]=cur;examChanged();
+  }));
+ }else if(q.type==='tf'){
+  const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
+  area.innerHTML=`<div class="font-bold text-sm mb-2">Write (T) True or (F) False:</div><div class="space-y-3">${(q.statements||[]).map(s=>{const v=(saved.find(x=>Number(x.n)===s.n)||{}).v;return `<div class="rounded-xl border border-slate-200 p-3"><div class="font-bold text-base leading-7">${s.n}. ${escapeHTML(s.text)}</div><div class="flex gap-2 mt-2"><button type="button" data-tf="${s.n}" data-v="1" class="choice px-4 py-2 rounded-lg border ${Number(v)===1?'selected':''}">True (T)</button><button type="button" data-tf="${s.n}" data-v="0" class="choice px-4 py-2 rounded-lg border ${Number(v)===0&&v!==undefined?'selected':''}">False (F)</button></div></div>`}).join('')}</div>`;
+  area.querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{
+   const n=Number(b.dataset.tf),v=Number(b.dataset.v);
+   area.querySelectorAll('[data-tf="'+n+'"]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+   const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==n);
+   cur.push({n,v});exam.answers[it.key]=cur;examChanged();
   }));
  }else if(q.type==='mcq'){
   const opts=q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v),saved=exam.answers[it.key];
@@ -1625,7 +1660,17 @@ function shortMarks(q,given){
 }
 function termGradeItem(it,ans){
  const q=it.q;
- if(q.type==='listening'){const g=listenGrade(q,Array.isArray(ans)?ans:[]);const per=it.marks/Math.max(1,g.total);return {marks:roundMark(g.rows.filter(r=>r.ok).length*per),total:it.marks,rows:g.rows}}
+ if(q.type==='listening'){
+  const arr=Array.isArray(ans)?ans:[];
+  if(Array.isArray(it.mcqMarks)&&Array.isArray(q.mcqs)&&q.mcqs.length){
+   const rows=[];let got=0;
+   q.mcqs.forEach((m,mi)=>{const w=Number(it.mcqMarks[mi])||0;const v=(arr.find(x=>x.n==='m'+mi)||{}).v;const ok=v!==undefined&&Number(v)===m.answerIndex;if(ok)got+=w;rows.push({n:'A'+(mi+1),ok,given:v===undefined?'—':(m.options[Number(v)]||'—'),accepted:[m.options[m.answerIndex]]})});
+   (q.prompts||[]).forEach((p,pi)=>{const w=Number((it.openMarks||[])[pi])||0;if(!w)return;const given=String((arr.find(x=>Number(x.n)===p.n)||{}).v||'').trim();const ok=given?markOk(given,p.answers||[]):false;if(ok)got+=w;rows.push({n:'B'+p.n,ok,given:given||'—',accepted:p.answers||[]})});
+   return {marks:roundMark(got),total:it.marks,rows};
+  }
+  const g=listenGrade(q,arr);const per=it.marks/Math.max(1,g.total);return {marks:roundMark(g.rows.filter(r=>r.ok).length*per),total:it.marks,rows:g.rows}
+ }
+ if(q.type==='tf'){const st=q.statements||[];const per=it.marks/Math.max(1,st.length);const arr=Array.isArray(ans)?ans:[];const rows=st.map(s=>{const v=(arr.find(x=>Number(x.n)===s.n)||{}).v;const ok=v!==undefined&&(Number(v)===1)===!!s.answer;return {n:s.n,ok,given:v===undefined?'—':(Number(v)===1?'True (T)':'False (F)'),accepted:[s.answer?'True (T)':'False (F)'],text:s.text}});return {marks:roundMark(rows.filter(r=>r.ok).length*per),total:it.marks,rows}}
  if(q.type==='image'){const g=markGrade(q,Array.isArray(ans)?ans:[]);const per=it.marks/Math.max(1,g.total);return {marks:roundMark(g.rows.filter(r=>r.ok).length*per),total:it.marks,rows:g.rows}}
  if(q.type==='mcq'){const ok=Number(ans)===q.answerIndex;return {marks:ok?it.marks:0,total:it.marks,ok}}
  if(q.type==='cloze'){const per=it.marks/Math.max(1,(q.blanks||[]).length);const n=(q.blanks||[]).filter((b,i)=>normEn((ans||[])[i]||'')===normEn(b)).length;return {marks:roundMark(n*per),total:it.marks,ok:n===q.blanks.length,got:n,of:q.blanks.length}}
@@ -1635,7 +1680,8 @@ function termGradeItem(it,ans){
 }
 function termModel(it){
  const q=it.q;
- if(q.type==='listening')return (q.prompts||[]).map(p=>'('+p.n+') '+((p.answers||[]).join(' / '))).join('   ');
+ if(q.type==='listening'){const mcqs=Array.isArray(it.mcqMarks)&&Array.isArray(q.mcqs)?q.mcqs:[];const a=mcqs.map((m,mi)=>'A'+(mi+1)+') '+m.options[m.answerIndex]);const b=(q.prompts||[]).map(p=>'('+p.n+') '+((p.answers||[]).join(' / ')));return a.concat(b).join('   ')}
+ if(q.type==='tf')return (q.statements||[]).map(s=>s.n+') '+(s.answer?'True (T)':'False (F)')).join('   ');
  if(q.type==='image')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
  if(q.type==='mcq')return q.options&&q.options[q.answerIndex]?('('+'ABCD'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
  if(q.type==='cloze')return (q.blanks||[]).map((b,i)=>'('+(i+1)+') '+b).join('   ');
@@ -1645,7 +1691,8 @@ function termModel(it){
  return base+(acc.length?'  •  accepted: '+acc.join(' / '):'');
 }
 function termYourAnswer(it,ans){
- if(it.type==='listening')return (it.q.prompts||[]).map(p=>'('+p.n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===p.n)||{}).v||'—')).join('   ');
+ if(it.type==='listening'){const arr=Array.isArray(ans)?ans:[];const mcqs=Array.isArray(it.mcqMarks)&&Array.isArray(it.q.mcqs)?it.q.mcqs:[];const a=mcqs.map((m,mi)=>{const v=(arr.find(x=>x.n==='m'+mi)||{}).v;return 'A'+(mi+1)+') '+(v===undefined?'—':(m.options[Number(v)]||'—'))});const b=(it.q.prompts||[]).map(p=>'('+p.n+') '+String((arr.find(x=>Number(x.n)===p.n)||{}).v||'—'));return a.concat(b).join('   ')}
+ if(it.type==='tf'){const arr=Array.isArray(ans)?ans:[];return (it.q.statements||[]).map(s=>{const v=(arr.find(x=>Number(x.n)===s.n)||{}).v;return s.n+') '+(v===undefined?'—':(Number(v)===1?'True (T)':'False (F)'))}).join('   ')}
  if(it.type==='image')return (it.q.marks||[]).map(m=>'('+m.n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===m.n)||{}).v||'—')).join('   ');
  if(it.type==='mcq')return Number.isFinite(Number(ans))&&ans!==undefined&&ans!==''?(it.q.options[Number(ans)]||'—'):'—';
  if(it.type==='cloze')return (it.q.blanks||[]).map((b,i)=>'('+(i+1)+') '+((Array.isArray(ans)?ans[i]:'')||'—')).join('   ');
@@ -1721,7 +1768,7 @@ function renderExamResult(res,auto){
    const writtenItem=['reading','story','rewrite','dialogue','writing','listening'].includes(it.type);
    const tone=(writtenItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
    const gradeHtml=writtenItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'You marked this yourself':'Written answer: not marked automatically — compare it with the model and mark yourself'}</span>${[0,0.5,1].map(f=>`<button onclick="examSelfMark('${it.key}',${(it.marks*f).toFixed(1)})" class="btn ${f===1?'bg-green-600':f===0.5?'bg-amber-500':'bg-red-600'} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${f===1?'Full':f===0.5?'Half':'Zero'} (${fmtMark(it.marks*f)})</button>`).join('')}</div>`:'';
-   const rowsHtml=(it.type==='image'||it.type==='listening')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} your answer: ${escapeHTML(x.given||'—')} • model: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
+   const rowsHtml=(it.type==='image'||it.type==='listening'||it.type==='tf')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} your answer: ${escapeHTML(x.given||'—')} • model: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
    return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>Question ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${fmtMark(g.marks)}/${fmtMark(g.total)}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(stripBankNumber(it.q.question||''))}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="Question picture" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}${it.type==='listening'?`<div class="mt-2 text-xs muted">Recording: ${escapeHTML(it.q.audio||'')}</div>`:''}<div class="mt-2 text-sm" dir="auto"><b>Your answer:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>Model answer:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">Why: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
   }).join('');
  }
