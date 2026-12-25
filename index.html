@@ -234,14 +234,14 @@ input,select,textarea{font-size:16px}
  </div>
  <p class="text-sm leading-7 muted">A full simulation of the English paper for 2026/2027: 30 marks, eight questions, two hours, in the paper's own order. No answer, mark or hint appears before you submit.</p>
  <ul class="text-sm leading-8 space-y-1">
-  <li>🎧 <b>Q1 Listening:</b> hear a short text twice, then answer three open questions — 3 marks.</li>
+  <li>🎧 <b>Q1 Listening:</b> hear a short text twice, answer two multiple-choice items, then three open questions — 3 marks.</li>
   <li>🔤 <b>Q2 Vocabulary:</b> four multiple-choice items — 4 marks.</li>
   <li>📦 <b>Q3 Cloze:</b> four gaps filled from a five-word box — 4 marks.</li>
   <li>📖 <b>Q4 Reading:</b> an unseen passage, two multiple-choice items and four open questions — 5 marks.</li>
-  <li>📕 <b>Q5 Story:</b> three questions on the set reader — 3 marks.</li>
+  <li>📕 <b>Q5 Story:</b> four true/false statements and two questions on the set reader — 3 marks.</li>
   <li>✏️ <b>Q6 Rewrite:</b> four sentences rewritten with the word in brackets — 4 marks.</li>
   <li>💬 <b>Q7 Dialogue:</b> complete three gaps — 3 marks.</li>
-  <li>📝 <b>Q8 Writing:</b> one piece of 90–110 words — 4 marks.</li>
+  <li>📝 <b>Q8 Writing:</b> one piece of one hundred words — 4 marks.</li>
   <li>⚖️ <b>Objective and written:</b> 10 marks objective (33%) and 20 marks written (67%).</li>
   <li>⏱ <b>Time:</b> two hours on a visible timer, and early submission is allowed.</li>
   <li>🔀 <b>Navigation:</b> move freely between the questions and change any answer before you submit.</li>
@@ -1313,7 +1313,7 @@ function termPools(){
   else if(q.type==='mcq'&&Array.isArray(q.options)&&q.options.filter(Boolean).length>=3){(pools.mcq[u]=pools.mcq[u]||[]).push(q)}
   else if(q.type==='cloze'&&(q.blanks||[]).length>=4)pools.cloze.push(q);
   else if(q.type==='story'&&q.answerText)pools.story.push(q);
-  else if(q.type==='rewrite'&&q.answerText)pools.rewrite.push(q);
+  else if(q.type==='rewrite'&&q.answerText&&/\([A-Za-z ]+\)|\[[A-Za-z ]+\]/.test(q.question||''))pools.rewrite.push(q);
   else if(q.type==='dialogue'&&(q.gapNums||[]).length>=3)pools.dialogue.push(q);
   else if(q.type==='writing'&&q.answerText)pools.writing.push(q);
  });
