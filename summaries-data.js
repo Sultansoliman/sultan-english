@@ -789,9 +789,7 @@ window.SUMMARIES=[
        "ex": "I've never met a boy as funny as Adel. (funniest) \u2192 Adel is the funniest boy I've ever met."
       },
       {
-       "exp": "صفات شاذة من جدول Common Exceptions في الكتاب:",
-       "f": "[[ltr]]good \u2013 better \u2013 the best  |  bad \u2013 worse \u2013 the worst[[/ltr]]",
-       "ex": "far \u2013 farther / further \u2013 the farthest / furthest. / little \u2013 less \u2013 the least. / many / much \u2013 more \u2013 the most."
+       "exp": "صفات شاذة من جدول Common Exceptions في الكتاب:"
       },
       {
        "exp": "قواعد er / est: الصفة اللي بتنتهي بـ e بناخد (r / st) بس، والصفة اللي قبل آخر حرف فيها ساكن بعد حرف متحرك بنضاعف الساكن، والصفة اللي بتنتهي بـ y بنحوّل الـ y لـ i.",
@@ -893,9 +891,21 @@ window.SUMMARIES=[
      "a": "They learned that freedom isn't about doing anything you want alone, but about respecting one another, listening, and working together."
     }
    ],
-   "tables": [
-    {
-     "title": "المقارنة والتفضيل كما في الكتاب",
+     "tables": [
+   {
+    "title": "استثناءات المقارنة والتفضيل كما في الكتاب (Common Exceptions)",
+    "head": ["الصفة", "المقارنة", "التفضيل"],
+    "after": 6,
+    "rows": [
+     ["good — جيد", "better — أفضل (من)", "the best — الأفضل / الأحسن"],
+     ["bad — سيئ", "worse — أسوأ (من)", "the worst — الأسوأ"],
+     ["far — بعيد", "farther / further — أبعد (من)", "the farthest / furthest — الأبعد"],
+     ["little — قليل", "less — أقل", "the least — الأقل"],
+     ["many / much — كثير", "more — أكثر", "the most — الأكثر"]
+    ]
+   },
+   {
+    "title": "المقارنة والتفضيل كما في الكتاب",
      "head": [
       "الصيغة",
       "الاستخدام",
@@ -977,7 +987,7 @@ window.SUMMARIES=[
        "ex": "= If you sleep early, you will get up early."
       },
       {
-       "exp": "من تمارين الكتاب.",
+       "exp": "من تمارين الكتاب — Choose the correct answer from a, b, c, or d: التمرين بيخلط الشرطين، فتشوف الموقف حقيقي ولا تخيلي قبل ما تختار.",
        "ex": "If you study, you will pass the test. / If I got up early, I would not be late. / If I had a plane, I would fly around the world."
       },
       {
