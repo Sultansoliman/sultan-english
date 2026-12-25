@@ -791,6 +791,11 @@ window.SUMMARIES=[
       {
        "exp": "صفات شاذة من جدول Common Exceptions في الكتاب:"
       },
+     ]
+    },
+    {
+     "h": "إضافة er / est وتمارين الكتاب (ص 76)",
+     "items": [
       {
        "exp": "قواعد er / est: الصفة اللي بتنتهي بـ e بناخد (r / st) بس، والصفة اللي قبل آخر حرف فيها ساكن بعد حرف متحرك بنضاعف الساكن، والصفة اللي بتنتهي بـ y بنحوّل الـ y لـ i.",
        "f": "[[ltr]]nice \u2192 nicer / nicest  |  big \u2192 bigger / biggest  |  easy \u2192 easier / easiest[[/ltr]]"
@@ -895,7 +900,7 @@ window.SUMMARIES=[
    {
     "title": "استثناءات المقارنة والتفضيل كما في الكتاب (Common Exceptions)",
     "head": ["الصفة", "المقارنة", "التفضيل"],
-    "after": 6,
+    "after": 0,
     "rows": [
      ["good — جيد", "better — أفضل (من)", "the best — الأفضل / الأحسن"],
      ["bad — سيئ", "worse — أسوأ (من)", "the worst — الأسوأ"],
