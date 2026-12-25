@@ -1297,8 +1297,11 @@ const TERM={key:'en_exam_v1',minutes:120,marks:30,objective:9,written:21,
   {key:'q7',label:'Q7 · Dialogue',type:'dialogue',marks:3,instr:'Complete the following dialog:'},
   {key:'q8',label:'Q8 · Writing',type:'writing',marks:4,instr:'Write a text of ONE HUNDRED (100) words on:'}]};
 let exam=null,examTimer=null,termDraft=null;
-const roundMark=x=>Math.round(x*2)/2;
-const fmtMark=x=>{const n=roundMark(x);return Number.isInteger(n)?String(n):n.toFixed(1)};
+/* Marks are not always halves: the story true/false block is a quarter mark a
+   statement and a five-item listening question is six tenths an item, so the
+   rounding keeps two decimals instead of snapping to the nearest half. */
+const roundMark=x=>Math.round(x*100)/100;
+const fmtMark=x=>{const n=roundMark(x);return String(n)};
 
 function termPools(){
  const pools={listening:[],mcq:{},cloze:[],reading:{},story:[],storyTf:{},rewrite:[],dialogue:[],writing:[]};
@@ -1373,7 +1376,8 @@ function buildTermPaper(){
  // questions. The two items are worth half a mark each and the three open ones
  // take the remaining two marks, so the section stays at three.
  if(listenItems[0]&&(listenSet.mcqs||[]).length){
-  const it=listenItems[0];it.mcqMarks=(listenSet.mcqs||[]).map(()=>0.5);it.openMarks=[0.5,0.5,1];
+  const it=listenItems[0];const per=Math.round((3/((listenSet.mcqs||[]).length+(listenSet.prompts||[]).length))*100)/100;
+  it.mcqMarks=(listenSet.mcqs||[]).map(()=>per);it.openMarks=(listenSet.prompts||[]).map(()=>per);
  }
  sections.push({key:'q1',label:'Q1 · Listening',type:'listening',marks:3,items:listenItems});
 
@@ -1772,7 +1776,7 @@ function renderExamResult(res,auto){
    const it=r.it,g=r.g,full=g.marks===g.total,none=g.marks===0;
    const writtenItem=['reading','story','rewrite','dialogue','writing','listening'].includes(it.type);
    const tone=(writtenItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
-   const gradeHtml=writtenItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'You marked this yourself':'Written answer: not marked automatically — compare it with the model and mark yourself'}</span>${[0,0.5,1].map(f=>`<button onclick="examSelfMark('${it.key}',${(it.marks*f).toFixed(1)})" class="btn ${f===1?'bg-green-600':f===0.5?'bg-amber-500':'bg-red-600'} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${f===1?'Full':f===0.5?'Half':'Zero'} (${fmtMark(it.marks*f)})</button>`).join('')}</div>`:'';
+   const gradeHtml=writtenItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'You marked this yourself':'Written answer: not marked automatically — compare it with the model and mark yourself'}</span>${[0,0.5,1].map(f=>`<button onclick="examSelfMark('${it.key}',${(it.marks*f).toFixed(2)})" class="btn ${f===1?'bg-green-600':f===0.5?'bg-amber-500':'bg-red-600'} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${f===1?'Full':f===0.5?'Half':'Zero'} (${fmtMark(it.marks*f)})</button>`).join('')}</div>`:'';
    const rowsHtml=(it.type==='image'||it.type==='listening'||it.type==='tf')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} your answer: ${escapeHTML(x.given||'—')} • model: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
    return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>Question ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${fmtMark(g.marks)}/${fmtMark(g.total)}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(stripBankNumber(it.q.question||''))}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="Question picture" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}${it.type==='listening'?`<div class="mt-2 text-xs muted">Recording: ${escapeHTML(it.q.audio||'')}</div>`:''}<div class="mt-2 text-sm" dir="auto"><b>Your answer:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>Model answer:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">Why: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
   }).join('');
