@@ -495,7 +495,11 @@ function withListening(list){
  const base=all.filter(q=>q.type!=='listening');
  const fromBank=all.filter(q=>q.type==='listening');
  const sets=fromBank.length?fromBank:(window.LISTENING_SETS||[]).map(s=>({...s,type:'listening',skill:'Listening',builtin:true}));
- return base.concat(sets.map(q=>({...q,answerText:(q.prompts||[]).map(p=>'('+p.n+') '+(p.answers||[])[0]).join('   ')})))}
+ // The two multiple-choice items of the book's listening section live in
+ // listening.js, so a set read from the bank's own sheet still carries them.
+ const norm=id=>String(id||'').replace(/^([A-Za-z]+)0*(\d+)$/,(m,a,b)=>a+b);
+ const withMcq=new Map((window.LISTENING_SETS||[]).map(s=>[norm(s.id),s.mcqs||null]));
+ return base.concat(sets.map(q=>{const m=q.mcqs||withMcq.get(norm(q.id))||null;return {...q,...(m?{mcqs:m}:{}),answerText:(q.prompts||[]).map(p=>'('+p.n+') '+(p.answers||[])[0]).join('   ')}}))}
 
 /* ============ Progress model: coverage, mastery, per-question state ============ */
 const PROG={MIN_Q:3,MASTERED_MIN:3,STRONG:0.8,KEEP:6,MIN_TOTAL:12};
