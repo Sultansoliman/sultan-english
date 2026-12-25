@@ -36,7 +36,7 @@ window.SUMMARIES=[
        "ex": "I am studying. / He is playing. / They are watching TV."
       },
       {
-       "exp": "خطوات التحويل زي ما الكتاب بيعرضها في «Got it?»: حوّل الفعل لـ ing، وحط am / is / are، واكتب (now) في آخر الجملة.",
+       "exp": "خطوات التحويل زي ما الكتاب بيعرضها في Got it?: حوّل الفعل لـ ing، وحط am / is / are، واكتب (now) في آخر الجملة.",
        "f": "[[ltr]]My son plays in his room. (now) → My son is playing in his room now.[[/ltr]]",
        "ex": "My dad doesn't work on Fridays. (right now) → My dad isn't working right now."
       },
@@ -424,6 +424,21 @@ window.SUMMARIES=[
        "ex": "We were eating dinner when the phone rang. / It was raining when we left the house."
       },
       {
+       "exp": "الربط بين الماضي البسيط والمستمر ليه أربع ترتيبات في الكتاب، والمعنى واحد:",
+       "f": "[[ltr]]While / As + past continuous , past simple[[/ltr]]  |  [[ltr]]past simple + while / as + past continuous[[/ltr]]",
+       "ex": "While I was reading a book, the phone rang. / Grandfather arrived while Mom was cooking. / When it rained, I was cycling to school. / My father was watching TV when the light went out."
+      },
+      {
+       "exp": "خطوات التحويل زي ما الكتاب بيعرضها في Got it?: اكتب (While) في أول الجملة وبعدها جملة الماضي المستمر، ثم جملة الماضي البسيط.",
+       "f": "[[ltr]]Sara was studying. Her uncle came. (While) \u2192 While Sara was studying, her uncle came.[[/ltr]]",
+       "ex": "While I was playing video games, my father came. (When) \u2192 When my father came, I was playing video games."
+      },
+      {
+       "exp": "زيادات من لاحظ أن في الكتاب: While + ing والفاعل واحد، و While + ماضي مستمر , ماضي مستمر، و During + اسم.",
+       "f": "[[ltr]]While + inf. + ing[[/ltr]]  |  [[ltr]]During + noun[[/ltr]]",
+       "ex": "While returning home, I met my old friend, Rami. / While my mom was cooking, I was cleaning the house. / During the film, I fell asleep."
+      },
+      {
        "exp": "من تمارين الكتاب.",
        "ex": "I broke my arm while I was riding my bike. / As I was walking to school, it began to rain. / She was cooking dinner when the phone rang."
       },
@@ -764,6 +779,25 @@ window.SUMMARIES=[
        "ex": "Tokyo is one of the most organized places I've ever seen."
       },
       {
+       "exp": "خطوات التحويل زي ما الكتاب بيعرضها في Got it?: ابدأ بالجملة الجديدة، واعكس معنى الصفة أو حوّل more لـ less، وبعدين اكتب الاسم التاني.",
+       "f": "[[ltr]]Nabil is older than Nada. (Nada is ...) \u2192 Nada is younger than Nabil.[[/ltr]]",
+       "ex": "The movie is more interesting than the book. (The book ...) \u2192 The book is less interesting than the movie. / Cairo is the biggest city. (bigger) \u2192 Cairo is bigger than any other city."
+      },
+      {
+       "exp": "ومن التفضيل للمقارنة: ابدأ بـ (This is) واكتب the most + الصفة، وفي الآخر (I've ever watched / met).",
+       "f": "[[ltr]]I have never watched a more exciting movie than this one. (most) \u2192 This is the most exciting movie I've ever watched.[[/ltr]]",
+       "ex": "I've never met a boy as funny as Adel. (funniest) \u2192 Adel is the funniest boy I've ever met."
+      },
+      {
+       "exp": "صفات شاذة من جدول Common Exceptions في الكتاب:",
+       "f": "[[ltr]]good \u2013 better \u2013 the best  |  bad \u2013 worse \u2013 the worst[[/ltr]]",
+       "ex": "far \u2013 farther / further \u2013 the farthest / furthest. / little \u2013 less \u2013 the least. / many / much \u2013 more \u2013 the most."
+      },
+      {
+       "exp": "قواعد er / est: الصفة اللي بتنتهي بـ e بناخد (r / st) بس، والصفة اللي قبل آخر حرف فيها ساكن بعد حرف متحرك بنضاعف الساكن، والصفة اللي بتنتهي بـ y بنحوّل الـ y لـ i.",
+       "f": "[[ltr]]nice \u2192 nicer / nicest  |  big \u2192 bigger / biggest  |  easy \u2192 easier / easiest[[/ltr]]"
+      },
+      {
        "exp": "من تمارين الكتاب.",
        "ex": "My hometown is quieter than Cairo. / July is usually the hottest month of the year in Egypt. / This museum is much more interesting than the one we visited last week."
       },
@@ -926,6 +960,21 @@ window.SUMMARIES=[
        "exp": "الشرط التاني — موقف تخيلي مش حقيقي في الحاضر أو المستقبل.",
        "f": "[[ltr]]If + [[rtl]]ماضي بسيط[[/rtl]] , would + [[rtl]]مصدر[[/rtl]][[/ltr]]",
        "ex": "If I had wings, I would fly."
+      },
+      {
+       "exp": "الشرط الأول بييجي بالترتيبين، وليه نفي وسؤال:",
+       "f": "[[ltr]]If + present simple , subject + will + inf.[[/ltr]]  |  [[ltr]]Subject + will + inf. + if + present simple[[/ltr]]",
+       "ex": "If you study hard, you will pass the exam. / We will celebrate if we win the game. / If we hurry, we won't be late. / Will you come to the party if Adel invites you?"
+      },
+      {
+       "exp": "خطوات التحويل زي ما الكتاب بيعرضها في Got it?: ابدأ بـ (If) وجملة الشرط في المضارع البسيط، وبعدها جواب الشرط بـ will.",
+       "f": "[[ltr]]Our dad may have a holiday. We will go to the park. (If) \u2192 If our dad has a holiday, we will go to the park.[[/ltr]]",
+       "ex": "Study your lessons well and you'll succeed. (if) \u2192 You'll succeed if you study your lessons well."
+      },
+      {
+       "exp": "لاحظ أن: (When) تنفع تحل محل (if) في الحالة الأولى.",
+       "f": "[[ltr]]When you sleep early, you will get up early.[[/ltr]]",
+       "ex": "= If you sleep early, you will get up early."
       },
       {
        "exp": "من تمارين الكتاب.",
