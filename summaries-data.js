@@ -992,7 +992,7 @@ window.SUMMARIES=[
        "ex": "= If you sleep early, you will get up early."
       },
       {
-       "exp": "من تمارين الكتاب — Choose the correct answer from a, b, c, or d: التمرين بيخلط الشرطين، فتشوف الموقف حقيقي ولا تخيلي قبل ما تختار.",
+       "exp": "من تمارين الكتاب (ص 259) — تمرين واحد بيخلط الشرطين للمقارنة، فتشوف الموقف حقيقي ولا تخيلي قبل ما تختار:",
        "ex": "If you study, you will pass the test. / If I got up early, I would not be late. / If I had a plane, I would fly around the world."
       },
       {
