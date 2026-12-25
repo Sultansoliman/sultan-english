@@ -29,6 +29,16 @@ window.SUMMARIES=[
        "exp": "الصيغة الأساسية للمضارع المستمر.",
        "f": "[[ltr]][[rtl]]الفاعل[[/rtl]] + am / is / are + [[rtl]]الفعل[[/rtl]] + ing[[/ltr]]",
        "ex": "I am studying. / He is playing. / They are watching TV."
+      },,
+      {
+       "exp": "مين بياخد am ومين بياخد is ومين بياخد are — زي ما الكتاب بيقسمها:",
+       "f": "[[ltr]]I → am[[/ltr]]  |  [[ltr]]He / She / It ([[rtl]]اسم مفرد[[/rtl]]) → is[[/ltr]]  |  [[ltr]]We / You / They ([[rtl]]اسم جمع[[/rtl]]) → are[[/ltr]]",
+       "ex": "I am studying. / He is playing. / They are watching TV."
+      },
+      {
+       "exp": "خطوات التحويل زي ما الكتاب بيعرضها في «Got it?»: حوّل الفعل لـ ing، وحط am / is / are، واكتب (now) في آخر الجملة.",
+       "f": "[[ltr]]My son plays in his room. (now) → My son is playing in his room now.[[/ltr]]",
+       "ex": "My dad doesn't work on Fridays. (right now) → My dad isn't working right now."
       },
       {
        "exp": "النفي: بنحط not بعد am / is / are.",
