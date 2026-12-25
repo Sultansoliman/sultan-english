@@ -316,6 +316,7 @@ input,select,textarea{font-size:16px}
  </div>
  <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
   <div class="flex flex-wrap gap-2 items-center"><span id="examItemNo" class="tag"></span><span id="examItemMarks" class="tag" style="background:#FEF3C7;color:#92400E"></span></div>
+  <div id="examPassage" class="hide bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm leading-7" style="max-height:42vh;overflow:auto"></div>
   <h2 id="examText" dir="auto" class="text-xl sm:text-2xl font-extrabold leading-10"></h2>
   <div id="examArea" class="space-y-3"></div>
   <div class="flex flex-wrap gap-3 pt-2"><button id="examPrev" class="btn border border-slate-300 px-5 py-3 rounded-xl">← Previous</button><button id="examNext" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">Next question →</button></div>
@@ -363,7 +364,7 @@ input,select,textarea{font-size:16px}
  </div>
 </div>
 
-<script src="summaries-data.js?v=20261223e"></script>
+<script src="summaries-data.js?v=20261225a"></script>
 <script src="listening.js"></script>
 <script>
 'use strict';
@@ -1518,6 +1519,20 @@ function renderExamNav(){
  el.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>gotoExamItem(Number(b.dataset.i))));
 }
 function gotoExamItem(i){const n=examItems().length;if(i<0||i>=n)return;exam.index=i;saveExamState();renderExam()}
+/* The bank stores each question with the number it carried in its source paper, and
+   the paper numbers its own items. The stored number is dropped here, at render time
+   only: the bank file and the saved data are never changed. */
+function stripBankNumber(s){return String(s||'').replace(/^\s*\(?\d{1,2}[.)]\s+(?=[A-Za-z"'\u2018\u2019\u201C\u201D(\u0600-\u06FF])/,'')}
+/* A reading question cannot be answered without its passage, and a dialogue needs its
+   situation. The paper shows that text above the question, the way the book does. */
+function renderExamPassage(q){
+ const box=$('examPassage');if(!box)return;
+ const ctx=q.context?'<b>Situation:</b><div dir="auto" class="mt-1 text-base leading-7">'+escapeHTML(q.context)+'</div>':'';
+ const pas=q.passage?'<b>Passage:</b><div dir="auto" class="mt-1 text-base leading-8 whitespace-pre-wrap">'+escapeHTML(q.passage)+'</div>':'';
+ if(ctx||pas){box.innerHTML=ctx+pas;box.classList.remove('hide');box.scrollTop=0;return}
+ box.innerHTML=q.needsText?'📖 This question needs a passage from the book'+(q.page?'. Open page <b>'+escapeHTML(q.page)+'</b> and read it before you answer.':'.'):'';
+ box.classList.toggle('hide',!q.needsText);
+}
 function renderExam(){
  const it=examCurrent();if(!it||!it.q)return;
  const sec=exam.paper.sections.find(s=>s.items.indexOf(it)>=0)||{label:'',items:[]};
@@ -1525,7 +1540,8 @@ function renderExam(){
  if($('examSection'))$('examSection').textContent=sec.label+' • '+fmtMark((sec.items||[]).reduce((a,i)=>a+i.marks,0))+' marks';
  if($('examItemNo'))$('examItemNo').textContent='Question '+(exam.index+1)+' of '+all.length;
  if($('examItemMarks'))$('examItemMarks').textContent=fmtMark(it.marks)+' '+(it.marks===1?'mark':'marks');
- if($('examText'))$('examText').textContent=q.question||'';
+ if($('examText'))$('examText').textContent=stripBankNumber(q.question||'');
+ renderExamPassage(q);
  const area=$('examArea');
  if(q.type==='listening'){
   const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
@@ -1704,7 +1720,7 @@ function renderExamResult(res,auto){
    const tone=(writtenItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
    const gradeHtml=writtenItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'You marked this yourself':'Written answer: not marked automatically — compare it with the model and mark yourself'}</span>${[0,0.5,1].map(f=>`<button onclick="examSelfMark('${it.key}',${(it.marks*f).toFixed(1)})" class="btn ${f===1?'bg-green-600':f===0.5?'bg-amber-500':'bg-red-600'} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${f===1?'Full':f===0.5?'Half':'Zero'} (${fmtMark(it.marks*f)})</button>`).join('')}</div>`:'';
    const rowsHtml=(it.type==='image'||it.type==='listening')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} your answer: ${escapeHTML(x.given||'—')} • model: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
-   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>Question ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${fmtMark(g.marks)}/${fmtMark(g.total)}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="Question picture" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}${it.type==='listening'?`<div class="mt-2 text-xs muted">Recording: ${escapeHTML(it.q.audio||'')}</div>`:''}<div class="mt-2 text-sm" dir="auto"><b>Your answer:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>Model answer:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">Why: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>Question ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${fmtMark(g.marks)}/${fmtMark(g.total)}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(stripBankNumber(it.q.question||''))}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="Question picture" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}${it.type==='listening'?`<div class="mt-2 text-xs muted">Recording: ${escapeHTML(it.q.audio||'')}</div>`:''}<div class="mt-2 text-sm" dir="auto"><b>Your answer:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>Model answer:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">Why: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
   }).join('');
  }
 }
