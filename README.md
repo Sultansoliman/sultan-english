@@ -300,3 +300,17 @@ The student's reference book, *ALADWA A Gem English, English for Preparatory Sch
   complete sentence around it (`MCQ0719` "brings people _____ together", `MCQ0112` "make _____ up
   funny stories").
 - Bank version: `803e979f…`, 1310 questions.
+
+## The listening question is drawn from all twelve sets (2026-12-29)
+
+- The paper took its listening set with the same "fewest marks so far" rule the other
+  sections use. At that point in the build every unit carried zero marks, so the rule always
+  returned the first unit — Unit 1 — and the paper opened with the same recording (L001
+  "Screen time" or its book twin B1) every time.
+- The set is now drawn at random from all twelve (L001–L006 from `listening.js` and B1–B6
+  from the book), and the set the last paper used is stored in `localStorage`
+  (`en_exam_last_listen`) and skipped, so two papers in a row never open with the same
+  recording. The chosen set still counts its unit's three marks, so the rest of the paper
+  stays balanced, and the audio path, script and question pairs travel with the set.
+- Checked with the page code: 40 builds produced all 12 sets; 12 papers started one after
+  another had no consecutive repeat; every paper still totals 30 marks.

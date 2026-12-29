@@ -1334,6 +1334,20 @@ function termPools(){
  (window.STORY_TF||[]).forEach(t=>{const u=unitKey(t.unit);if(UNIT_KEYS.indexOf(u)<0)return;(pools.storyTf[u]=pools.storyTf[u]||[]).push({id:t.id,type:'tf',unit:u,text:t.text,answer:!!t.answer})});
  return pools;
 }
+/* The paper's listening question used to come from the unit that carried the
+   fewest marks so far, and at that point every unit carried none, so the draw
+   always landed on Unit 1 - the same recording every paper. It is now one set
+   drawn from all twelve, and the set the last paper used is skipped so two
+   papers in a row never open with the same recording. */
+const LISTEN_LAST_KEY='en_exam_last_listen';
+function lastListeningId(){try{return localStorage.getItem(LISTEN_LAST_KEY)||''}catch(e){return ''}}
+function pickListeningSet(list){
+ const pool=(list||[]).filter(q=>q&&q.id);
+ if(!pool.length)return null;
+ const last=lastListeningId();
+ const fresh=pool.filter(q=>String(q.id)!==last);
+ return shuffle(fresh.length?fresh:pool)[0]||null;
+}
 function spreadPicks(byUnit,count){
  const keys=shuffle(UNIT_KEYS.filter(u=>(byUnit[u]||[]).length));
  const queues=keys.map(u=>shuffle(byUnit[u]));
@@ -1381,7 +1395,8 @@ function buildTermPaper(){
  };
  const mk=(q,marks,obj)=>({key:'it'+(++n),qid:q.id,type:q.type,marks,obj:!!obj,unit:unitKey(q.unit),q});
 
- const listenSet=pools.listening.length?pickBalanced(pools.listening):null;
+ const listenSet=pools.listening.length?pickListeningSet(pools.listening):null;
+ if(listenSet){const lu=unitKey(listenSet.unit);assigned[lu]=(assigned[lu]||0)+1}
  if(!listenSet)issues.push('No listening set is available. The listening sets live in listening.js next to index.html.');
  const listenItems=listenSet?[mk(listenSet,3,false)]:[];
  // The book's listening section is two multiple-choice items then three open
@@ -1484,6 +1499,7 @@ function startTermExam(){
  if(!termDraft){notify('The current bank cannot build the term paper.');return}
  if(exam&&!exam.submitted&&!confirm('A paper is already in progress. Cancel it and start a new one?'))return;
  exam={paper:termDraft,index:0,answers:{},plays:{},startedAt:Date.now(),deadline:Date.now()+TERM.minutes*60000,submitted:false,result:null};
+ try{const l0=(exam.paper.sections[0]||{}).items||[];if(l0[0])localStorage.setItem(LISTEN_LAST_KEY,String(l0[0].qid||''))}catch(e){}
  saveExamState();showView('exam');renderExam();startExamTimer();
 }
 function resumeExam(){if(!exam)return;if(exam.submitted){showView('examResult');if(exam.result)renderExamResult(exam.result,false);return}showView('exam');renderExam();startExamTimer()}
