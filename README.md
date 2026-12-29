@@ -314,3 +314,34 @@ The student's reference book, *ALADWA A Gem English, English for Preparatory Sch
   stays balanced, and the audio path, script and question pairs travel with the set.
 - Checked with the page code: 40 builds produced all 12 sets; 12 papers started one after
   another had no consecutive repeat; every paper still totals 30 marks.
+
+## Batch repair of broken items (2026-12-29)
+
+An independent audit of the served bank found items that could not be answered as written.
+All were repaired in place, keeping every key and every option that was sound.
+
+- **Nine stems that had lost a word** (no subject, no connector, no preposition):
+  `MCQ0506` "She _____ many challenges…" (no subject); `MCQ0522` "They _____ a party this
+  weekend…"; `MCQ0523` "In my _____, it's okay…" (was "_____ , it's okay" with the "In my"
+  gone); `MCQ0402` "His bedroom was so _____ that…" (the stem read "was 50 _____"); `MCQ0427`
+  "Zewail's _____ of the femtosecond…"; `MCQ0387` "…sharks' _____, so they never go
+  swimming…"; `MCQ0301` "…the friends respected each other's thoughts." (the blank was the
+  answer, so the question had no gap and "each" was missing); `MCQ0583` "The place had a
+  sense of _____: it was so calm and quiet inside."; `MCQ0257` "This painting shows the
+  artist's creative ideas…" ("petriniig" was garbage, and option B "taney" became "tiny" —
+  the only place in this pass where an option had to be replaced, and the original word
+  cannot be recovered).
+- **Two corrupted option sets**: `MCQ0029` option D was "guide express our feelings." (two
+  rows merged) and the stem said "shouim" for "should"; `MCQ0045` option A was "tease oO" and
+  the stem said "advised he to". Both stems and options are clean now.
+- **Three stem typos**: `MCQ0111` "in the darks sky", `MCQ0149` "advised het", `MCQ0292`
+  "Many student".
+- **Sixteen stems with broken quotation marks** in the prefix/suffix family — `MCQ0008`,
+  `0012`, `0093`, `0102`, `0103`, `0132`, `0142`, `0155`, `0156`, `0363`, `0395`, `0462`,
+  `0468`, `0514`, `0531`, `0593` — all now read with one clean pair of quotes, e.g. 'The
+  antonym of the word "encourage" is _____.' A sweep of the whole bank finds no stem left
+  with an odd number of double quotes.
+- **`RC015-Q1`**: the key and option B say "His legs hurt and his friends were faster than
+  him." but the model-answer field still said "He felt discouraged after finishing last."
+  Both sheets now carry the key's wording.
+- Bank version: `2203533c…`, 1310 questions.
