@@ -284,3 +284,19 @@ The student's reference book, *ALADWA A Gem English, English for Preparatory Sch
 - The 127 "Rewrite the following sentence correctly" rows are a different task (find and fix
   the error) and were not touched.
 - Bank version: `1caaf374…`, 1310 questions.
+
+## Preposition items keep their object (2026-12-29)
+
+- `MCQ0431` read "I believe _____ and my ability to succeed in my project." — the blank was the
+  preposition and its object ("myself") was missing, so the sentence had nothing for "in" to
+  govern. It now reads "I believe _____ myself and my ability to succeed in my project." with
+  the same four options and the key "in".
+- The 58 preposition items were read one by one for the same defect. Five more were broken:
+  `MCQ0081` "Careful _____ you post…" (ungrammatical with every option) → "Be careful _____ what
+  you post…", key "about" unchanged; `MCQ0212` "Amr is sure _____ answer…" → "…sure _____ the
+  answer…"; `MCQ0015` "technology_____ Very young age" → "technology _____ a very young age";
+  `MCQ0196` got the missing space before its blank; `MCQ0565` had "connec" for "connect".
+- The other 52 are sound: the blank always has its object, or it is an adverb particle with a
+  complete sentence around it (`MCQ0719` "brings people _____ together", `MCQ0112` "make _____ up
+  funny stories").
+- Bank version: `803e979f…`, 1310 questions.
