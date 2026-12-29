@@ -257,3 +257,30 @@ The student's reference book, *ALADWA A Gem English, English for Preparatory Sch
   distractors are the other noun suffixes the skill already uses. Their book page is left
   blank rather than guessed.
 - Bank version: `bf9600ea…`, 1311 questions (1302 + the nine).
+
+## Every rewrite says which transformation it wants (2026-12-29)
+
+- The rewrite section gives the student a word in brackets and expects one change. Where the
+  bracket only named a verb form, the item admitted two correct sentences and the key could
+  only accept one. `RW055` was the reported case: "Egypt exports a lot of products to many
+  countries. (exported)" — "Egypt exported a lot of products…" is a correct rewrite that the
+  key ("A lot of products are exported…") marks wrong.
+- **The passive items now carry the passive in the bracket**, so the active reading is gone:
+  `RW055` → "(are exported)", `RW061` → "(are explained)", `RW082` → "(are used)". The other
+  32 passive items already forced it with the auxiliary ("is eaten", "should be", "can be",
+  "are made"), with the object as the bracket ("Fresh fruits", "Crops", "A gift", "The poor",
+  "Videos _____") or with "by" / "by mom".
+- **`RW221` was deleted**: it was the same sentence as `RW055` with the correct bracket, added
+  as a second copy, and two copies of one sentence could land in the same paper.
+- Three items had damaged text and are clean: `RW078` and `RW083` carried a stray "—_", and
+  `RW128` carried a stray "f" before the bracket.
+- `RW095`'s bracket read "(yesterday's evening)", which is not English; it now reads
+  "(yesterday evening)", the form the key uses.
+- The rest of the 221 bracketed rewrites (connectors: if, although, when, while, so, because,
+  as, but, despite, because of; time markers: now, last, yesterday, during, at the moment,
+  these days, right now; comparison: less, more, most) each name the single change the key
+  makes, and the bare "are" items (`RW039`, `RW041`, `RW005`, `RW047`) are the present
+  continuous ones the key builds, not passives.
+- The 127 "Rewrite the following sentence correctly" rows are a different task (find and fix
+  the error) and were not touched.
+- Bank version: `1caaf374…`, 1310 questions.
