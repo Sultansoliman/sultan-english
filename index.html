@@ -329,8 +329,9 @@ input,select,textarea{font-size:16px}
   <div class="text-center space-y-2">
    <div class="text-4xl">📄</div>
    <h2 class="text-2xl font-black text-teal-dark">Term exam result</h2>
-   <div class="text-5xl font-black text-teal-primary"><span id="termScore">0</span><span class="text-2xl">/30</span></div>
+   <div class="text-5xl font-black text-teal-primary"><span id="termScore">0</span><span class="text-2xl">/<span id="termOutOf">30</span></span></div>
    <div id="termPercent" class="text-lg font-bold text-teal-primary"></div>
+   <div id="termPending" class="text-sm font-bold text-amber-700 leading-7"></div>
    <p id="termResultSummary" class="muted text-sm leading-7"></p>
   </div>
   <div id="termSections" class="grid sm:grid-cols-2 gap-3"></div>
@@ -621,7 +622,7 @@ function renderDashboard(){
  setWT(withText());
  const units=unitList();
  $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u),g=progStats(qs);return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${g.attempted?pctv(g.mastery)+'% mastery':'not tested yet'}</span></div><div class="text-xs muted mt-2">Coverage: ${g.attempted} of ${g.total} questions (${pctv(g.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">Mastery: ${g.solved} of ${g.attempted} questions tried (${pctv(g.mastery)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.mastery)}%"></span></div><div class="text-xs muted mt-2">Answer accuracy ${g.accuracy==null?'—':pctv(g.accuracy)+'%'} • ${g.seen} attempts</div></div>`}).join(''):'<p class="muted text-sm">Unit statistics appear once the bank is loaded and some tests are done.</p>';
- $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('Term paper • '+h.score+'/'+h.outOf):h.total+' questions'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'No attempts yet.';
+ $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('Term paper • '+h.score+'/'+h.outOf+(h.pending?' • '+h.pending+' to mark':'')):h.total+' questions'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'No attempts yet.';
  renderProgress();
 }
 function renderProgress(){
@@ -1012,10 +1013,11 @@ function renderQuestion(){
  $('questionText').textContent=q.type==='cloze'?'Complete the paragraph with the right word for each gap:':q.question;
  $('feedback').className='hide rounded-2xl p-4 leading-8';$('checkBtn').classList.remove('hide');$('nextBtn').classList.add('hide');
  const area=$('answerArea');
- if(q.type==='mcq'||q.type==='tf'){
-  const opts=q.type==='mcq'?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'True',idx:true},{v:'False',idx:false}];
-  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-left rounded-xl p-4 flex gap-3 items-center"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'ABCD'[o.idx]:i+1}</span><span dir="auto">${escapeHTML(o.v)}</span></button>`).join('');
-  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(quiz.locked)return;area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quiz.currentAnswer=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true'}));
+ if(q.type==='mcq'||q.type==='tf'||hasOptions(q)){
+  const isMcq=q.type==='mcq'||hasOptions(q);
+  const opts=isMcq?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'True',idx:true},{v:'False',idx:false}];
+  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-left rounded-xl p-4 flex gap-3 items-center"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${isMcq?'ABCD'[o.idx]:i+1}</span><span dir="auto">${escapeHTML(o.v)}</span></button>`).join('');
+  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(quiz.locked)return;area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quiz.currentAnswer=isMcq?Number(b.dataset.value):b.dataset.value==='true'}));
  }else if(q.type==='listening'){
   area.innerHTML=listenHTML(q,'qp')+listeningAnswersHTML(q)+listeningScriptHTML(q);
   listenWire(q,'qp',quiz.plays[q.id]||0,n=>{quiz.plays[q.id]=n});
@@ -1042,7 +1044,7 @@ function renderQuestion(){
  delete quiz.currentAnswer;
 }
 function getCurrentAnswer(q){
- if(q.type==='mcq'||q.type==='tf')return quiz.currentAnswer;
+ if(q.type==='mcq'||q.type==='tf'||hasOptions(q))return quiz.currentAnswer;
  if(q.type==='listening')return [...$('answerArea').querySelectorAll('[data-lprompt]')].map(x=>({n:Number(x.dataset.lprompt),v:x.value.trim()}));
  if(['short','rewrite','correction','reading','story','writing'].includes(q.type))return $('shortAnswer')?.value.trim()||'';
  if(q.type==='dialogue')return [...$('answerArea').querySelectorAll('[data-dialogue]')].map(x=>({n:Number(x.dataset.dialogue),v:x.value.trim()}));
@@ -1073,6 +1075,7 @@ function isCorrect(q,a){
  if(q.type==='listening'){const g=listenGrade(q,a);return g.total>0&&g.correct===g.total}
  if(q.type==='image'){const g=markGrade(q,a);return g.total>0&&g.correct===g.total}
  if(q.type==='mcq')return a===q.answerIndex;if(q.type==='tf')return a===q.answer;
+ if(hasOptions(q))return Number(a)===Number(q.answerIndex);
  if(['short','rewrite','correction','fix'].includes(q.type)){const f=x=>norm(normEn(x));return [q.answerText,...(q.accepted||[])].flatMap(x=>splitAlternatives(x)).map(f).filter(Boolean).includes(f(a))}
  if(q.type==='reading'||q.type==='story')return flexibleTextMatch(q.answerText,q.accepted,a);
  if(q.type==='cloze')return a.length===q.blanks.length&&a.every((v,i)=>normEn(v)===normEn(q.blanks[i]));
@@ -1083,7 +1086,7 @@ function isCorrect(q,a){
 }
 function answerDisplay(q){
  if(q.type==='listening')return (q.prompts||[]).map(p=>`(${p.n}) ${(p.answers||[]).join(' / ')}`).join('   ');
- if(q.type==='image')return (q.marks||[]).map(m=>`(${m.n}) ${(q.itemAnswers[m.n]||[]).join(' / ')}`).join('   ');if(q.type==='mcq')return q.options[q.answerIndex];if(q.type==='tf')return q.answer?'True':'False';if(q.type==='cloze')return q.blanks.map((b,i)=>`(${i+1}) ${b}`).join('   ');if(['short','rewrite','correction','fix','reading','story','writing'].includes(q.type))return q.answerText||'Compare your answer with the model';if(q.type==='dialogue')return q.gapNums.map(n=>`(${n}) ${(q.gapAnswers[n]||[]).join(' / ')}`).join('   ');if(q.type==='matching')return q.pairs.map(p=>p.left+' → '+p.right).join(', ');if(q.type==='ordering')return q.items.join(' → ');return ''}
+ if(q.type==='image')return (q.marks||[]).map(m=>`(${m.n}) ${(q.itemAnswers[m.n]||[]).join(' / ')}`).join('   ');if(q.type==='mcq'||hasOptions(q))return q.options[q.answerIndex];if(q.type==='tf')return q.answer?'True':'False';if(q.type==='cloze')return q.blanks.map((b,i)=>`(${i+1}) ${b}`).join('   ');if(['short','rewrite','correction','fix','reading','story','writing'].includes(q.type))return q.answerText||'Compare your answer with the model';if(q.type==='dialogue')return q.gapNums.map(n=>`(${n}) ${(q.gapAnswers[n]||[]).join(' / ')}`).join('   ');if(q.type==='matching')return q.pairs.map(p=>p.left+' → '+p.right).join(', ');if(q.type==='ordering')return q.items.join(' → ');return ''}
 function checkAnswer(){
  if(quiz.locked||quiz.pending)return;const q=quiz.questions[quiz.index],a=getCurrentAnswer(q);
  if(a===undefined||a===''||(Array.isArray(a)&&a.some(x=>x===''||!x||Number.isNaN(x)||x.v===''))){notify('Answer the question first.');return}
@@ -1615,7 +1618,7 @@ function renderExam(){
    const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==n);
    cur.push({n,v});exam.answers[it.key]=cur;examChanged();
   }));
- }else if(q.type==='mcq'){
+ }else if(q.type==='mcq'||hasOptions(q)){
   const opts=q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v),saved=exam.answers[it.key];
   area.innerHTML=opts.map(o=>`<button type="button" data-value="${o.idx}" class="choice w-full text-left rounded-xl p-4 flex gap-3 items-center ${Number(saved)===o.idx?'selected':''}"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${'ABCD'[o.idx]}</span><span dir="auto">${escapeHTML(o.v)}</span></button>`).join('');
   area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
@@ -1659,6 +1662,34 @@ function renderExam(){
  renderExamNav();renderExamAnswered();
  window.scrollTo({top:0,behavior:'smooth'});
 }
+/* An open written answer is never scored on the student's behalf: it starts
+   unmarked, counts for nothing, and only the student's own mark moves it.
+   Everything with a fixed key (multiple choice, cloze gaps, dialogue gaps,
+   listening items, true/false) is still marked by the app. */
+const hasOptions=q=>Array.isArray(q&&q.options)&&q.options.filter(Boolean).length>=3;
+const SELF_MARK_TYPES=['reading','story','rewrite','writing'];
+const isSelfMarkedItem=it=>!!it&&!it.obj&&SELF_MARK_TYPES.indexOf(it.type)>=0;
+const STOP_WORDS=new Set(('the and for with that this from they them their there what when where which who how why are was were is am be been being have has had does did do can could should would will to of in on at by as it its a an or but if because his her him she he you your we our not no so then than all any one two into about after before more most some such only also very just').split(' '));
+function contentWords(v){
+ return new Set(String(v||'').toLowerCase().replace(/[^a-z0-9\s']/g,' ').split(/\s+/)
+  .filter(w=>w.length>2&&!STOP_WORDS.has(w))
+  .map(w=>w.replace(/(ies|es|s)$/,'')));
+}
+/* Only a hint for the student ("your answer is close to the model"), never a
+   score: the words the model carries that the answer also carries. */
+function closeToModel(q,ans){
+ const given=contentWords(ans);if(!given.size)return false;
+ const models=[q&&q.answerText].concat((q&&q.accepted)||[]).flatMap(x=>splitAlternatives(x)).filter(Boolean);
+ return models.some(m=>{const want=contentWords(m);if(!want.size)return false;let hit=0;want.forEach(w=>{if(given.has(w))hit++});return hit/want.size>=0.5});
+}
+/* The student's sentence and the model, compared as words: case, punctuation,
+   extra spaces and repeated marks do not count. An identical answer is full
+   marks; anything else is the student's own call. */
+function exactModelMatch(q,ans){
+ const given=normAr(ans);if(!given)return false;
+ const models=[q&&q.answerText].concat((q&&q.accepted)||[]).flatMap(x=>splitAlternatives(x)).map(normAr).filter(Boolean);
+ return models.some(m=>m===given);
+}
 function stripArticle(s){return normAr(s).replace(/^(the|a|an)\s+/,'')}
 function shortMarks(q,given){
  const g=stripArticle(given||'');if(!g)return 0;
@@ -1690,10 +1721,13 @@ function termGradeItem(it,ans){
  }
  if(q.type==='tf'){const st=q.statements||[];const per=it.marks/Math.max(1,st.length);const arr=Array.isArray(ans)?ans:[];const rows=st.map(s=>{const v=(arr.find(x=>Number(x.n)===s.n)||{}).v;const ok=v!==undefined&&(Number(v)===1)===!!s.answer;return {n:s.n,ok,given:v===undefined?'—':(Number(v)===1?'True (T)':'False (F)'),accepted:[s.answer?'True (T)':'False (F)'],text:s.text}});return {marks:roundMark(rows.filter(r=>r.ok).length*per),total:it.marks,rows}}
  if(q.type==='image'){const g=markGrade(q,Array.isArray(ans)?ans:[]);const per=it.marks/Math.max(1,g.total);return {marks:roundMark(g.rows.filter(r=>r.ok).length*per),total:it.marks,rows:g.rows}}
- if(q.type==='mcq'){const ok=Number(ans)===q.answerIndex;return {marks:ok?it.marks:0,total:it.marks,ok}}
+ if(q.type==='mcq'||hasOptions(q)){const ok=ans!==undefined&&ans!==null&&ans!==''&&Number(ans)===Number(q.answerIndex);return {marks:ok?it.marks:0,total:it.marks,ok}}
  if(q.type==='cloze'){const per=it.marks/Math.max(1,(q.blanks||[]).length);const n=(q.blanks||[]).filter((b,i)=>normEn((ans||[])[i]||'')===normEn(b)).length;return {marks:roundMark(n*per),total:it.marks,ok:n===q.blanks.length,got:n,of:q.blanks.length}}
  if(q.type==='dialogue'){const gaps=q.gapNums||[];const per=it.marks/Math.max(1,gaps.length);const n=gaps.filter(g=>(ans||[]).some(x=>Number(x.n)===g&&(q.gapAnswers[g]||[]).some(v=>normEn(v)===normEn(x.v)))).length;return {marks:roundMark(n*per),total:it.marks,ok:n===gaps.length,got:n,of:gaps.length}}
- if(q.type==='writing')return {marks:0,total:it.marks,ok:false,self:false};
+ if(isSelfMarkedItem(it)){
+  if(exactModelMatch(q,ans))return {marks:it.marks,total:it.marks,marked:true,self:false,exact:true};
+  return {marks:0,total:it.marks,marked:false,self:false,close:closeToModel(q,ans)};
+ }
  const f=shortMarks(q,ans);return {marks:roundMark(f*it.marks),total:it.marks,ok:f>=1};
 }
 function termModel(it){
@@ -1701,7 +1735,7 @@ function termModel(it){
  if(q.type==='listening'){const mcqs=Array.isArray(it.mcqMarks)&&Array.isArray(q.mcqs)?q.mcqs:[];const a=mcqs.map((m,mi)=>'A'+(mi+1)+') '+m.options[m.answerIndex]);const b=(q.prompts||[]).map(p=>'('+p.n+') '+((p.answers||[]).join(' / ')));return a.concat(b).join('   ')}
  if(q.type==='tf')return (q.statements||[]).map(s=>s.n+') '+(s.answer?'True (T)':'False (F)')).join('   ');
  if(q.type==='image')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
- if(q.type==='mcq')return q.options&&q.options[q.answerIndex]?('('+'ABCD'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
+ if(q.type==='mcq'||hasOptions(q))return q.options&&q.options[q.answerIndex]?('('+'ABCD'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
  if(q.type==='cloze')return (q.blanks||[]).map((b,i)=>'('+(i+1)+') '+b).join('   ');
  if(q.type==='dialogue')return (q.gapNums||[]).map(n=>'('+n+') '+((q.gapAnswers[n]||[]).join(' / '))).join('   ');
  const base=q.answerText||'';
@@ -1712,25 +1746,41 @@ function termYourAnswer(it,ans){
  if(it.type==='listening'){const arr=Array.isArray(ans)?ans:[];const mcqs=Array.isArray(it.mcqMarks)&&Array.isArray(it.q.mcqs)?it.q.mcqs:[];const a=mcqs.map((m,mi)=>{const v=(arr.find(x=>x.n==='m'+mi)||{}).v;return 'A'+(mi+1)+') '+(v===undefined?'—':(m.options[Number(v)]||'—'))});const b=(it.q.prompts||[]).map(p=>'('+p.n+') '+String((arr.find(x=>Number(x.n)===p.n)||{}).v||'—'));return a.concat(b).join('   ')}
  if(it.type==='tf'){const arr=Array.isArray(ans)?ans:[];return (it.q.statements||[]).map(s=>{const v=(arr.find(x=>Number(x.n)===s.n)||{}).v;return s.n+') '+(v===undefined?'—':(Number(v)===1?'True (T)':'False (F)'))}).join('   ')}
  if(it.type==='image')return (it.q.marks||[]).map(m=>'('+m.n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===m.n)||{}).v||'—')).join('   ');
- if(it.type==='mcq')return Number.isFinite(Number(ans))&&ans!==undefined&&ans!==''?(it.q.options[Number(ans)]||'—'):'—';
+ if(it.type==='mcq'||hasOptions(it.q))return Number.isFinite(Number(ans))&&ans!==undefined&&ans!==''?(it.q.options[Number(ans)]||'—'):'—';
  if(it.type==='cloze')return (it.q.blanks||[]).map((b,i)=>'('+(i+1)+') '+((Array.isArray(ans)?ans[i]:'')||'—')).join('   ');
  if(it.type==='dialogue')return (it.q.gapNums||[]).map(n=>'('+n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===n)||{}).v||'—')).join('   ');
  return String(ans||'').trim()||'—';
 }
+function recalcTermResult(res){
+ const rows=res.rows||[];
+ const isMarked=r=>r.g.marked!==false;
+ res.score=roundMark(rows.filter(isMarked).reduce((s,r)=>s+r.g.marks,0));
+ res.markedTotal=roundMark(rows.filter(isMarked).reduce((s,r)=>s+r.g.total,0));
+ res.pendingMarks=roundMark(rows.filter(r=>!isMarked(r)).reduce((s,r)=>s+r.g.total,0));
+ res.pendingCount=rows.filter(r=>!isMarked(r)).length;
+ const secs=(exam&&exam.paper&&exam.paper.sections)||[];
+ res.bySec=secs.map(sec=>{
+  const rs=rows.filter(r=>sec.items.indexOf(r.it)>=0);
+  return {key:sec.key,label:sec.label,marks:roundMark(sec.items.reduce((a,i)=>a+i.marks,0)),
+   earned:roundMark(rs.filter(isMarked).reduce((s,r)=>s+r.g.marks,0)),
+   pending:roundMark(rs.filter(r=>!isMarked(r)).reduce((s,r)=>s+r.g.total,0)),count:rs.length};
+ });
+ res.byUnit=UNIT_KEYS.map(u=>{
+  const rs=rows.filter(r=>r.it.unit===u);
+  return {unit:u,earned:roundMark(rs.filter(isMarked).reduce((s,r)=>s+r.g.marks,0)),
+   total:roundMark(rs.reduce((s,r)=>s+r.g.total,0)),
+   pending:roundMark(rs.filter(r=>!isMarked(r)).reduce((s,r)=>s+r.g.total,0))};
+ });
+ res.obj=roundMark(rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.marks,0));
+ res.objTotal=roundMark(rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.total,0));
+ res.written=roundMark(res.score-res.obj);
+ res.writtenTotal=roundMark(TERM.marks-res.objTotal);
+ res.when=new Date().toLocaleString('en-GB');
+ return res;
+}
 function gradeTermExam(){
  const rows=examItems().map(it=>{const a=exam.answers[it.key];return {it,a,g:termGradeItem(it,a)}});
- const score=roundMark(rows.reduce((s,r)=>s+r.g.marks,0));
- const bySec=exam.paper.sections.map(sec=>{
-  const rs=rows.filter(r=>sec.items.indexOf(r.it)>=0);
-  return {key:sec.key,label:sec.label,marks:roundMark(sec.items.reduce((a,i)=>a+i.marks,0)),earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),count:rs.length};
- });
- const byUnit=UNIT_KEYS.map(u=>{
-  const rs=rows.filter(r=>r.it.unit===u);
-  return {unit:u,earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),total:roundMark(rs.reduce((s,r)=>s+r.g.total,0))};
- });
- const obj=roundMark(rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.marks,0));
- const objTotal=roundMark(rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.total,0));
- return {rows,score,bySec,byUnit,obj,objTotal,written:roundMark(score-obj),writtenTotal:roundMark(TERM.marks-objTotal),when:new Date().toLocaleString('en-GB'),auto:false};
+ return recalcTermResult({rows,auto:false});
 }
 function submitExam(auto,silent){
  if(!exam||exam.submitted)return;
@@ -1746,9 +1796,9 @@ function submitExam(auto,silent){
  res.auto=!!auto;res.missing=missing;res.leftMs=left;
  exam.result=res;
  try{localStorage.removeItem(TERM.key)}catch(e){}
- history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total:examItems().length,correct:res.rows.filter(r=>r.g.marks===r.g.total).length,percent:Math.round(res.score/TERM.marks*100),mode:'term',score:res.score,outOf:TERM.marks,earned:res.score,marks:TERM.marks});
+ history.unshift({date:new Date().toLocaleString('en-GB'),ts:Date.now(),total:examItems().length,correct:res.rows.filter(r=>r.g.marked!==false&&r.g.marks===r.g.total).length,percent:res.markedTotal?Math.round(res.score/res.markedTotal*100):0,mode:'term',score:res.score,outOf:res.markedTotal,earned:res.score,marks:res.markedTotal,pending:res.pendingMarks});
  history=history.slice(0,100);save(KEYS.history,history);
- res.rows.forEach(r=>recordAttempt(r.it.qid,r.g.total?r.g.marks/r.g.total:0));
+ res.rows.forEach(r=>{if(r.g.marked!==false)recordAttempt(r.it.qid,r.g.total?r.g.marks/r.g.total:0)});
  save(KEYS.stats,qStats);
  if(auto&&!silent)notify('The two hours ended and the paper was submitted automatically.');
  renderExamResult(res,auto);
@@ -1757,37 +1807,43 @@ function submitExam(auto,silent){
 function examSelfMark(itemKey,marks){
  if(!exam||!exam.result)return;
  const row=exam.result.rows.find(r=>r.it.key===itemKey);if(!row)return;
- const old01=row.g.total?row.g.marks/row.g.total:0;
- const val=Math.max(0,Math.min(row.it.marks,Number(marks)));
- row.g={...row.g,marks:roundMark(val),total:row.it.marks,self:true};
- const new01=row.g.total?row.g.marks/row.g.total:0;
- if(new01!==old01){unrecordAttempt(row.it.qid,old01);recordAttempt(row.it.qid,new01);save(KEYS.stats,qStats)}
- const score=roundMark(exam.result.rows.reduce((s,r)=>s+r.g.marks,0));
- exam.result.score=score;
- exam.result.bySec=exam.paper.sections.map(sec=>{const rs=exam.result.rows.filter(r=>sec.items.indexOf(r.it)>=0);return {key:sec.key,label:sec.label,marks:roundMark(sec.items.reduce((a,i)=>a+i.marks,0)),earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),count:rs.length}});
- exam.result.byUnit=UNIT_KEYS.map(u=>{const rs=exam.result.rows.filter(r=>r.it.unit===u);return {unit:u,earned:roundMark(rs.reduce((s,r)=>s+r.g.marks,0)),total:roundMark(rs.reduce((s,r)=>s+r.g.total,0))}});
- exam.result.obj=roundMark(exam.result.rows.filter(r=>r.it.obj).reduce((s,r)=>s+r.g.marks,0));
- exam.result.written=roundMark(score-exam.result.obj);
- if(history[0]&&history[0].mode==='term'){history[0].score=score;history[0].percent=Math.round(score/TERM.marks*100);history[0].earned=score;save(KEYS.history,history)}
+ const wasMarked=row.g.marked!==false;
+ const old01=wasMarked&&row.g.total?row.g.marks/row.g.total:null;
+ if(marks==='clear')row.g={marks:0,total:row.it.marks,marked:false,self:false,close:row.g.close};
+ else row.g={...row.g,marks:roundMark(Math.max(0,Math.min(row.it.marks,Number(marks)||0))),total:row.it.marks,marked:true,self:true};
+ const new01=row.g.marked!==false&&row.g.total?row.g.marks/row.g.total:null;
+ if(old01!==null)unrecordAttempt(row.it.qid,old01);
+ if(new01!==null)recordAttempt(row.it.qid,new01);
+ save(KEYS.stats,qStats);
+ recalcTermResult(exam.result);
+ if(history[0]&&history[0].mode==='term'){const r=exam.result;history[0].score=r.score;history[0].outOf=r.markedTotal;history[0].earned=r.score;history[0].marks=r.markedTotal;history[0].pending=r.pendingMarks;history[0].percent=r.markedTotal?Math.round(r.score/r.markedTotal*100):0;history[0].correct=r.rows.filter(x=>x.g.marked!==false&&x.g.marks===x.g.total).length;save(KEYS.history,history)}
  saveExamState();
  renderExamResult(exam.result,false);
 }
 function renderExamResult(res,auto){
  if(!res)return;
- const pct=Math.round(res.score/TERM.marks*100);
+ const pending=Number(res.pendingMarks)||0;
+ const pct=res.markedTotal?Math.round(res.score/res.markedTotal*100):0;
  if($('termScore'))$('termScore').textContent=fmtMark(res.score);
- if($('termPercent'))$('termPercent').textContent=pct+'%';
- if($('termResultSummary'))$('termResultSummary').textContent=(auto?'The two hours ended and the paper was submitted automatically. ':'')+(pct>=90?'Excellent, at the level of the real paper.':pct>=75?'Very good. Review the questions where you lost marks.':pct>=50?'A fair start. You need to revise the weaker units.':'Read the model answers below and then try again.');
- if($('termSections'))$('termSections').innerHTML=res.bySec.map(s=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(s.label)}</span><span>${fmtMark(s.earned)}/${fmtMark(s.marks)}</span></div><div class="progress mt-2"><span style="width:${s.marks?Math.round(s.earned/s.marks*100):0}%"></span></div><div class="text-xs muted mt-1">${s.count} question${s.count===1?'':'s'}</div></div>`).join('');
- if($('termUnits'))$('termUnits').innerHTML=`<div class="grid sm:grid-cols-2 gap-3">${res.byUnit.map(u=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u.unit))}</span><span>${fmtMark(u.earned)}/${fmtMark(u.total)}</span></div></div>`).join('')}</div>`;
+ if($('termOutOf'))$('termOutOf').textContent=fmtMark(res.markedTotal);
+ if($('termPercent'))$('termPercent').textContent=res.markedTotal?(pct+'% of the marks you have marked'):'Nothing is marked yet';
+ if($('termPending'))$('termPending').textContent=pending?('⏳ '+fmtMark(pending)+' mark'+(pending===1?'':'s')+' still to be marked by you ('+res.pendingCount+' open answer'+(res.pendingCount===1?'':'s')+'). The number above counts only the '+fmtMark(res.markedTotal)+' marks that are marked, so it is not your final score.'):'';
+ if($('termResultSummary'))$('termResultSummary').textContent=(auto?'The two hours ended and the paper was submitted automatically. ':'')+(pending?'Mark the open answers below yourself to get your final score.':(pct>=90?'Excellent, at the level of the real paper.':pct>=75?'Very good. Review the questions where you lost marks.':pct>=50?'A fair start. You need to revise the weaker units.':'Read the model answers below and then try again.'));
+ if($('termSections'))$('termSections').innerHTML=res.bySec.map(s=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(s.label)}</span><span>${fmtMark(s.earned)}/${fmtMark(s.marks)}</span></div><div class="progress mt-2"><span style="width:${s.marks?Math.round(s.earned/s.marks*100):0}%"></span></div><div class="text-xs muted mt-1">${s.count} question${s.count===1?'':'s'}${s.pending?' • '+fmtMark(s.pending)+' mark'+(s.pending===1?'':'s')+' to mark':''}</div></div>`).join('');
+ if($('termUnits'))$('termUnits').innerHTML=`<div class="grid sm:grid-cols-2 gap-3">${res.byUnit.map(u=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u.unit))}</span><span>${fmtMark(u.earned)}/${fmtMark(u.total)}</span></div>${u.pending?`<div class="text-xs font-bold text-amber-700 mt-1">${fmtMark(u.pending)} to mark</div>`:''}</div>`).join('')}</div>`;
  if($('termReview')){
-  $('termReview').innerHTML=`<h3 class="font-black text-lg text-teal-dark mt-2">Objective and written</h3><p class="text-sm muted mb-2">Objective ${fmtMark(res.obj)} of ${fmtMark(res.objTotal)} marks • written ${fmtMark(res.written)} of ${fmtMark(res.writtenTotal)} marks</p><h3 class="font-black text-lg text-teal-dark mt-2">Question by question</h3>`+res.rows.map((r,i)=>{
-   const it=r.it,g=r.g,full=g.marks===g.total,none=g.marks===0;
+  $('termReview').innerHTML=`<h3 class="font-black text-lg text-teal-dark mt-2">Objective and written</h3><p class="text-sm muted mb-2">Objective ${fmtMark(res.obj)} of ${fmtMark(res.objTotal)} marks • written ${fmtMark(res.written)} of ${fmtMark(res.writtenTotal)} marks${pending?' ('+fmtMark(pending)+' of them still to mark)':''}</p><h3 class="font-black text-lg text-teal-dark mt-2">Question by question</h3>`+res.rows.map((r,i)=>{
+   const it=r.it,g=r.g,unmarked=g.marked===false,full=!unmarked&&g.marks===g.total,none=!unmarked&&g.marks===0;
    const writtenItem=['reading','story','rewrite','dialogue','writing','listening'].includes(it.type);
-   const tone=(writtenItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
-   const gradeHtml=writtenItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'You marked this yourself':'Written answer: not marked automatically — compare it with the model and mark yourself'}</span>${[0,0.5,1].map(f=>`<button onclick="examSelfMark('${it.key}',${(it.marks*f).toFixed(2)})" class="btn ${f===1?'bg-green-600':f===0.5?'bg-amber-500':'bg-red-600'} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${f===1?'Full':f===0.5?'Half':'Zero'} (${fmtMark(it.marks*f)})</button>`).join('')}</div>`:'';
+   const tone=unmarked?'bg-amber-50 border-amber-300':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
+   const markTxt=unmarked?('—/'+fmtMark(g.total)):(fmtMark(g.marks)+'/'+fmtMark(g.total));
+   const label=unmarked?'Not marked yet — compare your answer with the model and mark yourself':g.exact?'Your answer is the same as the model — full marks':g.self?'You marked this yourself':'Marked by the app — change it if your wording is right';
+   const btns=[0,0.5,1].map(f=>`<button onclick="examSelfMark('${it.key}',${(it.marks*f).toFixed(2)})" class="btn ${f===1?'bg-green-600':f===0.5?'bg-amber-500':'bg-red-600'} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${f===1?'Full':f===0.5?'Half':'Zero'} (${fmtMark(it.marks*f)})</button>`).join('');
+   const clearBtn=(g.self||g.exact)?`<button onclick="examSelfMark('${it.key}','clear')" class="btn border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg">↺ Not marked</button>`:'';
+   const gradeHtml=writtenItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${label}</span>${btns}${clearBtn}</div>`:'';
+   const hint=(unmarked&&g.close)?'<div class="mt-1 text-xs font-bold text-teal-dark">إجابتك قريبة من النموذج — your answer is close to the model.</div>':'';
    const rowsHtml=(it.type==='image'||it.type==='listening'||it.type==='tf')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} your answer: ${escapeHTML(x.given||'—')} • model: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
-   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>Question ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${fmtMark(g.marks)}/${fmtMark(g.total)}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(stripBankNumber(it.q.question||''))}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="Question picture" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}${it.type==='listening'?`<div class="mt-2 text-xs muted">Recording: ${escapeHTML(it.q.audio||'')}</div>`:''}<div class="mt-2 text-sm" dir="auto"><b>Your answer:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>Model answer:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">Why: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>Question ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${markTxt}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(stripBankNumber(it.q.question||''))}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="Question picture" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}${it.type==='listening'?`<div class="mt-2 text-xs muted">Recording: ${escapeHTML(it.q.audio||'')}</div>`:''}<div class="mt-2 text-sm" dir="auto"><b>Your answer:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>Model answer:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${hint}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">Why: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
   }).join('');
  }
 }
@@ -1803,8 +1859,8 @@ function renderExamResume(){
  if(!exam){el.classList.add('hide');el.innerHTML='';return}
  el.classList.remove('hide');
  if(exam.submitted&&exam.result){
-  const pct=Math.round(exam.result.score/TERM.marks*100);
-  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-teal-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">📄 Last term paper: <b>${fmtMark(exam.result.score)}/${TERM.marks}</b> (${pct}%)</div><button onclick="showView('examResult')" class="btn bg-teal-primary text-white font-black px-4 py-2 rounded-xl">Show the result</button></div>`;
+  const lr=exam.result,pend=Number(lr.pendingMarks)||0,pct=lr.markedTotal?Math.round(lr.score/lr.markedTotal*100):0;
+  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-teal-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">📄 Last term paper: <b>${fmtMark(lr.score)}/${fmtMark(lr.markedTotal)}</b> (${pct}%)${pend?' • '+fmtMark(pend)+' marks still to mark':''}</div><button onclick="showView('examResult')" class="btn bg-teal-primary text-white font-black px-4 py-2 rounded-xl">Show the result</button></div>`;
  }else{
   el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">⏳ A term paper is still open — time left <span class="ltr font-outfit">${fmtClock(exam.deadline-Date.now())}</span></div><button onclick="resumeExam()" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2 rounded-xl">Resume the paper</button></div>`;
  }

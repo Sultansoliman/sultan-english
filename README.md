@@ -214,3 +214,46 @@ The student's reference book, *ALADWA A Gem English, English for Preparatory Sch
 
 - **Custom-test marks presets.** The exam page's custom-test presets still read "20 marks — 13 questions (30% objective / 70% written)" and the same 30/70 for 40 and 60. That is the custom-test weighting, a separate feature from the term paper, which was set to 10 marks objective and 20 written (33% / 67%). Moving the presets to that split would be a change of intent rather than a correction, so they stay as they are. Do not "fix" them to match the term card.
 - **One guillemet pair in the bank.** A writing prompt in the bank reads «يوم في حياة مراهق من Gen Alpha». It is the bank's own wording, a single pair with nothing nested inside it, and it stays.
+
+## Grading open answers, and the bank's reading answers (2026-12-29)
+
+- **An open written answer is never scored by the app.** Reading open questions, story
+  questions, rewrites and writing start *unmarked*: they show `—` instead of a score, they
+  add nothing to the total, and the result card says how many marks are still to be marked
+  ("14 marks still to be marked by you (11 open answers). The number above counts only the
+  16 marks that are marked, so it is not your final score."). The student marks each one
+  Full / Half / Zero, and can put it back to *Not marked*. The history and the dashboard
+  follow the same rule: a term paper is recorded as `score/marked`, with the pending marks
+  named.
+- **One exception, because it is not a judgement call:** an answer identical to the model
+  (ignoring case, punctuation and extra spaces) is full marks on its own. The row says
+  "Your answer is the same as the model — full marks". `RW185` ("No student is better than
+  Ahmed in the class." → "Ahmed is the best student in the class.") is the case that
+  exposed this: identical text must never score zero.
+- **A close answer gets a hint, not a mark:** «إجابتك قريبة من النموذج — your answer is close
+  to the model.» appears when the words of the answer cover half or more of the model's
+  content words. Nothing is added to the score from it.
+- **A reading question that carries options is a multiple-choice item again.** 48 of the
+  bank's 120 reading questions are multiple choice, but the paper and the practice page
+  drew a text box for them and graded the typed text by word overlap — that is where the
+  `0.25/0.5` on a reading question came from. Both now render the four choices and mark
+  the chosen letter.
+- **Model answers for the 72 open reading questions are full sentences.** 44 of them were
+  fragments ("Tokyo.", "A small notebook.", "By train or by hiking the famous Inca Trail.")
+  and are now sentences a student can compare against, using only the words of their own
+  passage. None of the answers' content changed.
+- **Three questions asked what their passage does not answer.** `RC011-Q6` asked for
+  "imagination, patience and effort" — the passage lists steps and ends on positive impact,
+  so it now asks "What should you do when your model works well?" (key: share it with
+  others). `RC013-Q6` asked why the students thought the challenge was impossible (never
+  stated) and now asks how much phone time earned a sticker. `RC007-Q4`'s key added "wood
+  and clay", which the passage never mentions. Two multiple-choice items were corrected the
+  same way: `RC003-Q2` claimed "careless" was in the passage (only "careful" is), and
+  `RC015-Q1`'s key said Omar "felt discouraged", which the text never says.
+- **Nine `-ure` questions added** to the word-formation skill, `MCQ0741`–`MCQ0749`, spread
+  over Units 1–6: future, picture, please→pleasure, culture, nature, adventure, treasure,
+  fail→failure, mix→mixture. The base words are ones the bank already carries from the book
+  (`press→pressure`, `MCQ0201`, was the only `-ure` item before). Every key is `-ure`; the
+  distractors are the other noun suffixes the skill already uses. Their book page is left
+  blank rather than guessed.
+- Bank version: `bf9600ea…`, 1311 questions (1302 + the nine).
