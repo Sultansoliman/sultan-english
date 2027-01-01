@@ -65,6 +65,10 @@ function drawEssay(n,poolName){
 var gid=0;
 function addGroup(header,items){
  gid++;
+ if(header.marks&&items.length){
+  var sum=0;items.forEach(function(it){sum+=it.marks;});
+  if(sum>0){var f=header.marks/sum;items.forEach(function(it){it.marks=Math.round(it.marks*f*10000)/10000;});}
+ }
  items.forEach(function(it){it.g=gid;});
  var g={g:gid,header:header,items:items};
  return g;
@@ -332,7 +336,7 @@ document.addEventListener('input',function(e){
 function start(){
  paper=build();
  ans={};self={};submitted=false;left=(P.minutes||60)*60;
- el('intro').innerHTML='';
+ el('intro').innerHTML='';el('intro').style.display='none';
  renderPaper();
 }
 
