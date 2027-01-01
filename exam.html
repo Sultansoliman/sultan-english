@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الامتحان · إنجليزي تانية إعدادي</title>
+<meta name="description" content="امتحان إنجليزي تانية إعدادي على ورقة الوزارة: الأسئلة كلها مخفية الإجابات لحد التسليم، وتصحيح فوري للموضوعي وتقدير ذاتي للمقالي.">
+<meta name="theme-color" content="#075A5C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20270101"><link rel="stylesheet" href="app.css?v=20270101"></head>
+<body>
+<header class="appbar">
+ <a class="abbtn" href="index.html">☰ المنهج</a>
+ <div class="abtitle" id="abTitle">الامتحان</div>
+ <a href="bank.html">البنك</a>
+</header>
+<div class="main" style="max-width:960px;margin:0 auto;min-height:100vh">
+ <div class="lhead"><div class="lk" id="lk">الامتحان الرسمي</div><h1 id="ph">إنجليزي تانية إعدادي</h1>
+  <div class="chips" id="pchips"></div></div>
+ <div class="body" style="padding:14px 12px 40px">
+  <div class="qintro" id="intro"></div>
+  <div id="host"></div>
+ </div>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+var S=window.SUBJECT||{}, Q=S.Q||[], E=S.E||[], UNITS=S.units||[], P=S.paper||{};
+var LETTERS=['أ','ب','ج','د','هـ'];
+var FR={0.25:'¼',0.5:'½',0.75:'¾',0.3333:'⅓',0.6667:'⅔'};
+function el(id){return document.getElementById(id);}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function attr(s){return esc(s).replace(/"/g,'&quot;');}
+function norm(s){
+ s=(s||'').toString().toLowerCase();
+ s=s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'');
+ s=s.replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647');
+ s=s.replace(/[\u060C\u061B\u061F.,!?:;()\-_\/"'\u00AB\u00BB]/g,'');
+ s=s.replace(/\s+/g,'').replace(/^\u0627\u0644/,'');
+ return s;
+}
+function shuffle(a){var c=a.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=c[i];c[i]=c[j];c[j]=t;}return c;}
+function pick(a,n){return shuffle(a).slice(0,n);}
+function mk(x){var r=Math.round(x*100)/100;return FR[r]||(r===Math.round(r)?ar(r):ar(r));}
+function markTxt(x){var r=Math.round(x*10000)/10000;if(FR[r])return FR[r];if(Math.abs(r-Math.round(r))<0.001)return ar(Math.round(r));return ar(Math.round(r*10)/10);}
+
+/* ---------------- build the paper ---------------- */
+function poolBy(kind,filter){
+ var out=[];
+ Q.forEach(function(q,i){if(q.t===kind&&(!filter||filter(q)))out.push({q:q,i:i});});
+ return out;
+}
+function drawMcq(n,poolName){
+ var f=null;
+ if(poolName==='vocab')f=function(q){return q.l===1;};
+ if(poolName==='grammar')f=function(q){return q.l===2;};
+ return pick(poolBy('mcq',f),n);
+}
+function drawFill(n){return pick(poolBy('fill'),n);}
+function drawEssay(n,poolName){
+ var src=(S[poolName]||[]);
+ if(!src.length)src=E;
+ return pick(src,n);
+}
+var gid=0;
+function addGroup(header,items){
+ gid++;
+ items.forEach(function(it){it.g=gid;});
+ var g={g:gid,header:header,items:items};
+ return g;
+}
+
+function build(){
+ var groups=[], secs=P.sections||[];
+ secs.forEach(function(sec,si){
+  if(sec.kind==='listen'){
+   var sets=(S.listen||[]).slice();
+   if(!sets.length)return;
+   var last='';try{last=localStorage.getItem('paper.lastListen')||'';}catch(e){}
+   var cand=sets.filter(function(s){return s.audio!==last;});
+   if(!cand.length)cand=sets;
+   var st=cand[Math.floor(Math.random()*cand.length)];
+   try{localStorage.setItem('paper.lastListen',st.audio);}catch(e){}
+   var items=[];
+   (st.mcqs||[]).forEach(function(m){
+    items.push({kind:'mcq',marks:sec.mcqMarks||0.5,stem:esc(m.text),opts:m.options,a:m.answerIndex,sec:si});
+   });
+   (st.prompts||[]).forEach(function(p){
+    items.push({kind:'open',marks:sec.openMarks||1,stem:esc(p.text),model:(p.answers||[])[0]||'',sec:si});
+   });
+   groups.push(addGroup({type:'listen',title:'Q'+ar(si+1)+' — الاستماع',instr:'Listen to the text and answer the following questions:',audio:st.audio,note:st.q,marks:sec.marks},items));
+  }else if(sec.kind==='mcq'||sec.kind==='fill'){
+   var items2=[];
+   if(sec.kind==='mcq'){drawMcq(sec.count||4,sec.pool).forEach(function(x){items2.push({kind:'mcq',marks:sec.marks/(sec.count||4),stem:x.q.q,opts:x.q.o,a:x.q.a,p:x.q.p,sec:si});});}
+   else{drawFill(sec.count||4).forEach(function(x){items2.push({kind:'fill',marks:sec.marks/(sec.count||4),stem:x.q.q,f:x.q.f,ans:x.q.ans,p:x.q.p,sec:si});});}
+   groups.push(addGroup({type:'plain',title:sec.title||('Q'+ar(si+1)),instr:sec.instr||'',marks:sec.marks},items2));
+  }else if(sec.kind==='cloze'){
+   var cs=(S.cloze||[]);if(!cs.length)return;
+   var c=cs[Math.floor(Math.random()*cs.length)];
+   var items3=c.ans.map(function(a){
+    return {kind:'fill',marks:sec.marks/c.ans.length,stem:'الفراغ ('+ar(a.n)+')',f:[a.a],ans:a.a,p:c.p,sec:si};
+   });
+   groups.push(addGroup({type:'cloze',title:sec.title||('Q'+ar(si+1)),instr:sec.instr||'Read and complete the text with the words in the box:',text:c.q,box:c.box,marks:sec.marks},items3));
+  }else if(sec.kind==='dialogue'){
+   var ds=(S.dialogues||[]);if(!ds.length)return;
+   var d=ds[Math.floor(Math.random()*ds.length)];
+   var items4=d.ans.map(function(a){
+    return {kind:'fill',marks:sec.marks/d.ans.length,stem:'الفراغ ('+ar(a.n)+')',f:[a.a],ans:a.a,p:d.p,sec:si};
+   });
+   groups.push(addGroup({type:'cloze',title:sec.title||('Q'+ar(si+1)),instr:sec.instr||'Complete the following dialog:',text:d.q,marks:sec.marks},items4));
+  }else if(sec.kind==='reading'){
+   var rs=(S.reading||[]);if(!rs.length)return;
+   var r=rs[Math.floor(Math.random()*rs.length)];
+   var items5=[];
+   (r.mcqs||[]).forEach(function(m){items5.push({kind:'mcq',marks:sec.mcqMarks||0.5,stem:esc(m.q),opts:m.o,a:m.a,p:r.p,sec:si});});
+   (r.opens||[]).forEach(function(o){items5.push({kind:'open',marks:sec.openMarks||1,stem:esc(o.q),model:o.a,p:r.p,sec:si});});
+   groups.push(addGroup({type:'passage',title:sec.title||('Q'+ar(si+1)),instr:sec.instr||'Read the following text, then answer the questions:',passage:r.passage,marks:sec.marks},items5));
+  }else if(sec.kind==='story'){
+   var stf=(S.story&&S.story.tf)||[], sop=(S.story&&S.story.open)||[];
+   var items6=[];
+   pick(stf,4).forEach(function(t){items6.push({kind:'tf',marks:sec.mcqMarks||0.25,stem:esc(t.q),a:t.a,sec:si});});
+   pick(sop,2).forEach(function(o){items6.push({kind:'open',marks:sec.openMarks||1,stem:esc(o.q),model:o.a,sec:si});});
+   groups.push(addGroup({type:'plain',title:sec.title||('Q'+ar(si+1)),instr:sec.instr||'Answer the following questions:',marks:sec.marks},items6));
+  }else if(sec.kind==='essay'){
+   var items7=drawEssay(sec.count||1,sec.pool).map(function(x){
+    return {kind:'open',marks:sec.marks/(sec.count||1),stem:esc(x.q),model:x.a,p:x.p,sec:si};
+   });
+   groups.push(addGroup({type:'plain',title:sec.title||('Q'+ar(si+1)),instr:sec.instr||'',marks:sec.marks},items7));
+  }
+ });
+ // flatten
+ var items=[];
+ groups.forEach(function(g){g.items.forEach(function(it){it.g=g.g;items.push(it);});});
+ return {groups:groups,items:items};
+}
+
+/* ---------------- state ---------------- */
+var paper=null, ans={}, self={}, submitted=false, left=(P.minutes||60)*60, timer=null;
+var TOTAL=P.total||0;
+
+function totalMarks(){
+ var t=0;paper.items.forEach(function(it){t+=it.marks;});return Math.round(t*100)/100;
+}
+
+function renderIntro(){
+ el('intro').innerHTML='<div class="t">'+esc(P.title||(S.title+' — الامتحان'))+'</div>'
+  +'<div class="m">الورقة فيها '+ar(paper.items.length)+' سؤال في '+ar(P.minutes||60)+' دقيقة، ومجموعها '+markTxt(totalMarks())+' درجة. '
+  +'مفيش إجابة أو تصحيح بيظهر قبل التسليم. الموضوعي بيتصحح لوحده، والمقالي إنت اللي بتقدّره على الإجابة النموذجية بعد التسليم.</div>'
+  +'<div class="row"><button class="bigbtn teal" data-act="start">ابدأ الامتحان</button></div>';
+ el('pchips').innerHTML='<span>'+ar(paper.items.length)+' سؤال</span><span>'+ar(P.minutes||60)+' دقيقة</span><span>'+markTxt(totalMarks())+' درجة</span>';
+ el('host').innerHTML='';
+}
+
+function renderPaper(){
+ var h='<div class="tbar" style="border-radius:14px;margin-bottom:10px"><span class="tb1">'+esc(P.title||'الامتحان')+'</span>'
+  +'<span class="tb2" id="clock">'+ar(Math.floor(left/60))+':'+('0'+ar(left%60)).slice(-2)+'</span>'
+  +'<span class="tbprog"><i id="tp" style="width:0"></i></span></div>';
+ paper.groups.forEach(function(g,gi){
+  h+='<div class="psec"><div class="psech"><b>'+esc(g.header.title)+'</b>'+(g.header.marks?' <i>('+markTxt(g.header.marks)+' درجة)</i>':'')+'</div>'
+   +(g.header.instr?'<div class="psecin">'+esc(g.header.instr)+'</div>':'');
+  if(g.header.audio){
+   h+='<div class="card" style="margin:8px 0"><audio id="au'+g.g+'" controls preload="none" src="'+attr(g.header.audio)+'" style="width:100%"></audio>'
+    +'<div class="row" style="margin-top:6px"><button class="bigbtn teal" data-play="'+g.g+'">اسمعه (مرتين بس)</button>'
+    +'<span class="cnt" id="pl'+g.g+'">فاضل تشغيلتين</span></div></div>';
+  }
+  if(g.header.box)h+='<div class="qbox">صندوق الكلمات: <b>'+esc(g.header.box)+'</b></div>';
+  if(g.header.passage)h+='<div class="passagebox">'+esc(g.header.passage)+'</div>';
+  if(g.header.text)h+='<div class="passagebox" style="white-space:pre-wrap">'+esc(g.header.text)+'</div>';
+  h+='</div>';
+  g.items.forEach(function(it){
+   var idx=paper.items.indexOf(it);
+   h+=itemHTML(it,idx);
+  });
+ });
+ h+='<div class="tsub"><button class="bigbtn" data-act="submit">سلّم الامتحان</button><span class="cnt" id="cnt">جاوبت ٠</span></div>';
+ el('host').innerHTML=h;
+ updateCnt();
+ window.scrollTo(0,0);
+ startClock();
+}
+
+function itemHTML(it,idx){
+ var h='<div class="qcard" id="qc'+idx+'"><div class="qtop"><span class="qtag">س '+ar(idx+1)+'</span>'
+  +'<span class="qpage">'+markTxt(it.marks)+' درجة'+(it.p?' · الكتاب ص '+ar(it.p):'')+'</span></div>'
+  +'<div class="qstem">'+it.stem+'</div>';
+ if(it.kind==='mcq'){
+  h+='<div class="opts">'+it.opts.map(function(v,oi){
+   return '<button type="button" class="opt" data-i="'+idx+'" data-v="'+oi+'"><span class="letter">'+LETTERS[oi]+'</span><span class="otext">'+v+'</span></button>';
+  }).join('')+'</div>';
+ }else if(it.kind==='tf'){
+  h+='<div class="opts"><button type="button" class="opt" data-i="'+idx+'" data-v="0"><span class="letter">✔</span><span class="otext">صواب</span></button>'
+   +'<button type="button" class="opt" data-i="'+idx+'" data-v="1"><span class="letter">✘</span><span class="otext">خطأ</span></button></div>';
+ }else if(it.kind==='fill'){
+  h+='<input class="qinput" data-fill="'+idx+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الإجابة هنا">';
+ }else{
+  h+='<textarea class="qinput" data-open="'+idx+'" rows="4" placeholder="اكتب إجابتك هنا"></textarea>';
+ }
+ h+='<div id="fb'+idx+'"></div></div>';
+ return h;
+}
+
+/* ---------------- clock ---------------- */
+function startClock(){
+ if(timer)clearInterval(timer);
+ timer=setInterval(function(){
+  left--;
+  var c=el('clock');
+  if(c)c.textContent=ar(Math.floor(left/60))+':'+('0'+ar(left%60)).slice(-2);
+  if(left<=0){clearInterval(timer);submit(true);}
+ },1000);
+}
+function stopClock(){if(timer){clearInterval(timer);timer=null;}}
+
+function answeredCount(){
+ var n=0;paper.items.forEach(function(it,i){
+  var v=ans[i];
+  if(it.kind==='mcq'||it.kind==='tf'){if(typeof v==='number')n++;}
+  else if(v&&String(v).trim())n++;
+ });return n;
+}
+function updateCnt(){
+ var c=el('cnt'),p=el('tp');if(!c)return;
+ var n=answeredCount();
+ c.textContent='جاوبت '+ar(n)+' من '+ar(paper.items.length);
+ if(p)p.style.width=Math.round(n/paper.items.length*100)+'%';
+}
+
+/* ---------------- submit & mark ---------------- */
+function submit(auto){
+ if(submitted)return;
+ var n=answeredCount();
+ if(!auto&&n<paper.items.length&&!window.confirm('جاوبت '+n+' من '+paper.items.length+' سؤال. لو سلّمت دلوقتي الأسئلة الفاضية بتاخد صفر. تسلم؟'))return;
+ submitted=true;stopClock();
+ var autoScore=0,autoMax=0,openItems=[];
+ paper.items.forEach(function(it,i){
+  var v=ans[i],ok=false;
+  if(it.kind==='mcq'){ok=(v===it.a);autoMax+=it.marks;if(ok)autoScore+=it.marks;}
+  else if(it.kind==='tf'){ok=(typeof v==='number')&&((v===0)===it.a);autoMax+=it.marks;if(ok)autoScore+=it.marks;}
+  else if(it.kind==='fill'){ok=!!(v&&it.f&&it.f.some(function(a){return norm(a)===norm(v);}));autoMax+=it.marks;if(ok)autoScore+=it.marks;}
+  else{openItems.push({i:i,it:it});}
+  it._ok=ok;
+ });
+ renderResult(autoScore,autoMax,openItems);
+}
+function renderResult(autoScore,autoMax,openItems){
+ var h='<div class="rbig" id="scoreBox"><div class="sc" id="sc">'+markTxt(autoScore)+' / '+markTxt(autoMax)+'</div>'
+  +'<div class="pc" id="pcv"></div>'
+  +'<div class="pl" id="plv">ده مجموع الأسئلة الموضوعية. المقالية ('+ar(openItems.length)+' سؤال) بتقدّرها بنفسك تحت — أصبت / نص / صفر — والمجموع بيتحدث.</div>'
+  +'<div class="row" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">'
+  +'<button class="bigbtn teal" data-act="new">امتحان جديد</button><button class="bigbtn ghost" data-act="back">رجوع للمنهج</button></div></div>';
+ h+='<div class="shead" style="padding:14px 4px 4px">راجع كل سؤال</div>';
+ paper.items.forEach(function(it,i){
+  var v=ans[i],right='',cls='';
+  if(it.kind==='mcq'){right=it.opts[it.a];cls=it._ok?'ok':'no';}
+  else if(it.kind==='tf'){right=it.a?'صواب':'خطأ';cls=it._ok?'ok':'no';}
+  else if(it.kind==='fill'){right=it.ans||(it.f?it.f[0]:'');cls=it._ok?'ok':'no';}
+  else{right=it.model||'';cls='';}
+  var given=(it.kind==='mcq')?(typeof v==='number'?it.opts[v]:'—')
+   :(it.kind==='tf')?(typeof v==='number'?(v===0?'صواب':'خطأ'):'—')
+   :(v&&String(v).trim()?v:'—');
+  h+='<div class="qcard"><div class="qtop"><span class="qtag">س '+ar(i+1)+'</span>'
+   +'<span class="qpage">'+markTxt(it.marks)+' درجة</span>'
+   +(it.kind==='open'?'':'<span class="sbadge '+(it._ok?'ok':'no')+'">'+(it._ok?'صح':'غلط')+'</span>')+'</div>'
+   +'<div class="qstem">'+it.stem+'</div>'
+   +'<div class="ansline"><b>إجابتك:</b> '+esc(given)+'</div>'
+   +'<div class="ansline ok"><b>'+(it.kind==='open'?'الإجابة النموذجية':'الإجابة الصح')+':</b> '+esc(right)+'</div>';
+  if(it.kind==='open'){
+   h+='<div class="row" style="margin-top:8px" id="sm'+i+'"><span class="cnt">قدّر إجابتك:</span>'
+    +'<button class="bigbtn teal" data-sm="'+i+'" data-v="1">أصبت</button>'
+    +'<button class="bigbtn ghost" data-sm="'+i+'" data-v="0.5">نص الدرجة</button>'
+    +'<button class="bigbtn ghost" data-sm="'+i+'" data-v="0">صفر</button></div>';
+  }
+  h+='</div>';
+ });
+ el('host').innerHTML=h;
+ window.scrollTo(0,0);
+ window.__score={auto:autoScore,autoMax:autoMax,open:openItems};
+ updateScore();
+}
+function updateScore(){
+ var sc=window.__score;if(!sc)return;
+ var got=sc.auto;
+ sc.open.forEach(function(o){if(self[o.i]!=null)got+=o.it.marks*self[o.i];});
+ var max=sc.autoMax;
+ sc.open.forEach(function(o){max+=o.it.marks;});
+ var box=el('sc'),pc=el('pcv');
+ if(box)box.textContent=markTxt(got)+' / '+markTxt(max);
+ var pctv=max?Math.round(got/max*100):0;
+ if(pc){pc.className='pc '+(pctv>=50?'ok':'no');pc.textContent=ar(pctv)+'٪ — من '+markTxt(max)+' درجة';}
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click',function(e){
+ var t=e.target;
+ var opt=t.closest&&t.closest('.opt');
+ if(opt&&paper&&!submitted){
+  var i=+opt.dataset.i;ans[i]=+opt.dataset.v;
+  Array.prototype.forEach.call(opt.parentNode.querySelectorAll('.opt'),function(x){x.classList.remove('on');});
+  opt.classList.add('on');updateCnt();return;
+ }
+ var pl=t.closest&&t.closest('[data-play]');
+ if(pl&&paper&&!submitted){
+  var g=pl.dataset.play,a=el('au'+g),c=el('pl'+g);
+  var plays=+(c.dataset.n||0);
+  if(plays>=2){return;}
+  plays++;c.dataset.n=plays;
+  c.textContent=plays>=2?'مفيش تشغيل تاني':'فاضل تشغيل واحدة';
+  if(a){a.currentTime=0;a.play();}
+  return;
+ }
+ var sm=t.closest&&t.closest('[data-sm]');
+ if(sm){
+  var i2=+sm.dataset.sm;self[i2]=+sm.dataset.v;
+  var box=el('sm'+i2);
+  if(box)box.innerHTML='<span class="cnt">'+(self[i2]===1?'أصبت ✔':self[i2]===0.5?'نص الدرجة':'صفر')+'</span>';
+  updateScore();return;
+ }
+ var a2=t.closest&&t.closest('[data-act]');
+ if(!a2)return;
+ var act=a2.dataset.act;
+ if(act==='start'){start();return;}
+ if(act==='submit'){submit(false);return;}
+ if(act==='new'){location.reload();return;}
+ if(act==='back'){location.href='index.html';return;}
+});
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.dataset&&t.dataset.fill!=null&&!submitted){ans[+t.dataset.fill]=t.value;updateCnt();}
+ if(t.dataset&&t.dataset.open!=null&&!submitted){ans[+t.dataset.open]=t.value;updateCnt();}
+});
+
+function start(){
+ paper=build();
+ ans={};self={};submitted=false;left=(P.minutes||60)*60;
+ el('intro').innerHTML='';
+ renderPaper();
+}
+
+paper=build();
+renderIntro();
+})();
+</script>
+</body></html>
