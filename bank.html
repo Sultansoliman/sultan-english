@@ -148,7 +148,7 @@ function done(){
 }
 
 function next(){
- run.i++;
+ run.i++;run.locked=false;
  if(run.i>=run.items.length){done();return;}
  draw();
 }
